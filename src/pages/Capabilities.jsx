@@ -1,0 +1,196 @@
+import { Link } from 'react-router-dom'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  DraftingCompass,
+  Factory,
+  Handshake,
+  HardHat,
+  Layers,
+  PackageSearch,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react'
+import PageHero from '../components/ui/PageHero'
+import Button from '../components/ui/Button'
+import SectionHead from '../components/ui/SectionHead'
+import Reveal from '../components/ui/Reveal'
+import ProcessFlow from '../components/ui/ProcessFlow'
+import CTASection from '../components/ui/CTASection'
+import MachineArt from '../components/art/MachineArt'
+import { capabilities } from '../data/capabilities'
+import { site } from '../data/site'
+import { useSeo } from '../lib/useSeo'
+import { itemListSchema } from '../lib/schema'
+
+const iconMap = {
+  Factory,
+  DraftingCompass,
+  ShieldCheck,
+  Layers,
+  HardHat,
+  PackageSearch,
+  Wrench,
+  Handshake,
+}
+
+const productionFlow = [
+  { title: 'Design', detail: 'Application data, drawings and plant layout released to production.' },
+  { title: 'Fabricate', detail: 'Plate and structural fabrication, checked against the drawing.' },
+  { title: 'Machine', detail: 'CNC machining of bearing housings, shafts and mating faces.' },
+  { title: 'Assemble', detail: 'Sub-assembly and final assembly with clearance and torque records.' },
+  { title: 'Test and dispatch', detail: 'Run-in checks, documentation and preservation before shipment.' },
+]
+
+export default function Capabilities() {
+  useSeo({
+    title: 'Capabilities — Manufacturing, Engineering, Service and Support | Pralcka',
+    description:
+      'Pralcka capabilities: in-house fabrication and CNC machining, application engineering, quality assurance, turnkey plants, installation, spare parts, service and dealer support.',
+    path: '/capabilities',
+    jsonLd: [
+      itemListSchema({
+        name: 'Pralcka capabilities',
+        items: capabilities.map((capability) => ({
+          name: capability.name,
+          to: `/capabilities/${capability.slug}`,
+        })),
+      }),
+    ],
+  })
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Capabilities"
+        title="The capability behind the machine."
+        intro="Fabrication, machining, assembly, quality, engineering, installation and after-sales support. Keeping them under one team is what makes an engineered promise deliverable."
+        breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Capabilities' }]}
+        meta={[
+          { label: 'Capability areas', value: String(capabilities.length).padStart(2, '0') },
+          { label: 'Manufacturing', value: 'In-house' },
+          { label: 'Support', value: 'Parts and service' },
+        ]}
+        actions={
+          <>
+            <Button to="/contact?type=sales" arrow>
+              Talk to our team
+            </Button>
+            <Button to="/about" variant="outline-light">
+              About Pralcka
+            </Button>
+          </>
+        }
+      />
+
+      <section className="bg-paper py-14 sm:py-16 lg:py-20">
+        <div className="shell">
+          <SectionHead
+            eyebrow="What we do"
+            title="Eight capabilities, one production and support system."
+            intro="Each capability page explains what is done, how it is controlled and what evidence a buyer should ask for."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {capabilities.map((capability, index) => {
+              const Icon = iconMap[capability.icon] || Factory
+              return (
+                <Reveal key={capability.slug} delay={index * 40}>
+                  <Link
+                    to={`/capabilities/${capability.slug}`}
+                    className="group flex h-full flex-col border border-ink-900/10 bg-white transition-all duration-300 hover:border-ink-900/25 hover:shadow-lift"
+                  >
+                    <div className="relative h-[132px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
+                      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-30" />
+                      <MachineArt
+                        variant={capability.art}
+                        decorative
+                        className="absolute inset-0 h-full w-full p-2 opacity-90 transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <span className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center border border-white/20 bg-ink-950/70 text-amber-400">
+                        <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h2 className="font-display text-[1.02rem] font-semibold leading-snug text-ink-900 group-hover:text-amber-700">
+                        {capability.name}
+                      </h2>
+                      <p className="mt-2 flex-1 text-[0.79rem] leading-6 text-steel-600">{capability.short}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 border-t border-ink-900/10 pt-3 text-[0.74rem] font-medium text-ink-900">
+                        Read capability
+                        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-14 sm:py-16 lg:py-20">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <SectionHead
+              eyebrow="Production flow"
+              title="Engineering intent has to survive the shop floor."
+              intro="A design is only as good as the fabrication, machining and assembly that follow it. The production flow is arranged so each stage can be inspected before the next one covers it."
+            />
+            <div className="mt-7 border border-ink-900/10 bg-paper p-5">
+              <p className="tech-label">What to ask for</p>
+              <ul className="mt-3 space-y-2 text-[0.8rem] leading-6 text-ink-800">
+                <li>Drawing revision and material certificates</li>
+                <li>In-process dimensional and weld inspection records</li>
+                <li>Assembly clearance, torque and run-in records</li>
+                <li>Dispatch inspection and machine documentation</li>
+              </ul>
+              <p className="mt-3 font-mono text-[0.56rem] uppercase leading-5 tracking-[0.1em] text-steel-500">
+                Exact documentation scope to be confirmed per order. [verify]
+              </p>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border border-ink-900/10 bg-paper p-6 sm:p-8">
+              <ProcessFlow steps={productionFlow} />
+            </div>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div className="border border-ink-900/10 bg-white p-6">
+                <p className="tech-label">Engineering</p>
+                <h3 className="mt-2 font-display text-[1.05rem] font-semibold text-ink-900">
+                  Application-led selection.
+                </h3>
+                <p className="mt-2 text-[0.81rem] leading-6 text-steel-600">
+                  Feed data and target product are reviewed before a machine or circuit is proposed.
+                </p>
+                <Link to="/capabilities/rnd-engineering" className="link-arrow mt-4 text-[0.8rem]">
+                  R&amp;D and engineering
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                </Link>
+              </div>
+              <div className="border border-ink-900/10 bg-white p-6">
+                <p className="tech-label">After-sales</p>
+                <h3 className="mt-2 font-display text-[1.05rem] font-semibold text-ink-900">
+                  Parts and service, identified correctly.
+                </h3>
+                <p className="mt-2 text-[0.81rem] leading-6 text-steel-600">
+                  Machine records, serial numbers and photographs are used to confirm the correct part before dispatch.
+                </p>
+                <Link to="/capabilities/spare-parts" className="link-arrow mt-4 text-[0.8rem]">
+                  Spare parts capability
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CTASection
+        title="Want to see how the machine is built?"
+        copy="Ask about a factory visit, the inspection plan for your order or the documentation that will accompany the machine."
+        primary={{ label: 'Request a factory conversation', to: '/contact?type=sales' }}
+        secondary={{ label: 'Call us', href: site.phone.href }}
+      />
+    </>
+  )
+}
