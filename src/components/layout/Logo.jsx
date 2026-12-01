@@ -17,7 +17,7 @@ export default function Logo({ tone = 'dark', className, compact = false }) {
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.02em]',
+            'font-display text-[1.5rem] font-bold leading-none tracking-[-0.02em]',
             onDark ? 'text-brand-400' : 'text-brand-500',
           )}
         >
