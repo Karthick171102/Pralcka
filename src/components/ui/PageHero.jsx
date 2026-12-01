@@ -30,7 +30,7 @@ export default function PageHero({
       <div
         className={cn(
           'shell relative z-10 flex flex-1 flex-col justify-center',
-          size === 'compact' ? 'py-14 sm:py-16' : 'py-16 sm:py-20 lg:py-24',
+          size === 'compact' ? 'py-10 sm:py-12' : 'py-12 sm:py-16 lg:py-20',
         )}
       >
         {breadcrumbs.length ? <Breadcrumbs items={breadcrumbs} tone="dark" /> : null}
@@ -66,7 +66,7 @@ export default function PageHero({
             ) : null}
             {children}
           </div>
-          {aside ? <div className="lg:col-span-5">{aside}</div> : null}
+          {aside ? <div className="hidden lg:col-span-5 lg:block">{aside}</div> : null}
         </div>
       </div>
       <ScrollCue />

@@ -31,7 +31,8 @@ These wireframes describe the shipped React templates. They are intentionally st
 - Mega menus are keyboard accessible; Escape closes; route change closes.
 - Content max width: 1280px (`shell`), 20–40px side padding.
 - Every route shows a full-screen Pralcka loader while the next page paints; the page is revealed after it fades.
-- Every hero fills the remaining first viewport (`100svh` minus the header), carries the animated `HeroBackdrop`, and ends with a scroll cue. Sections below animate in on scroll where scroll-driven animations are supported.
+- Every hero fills the remaining first viewport (`100svh` minus the header), plays the local `hero-plant.mp4` background behind brand scrims, and ends with a scroll cue. Sections below animate in on scroll where scroll-driven animations are supported.
+- On fine-pointer devices the first fold draws a custom cursor (cyan dot plus trailing ring) that expands over links and buttons; it is not rendered for touch or reduced motion. Side panels in the hero are hidden below `lg` so the fold stays a single screen.
 
 ### Mobile (<1024px)
 
@@ -431,7 +432,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 | Element | Desktop | Tablet | Mobile |
 |---|---|---|---|
 | Header nav | Full mega menu | Hamburger | Hamburger |
-| Hero | 7/5 split | Stacked | Stacked, panel after copy |
+| Hero | 7/5 split | Copy only | Copy only (hero side panel hidden) |
 | Trust strip | 6 columns | 3 columns | 2 columns |
 | Finder | 5/7 split, sticky intro | Stacked | Single column |
 | Product grid | 3 columns | 2 columns | 1 column |
@@ -453,6 +454,6 @@ These wireframes describe the shipped React templates. They are intentionally st
 - Form errors use `role="alert"`, a focusable summary, and `aria-describedby` on fields.
 - Compare toggle uses `aria-pressed`; remove buttons have descriptive labels.
 - Tables include a caption; row headers use `<th scope="row">`.
-- Motion respects `prefers-reduced-motion`.
+- Motion respects `prefers-reduced-motion`. The hero video pauses and the custom cursor is removed under reduced motion.
 - The route loader announces “Loading page” through `role="status"`, locks background scroll while active, and is skipped instantly under reduced motion.
 - Focus ring is a 2px brand-cyan outline with 3px offset.

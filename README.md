@@ -103,7 +103,9 @@ src/
     useSeo.js             Client-side metadata
     utils.js              Small shared helpers
   pages/                  One component per route/template
-docs/                     Strategy, copy, SEO and launch documentation
+public/
+  media/                  Hero background video and poster (see docs/06-media.md)
+docs/                     Strategy, copy, SEO, media and launch documentation
 ```
 
 ---

@@ -31,12 +31,16 @@ export default function Button({
   variant = 'primary',
   size = 'md',
   arrow = false,
+  arrowIcon,
   icon: Icon,
   className,
   fullWidth = false,
   type = 'button',
   ...props
 }) {
+  const ArrowIcon = arrowIcon || ArrowUpRight
+  const showArrow = arrow || Boolean(arrowIcon)
+
   const classes = cn(
     base,
     variants[variant] || variants.primary,
@@ -49,8 +53,8 @@ export default function Button({
     <>
       {Icon ? <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} /> : null}
       <span>{children}</span>
-      {arrow ? (
-        <ArrowUpRight
+      {showArrow ? (
+        <ArrowIcon
           aria-hidden="true"
           className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
           strokeWidth={1.8}

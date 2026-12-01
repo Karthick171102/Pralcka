@@ -503,9 +503,8 @@ export default function SolutionFinder() {
                 <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
                 Back
               </button>
-              <Button type="submit" size="md" className="min-w-[180px]">
+              <Button type="submit" size="md" className="min-w-[180px]" arrowIcon={ArrowRight}>
                 {step === 3 ? 'Get machine recommendation' : 'Continue'}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
               </Button>
             </div>
           </form>

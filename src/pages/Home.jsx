@@ -143,7 +143,7 @@ export default function Home() {
           className="pointer-events-none absolute left-1/2 top-0 z-10 h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-500/50 to-transparent"
         />
 
-        <div className="shell relative z-10 flex flex-1 items-center py-12 sm:py-16 lg:py-20">
+        <div className="shell relative z-10 flex flex-1 items-center py-10 sm:py-12 lg:py-16">
           <div className="grid w-full gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
@@ -190,7 +190,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="hidden lg:col-span-5 lg:block">
             <div className="relative">
               <div
                 aria-hidden="true"
