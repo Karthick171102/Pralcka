@@ -216,6 +216,19 @@ Example Netlify `_redirects`:
 /*  /index.html  200
 ```
 
+Vercel uses the `vercel.json` committed at the repository root. It contains a single
+catch-all rewrite; existing files (JS, CSS, images, the hero video) are still served
+directly because Vercel checks the filesystem before applying rewrites.
+
+```json
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+No extra build settings are needed: Vercel detects Vite, runs `npm run build`, and
+publishes `dist/`.
+
 This repository is **not** configured for GitHub Pages. Publishing to Pages would also require a `base` path in `vite.config.js` and a SPA fallback (`404.html`).
 
 ---
