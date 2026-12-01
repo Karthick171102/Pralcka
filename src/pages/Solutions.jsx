@@ -4,9 +4,8 @@ import PageHero from '../components/ui/PageHero'
 import Button from '../components/ui/Button'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import ProcessFlow from '../components/ui/ProcessFlow'
+import StepList from '../components/ui/StepList'
 import CTASection from '../components/ui/CTASection'
-import MachineArt from '../components/art/MachineArt'
 import { solutions } from '../data/solutions'
 import { site } from '../data/site'
 import { useSeo } from '../lib/useSeo'
@@ -102,23 +101,17 @@ export default function Solutions() {
             {solutions.map((solution, index) => (
               <Reveal key={solution.slug} delay={index * 50}>
                 <article className="group flex h-full flex-col overflow-hidden border border-ink-900/10 bg-white transition-all duration-300 hover:border-ink-900/25 hover:shadow-lift">
-                  <Link
-                    to={`/solutions/${solution.slug}`}
-                    className="relative block h-[178px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950"
-                  >
-                    <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-                    <MachineArt
-                      variant={solution.art}
-                      decorative
-                      className="absolute inset-0 h-full w-full p-2 transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                    <span className="absolute left-4 top-4 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-amber-500">
+                  <div className="flex items-center justify-between gap-3 border-b border-ink-900/10 bg-paper px-5 py-3.5">
+                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-brand-700">
                       {String(index + 1).padStart(2, '0')} / Solution
                     </span>
-                  </Link>
+                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-500">
+                      {solution.equipment.length} machines
+                    </span>
+                  </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h2 className="font-display text-[1.18rem] font-semibold leading-snug text-ink-900">
-                      <Link to={`/solutions/${solution.slug}`} className="transition-colors hover:text-amber-700">
+                      <Link to={`/solutions/${solution.slug}`} className="transition-colors hover:text-brand-700">
                         {solution.name}
                       </Link>
                     </h2>
@@ -129,7 +122,7 @@ export default function Solutions() {
                       </span>
                       <Link
                         to={`/solutions/${solution.slug}`}
-                        className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-amber-700"
+                        className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
                       >
                         Explore
                         <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -156,7 +149,7 @@ export default function Solutions() {
                 const Icon = principle.icon
                 return (
                   <div key={principle.title} className="flex gap-3.5">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 bg-paper text-amber-700">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 bg-paper text-brand-700">
                       <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
                     </span>
                     <div>
@@ -171,7 +164,7 @@ export default function Solutions() {
           <div className="lg:col-span-8">
             <div className="border border-ink-900/10 bg-paper p-6 sm:p-8">
               <p className="tech-label">Engagement sequence</p>
-              <ProcessFlow steps={engagement} className="mt-6" />
+              <StepList steps={engagement} className="mt-6" />
               <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-ink-900/10 pt-5">
                 <Button to="/contact?type=sales" size="sm" arrow>
                   Send a project brief
@@ -207,7 +200,7 @@ export default function Solutions() {
                     'Site location, power and mobility',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[0.8rem] leading-6 text-steel-300">
-                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-500" strokeWidth={2.2} />
+                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={2.2} />
                       {item}
                     </li>
                   ))}

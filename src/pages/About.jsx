@@ -14,7 +14,6 @@ import Button from '../components/ui/Button'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import CTASection from '../components/ui/CTASection'
-import MachineArt from '../components/art/MachineArt'
 import { allProducts } from '../data/products'
 import { solutions } from '../data/solutions'
 import { industries } from '../data/industries'
@@ -111,17 +110,37 @@ export default function About() {
           </>
         }
         aside={
-          <div className="corner-frame border border-white/10 bg-white/[0.025] p-2">
-            <MachineArt variant="factory" annotate className="w-full" />
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-3 py-3">
+          <div className="corner-frame border border-white/10 bg-white/[0.025] p-6">
+            <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-300">
-                <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-amber-500" strokeWidth={1.8} />
-                Melamathur, Madurai
+                <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-brand-500" strokeWidth={1.8} />
+                Works &amp; head office
               </span>
               <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-600">
-                Tamil Nadu, India
+                Est. 1985
               </span>
             </div>
+            <p className="mt-7 font-display text-[1.5rem] font-semibold leading-snug text-white">
+              Melamathur, Madurai
+            </p>
+            <p className="mt-1 text-[0.84rem] text-steel-400">Tamil Nadu, India</p>
+            <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-5">
+              <div>
+                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Incorporated</dt>
+                <dd className="mt-1 font-display text-[0.95rem] font-medium text-white">2009</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Focus</dt>
+                <dd className="mt-1 font-display text-[0.95rem] font-medium text-white">Crushing &amp; screening</dd>
+              </div>
+            </dl>
+            <Link
+              to="/diagrams"
+              className="mt-6 inline-flex items-center gap-1.5 border-t border-white/10 pt-4 text-[0.78rem] font-medium text-brand-400 transition-colors hover:text-brand-300"
+            >
+              Technical diagram library
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+            </Link>
           </div>
         }
       />
@@ -130,7 +149,7 @@ export default function About() {
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
               <span className="eyebrow">Who we are</span>
             </div>
             <h2 className="display-3 mt-4 text-ink-900">A machinery manufacturer, not a trading house.</h2>
@@ -174,7 +193,7 @@ export default function About() {
               </dl>
               <div className="mt-6 border-t border-ink-900/10 pt-5">
                 <p className="flex items-start gap-2 text-[0.78rem] leading-6 text-steel-600">
-                  <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" strokeWidth={1.8} />
+                  <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" strokeWidth={1.8} />
                   <span>
                     {site.address.line1}
                     <br />
@@ -205,7 +224,7 @@ export default function About() {
               <Reveal key={item.year} delay={index * 60}>
                 <div className="flex h-full flex-col bg-ink-950 p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-amber-400">
+                    <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brand-400">
                       <CalendarDays aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
                       {item.year}
                     </span>
@@ -236,7 +255,7 @@ export default function About() {
               const Icon = principle.icon
               return (
                 <div key={principle.title} className="border border-ink-900/10 bg-white p-5 sm:p-6">
-                  <span className="flex h-9 w-9 items-center justify-center border border-ink-900/15 text-amber-700">
+                  <span className="flex h-9 w-9 items-center justify-center border border-ink-900/15 text-brand-700">
                     <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
                   </span>
                   <h3 className="mt-4 font-display text-[1rem] font-semibold text-ink-900">{principle.title}</h3>
@@ -259,7 +278,7 @@ export default function About() {
                   'Complete crushing and screening plants',
                 ].map((item) => (
                   <p key={item} className="flex items-start gap-2 text-[0.82rem] leading-6 text-ink-800">
-                    <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-600" strokeWidth={2.2} />
+                    <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
                     {item}
                   </p>
                 ))}
@@ -327,7 +346,7 @@ export default function About() {
                 to={item.to}
                 className="group border border-ink-900/10 bg-paper p-5 transition-colors hover:border-ink-900/30 hover:bg-white"
               >
-                <p className="font-display text-[1rem] font-semibold text-ink-900 group-hover:text-amber-700">
+                <p className="font-display text-[1rem] font-semibold text-ink-900 group-hover:text-brand-700">
                   {item.title}
                 </p>
                 <p className="mt-1.5 text-[0.8rem] leading-6 text-steel-600">{item.body}</p>

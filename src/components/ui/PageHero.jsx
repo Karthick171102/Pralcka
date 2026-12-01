@@ -37,7 +37,7 @@ export default function PageHero({
           <div className={aside ? 'lg:col-span-7' : 'max-w-4xl'}>
             {eyebrow ? (
               <div className="mb-5 flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+                <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
                 <span className="eyebrow-dark">{eyebrow}</span>
               </div>
             ) : null}

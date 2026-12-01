@@ -22,16 +22,27 @@ export default {
           100: '#E8EDEE',
           50: '#F2F5F5',
         },
-        amber: {
-          700: '#A9610A',
-          600: '#C97C0B',
-          500: '#F2A11D',
-          400: '#FFB43A',
-          300: '#FFC96B',
-          100: '#FFF1D6',
+        brand: {
+          900: '#003B52',
+          800: '#005B7D',
+          700: '#0077A3',
+          600: '#0095CC',
+          500: '#00AEEF',
+          400: '#33C6F4',
+          300: '#7ADBF7',
+          200: '#A8E7FA',
+          100: '#D9F3FD',
+          50: '#EAF9FE',
         },
-        paper: '#F6F5F1',
-        clay: '#EFEDE6',
+        signal: {
+          700: '#99150F',
+          600: '#C01C14',
+          500: '#E2231A',
+          400: '#F0554D',
+          100: '#FDE7E6',
+        },
+        paper: '#F4F8FA',
+        clay: '#E8F1F5',
       },
       fontFamily: {
         display: ['Archivo', 'Inter', 'system-ui', 'sans-serif'],
@@ -77,7 +88,7 @@ export default {
         'grid-light':
           'linear-gradient(to right, rgba(12,15,17,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(12,15,17,0.055) 1px, transparent 1px)',
         'hero-glow':
-          'radial-gradient(120% 90% at 78% 18%, rgba(242,161,29,0.16) 0%, rgba(242,161,29,0.04) 34%, transparent 62%)',
+          'radial-gradient(120% 90% at 78% 18%, rgba(0,174,239,0.16) 0%, rgba(0,174,239,0.04) 34%, transparent 62%)',
       },
       backgroundSize: {
         grid: '56px 56px',

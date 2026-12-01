@@ -23,7 +23,7 @@ export default function SectionHead({
       <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
         {eyebrow ? (
           <div className={cn('mb-4 flex items-center gap-3', align === 'center' && 'justify-center')}>
-            <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+            <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
             <span className={dark ? 'eyebrow-dark' : 'eyebrow'}>{eyebrow}</span>
           </div>
         ) : null}

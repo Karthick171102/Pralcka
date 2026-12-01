@@ -60,7 +60,7 @@ export default function Header() {
         <div className="shell flex h-9 items-center justify-between gap-6">
           <div className="flex items-center gap-5 text-[0.68rem] text-steel-400">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin aria-hidden="true" className="h-3 w-3 text-amber-500" strokeWidth={1.8} />
+              <MapPin aria-hidden="true" className="h-3 w-3 text-brand-500" strokeWidth={1.8} />
               Madurai, Tamil Nadu
             </span>
             <span aria-hidden="true" className="h-3 w-px bg-white/10" />
@@ -78,7 +78,7 @@ export default function Header() {
               <Mail aria-hidden="true" className="h-3 w-3" strokeWidth={1.8} />
               {site.email.sales}
             </a>
-            <Link to="/contact?type=dealer" className="text-amber-400 transition-colors hover:text-amber-300">
+            <Link to="/contact?type=dealer" className="text-brand-400 transition-colors hover:text-brand-300">
               Dealer enquiries
             </Link>
           </div>
@@ -121,14 +121,14 @@ export default function Header() {
                             aria-hidden="true"
                             className={cn(
                               'h-3.5 w-3.5 text-steel-500 transition-transform',
-                              openIndex === index && 'rotate-180 text-amber-500',
+                              openIndex === index && 'rotate-180 text-brand-500',
                             )}
                             strokeWidth={1.8}
                           />
                           {active ? (
                             <span
                               aria-hidden="true"
-                              className="absolute inset-x-2.5 -bottom-[1px] h-px bg-amber-500"
+                              className="absolute inset-x-2.5 -bottom-[1px] h-px bg-brand-500"
                             />
                           ) : null}
                         </button>
@@ -151,7 +151,7 @@ export default function Header() {
                                     <div key={group.title}>
                                       <Link
                                         to={group.to}
-                                        className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-amber-500 hover:text-amber-300"
+                                        className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brand-500 hover:text-brand-300"
                                       >
                                         {group.title}
                                       </Link>
@@ -198,7 +198,7 @@ export default function Header() {
                                 </p>
                                 <Link
                                   to="/contact?type=sales"
-                                  className="text-[0.72rem] font-medium text-amber-400 hover:text-amber-300"
+                                  className="text-[0.72rem] font-medium text-brand-400 hover:text-brand-300"
                                 >
                                   Talk to an engineer
                                 </Link>
@@ -211,7 +211,7 @@ export default function Header() {
                       <NavLink to={item.to} className={({ isActive: linkActive }) => navClass(linkActive)}>
                         {item.label}
                         {active ? (
-                          <span aria-hidden="true" className="absolute inset-x-2.5 -bottom-[1px] h-px bg-amber-500" />
+                          <span aria-hidden="true" className="absolute inset-x-2.5 -bottom-[1px] h-px bg-brand-500" />
                         ) : null}
                       </NavLink>
                     )}

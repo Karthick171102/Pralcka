@@ -31,7 +31,7 @@ export default function SpecTable({ rows = [], caption = 'Technical specificatio
       </div>
       {note ? (
         <p className="mt-4 flex gap-2 text-[0.72rem] leading-5 text-steel-500">
-          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-amber-500" />
+          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
           <span>{note}</span>
         </p>
       ) : null}

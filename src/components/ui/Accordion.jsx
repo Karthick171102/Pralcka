@@ -24,7 +24,7 @@ export default function Accordion({ items = [], defaultOpen = 0, className, tone
                 onClick={() => setOpen(isOpen ? -1 : index)}
                 className={cn(
                   'flex w-full items-start justify-between gap-6 py-5 text-left transition-colors',
-                  dark ? 'text-white hover:text-amber-300' : 'text-ink-900 hover:text-amber-700',
+                  dark ? 'text-white hover:text-brand-300' : 'text-ink-900 hover:text-brand-700',
                 )}
               >
                 <span className="pr-2 font-display text-[1.02rem] font-medium leading-snug">
@@ -34,7 +34,7 @@ export default function Accordion({ items = [], defaultOpen = 0, className, tone
                   className={cn(
                     'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300',
                     dark ? 'border-white/20' : 'border-ink-900/15',
-                    isOpen && 'rotate-45 border-amber-500 bg-amber-500 text-ink-950',
+                    isOpen && 'rotate-45 border-brand-500 bg-brand-500 text-ink-950',
                   )}
                   aria-hidden="true"
                 >

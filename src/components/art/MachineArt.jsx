@@ -3,7 +3,7 @@ import { useId } from 'react'
 const STEEL = '#6E797F'
 const STEEL_SOFT = '#4A545A'
 const STEEL_LIGHT = '#A7B1B6'
-const AMBER = '#F2A11D'
+const BRAND = '#00AEEF'
 
 const labels = {
   trackJaw: 'Track-mounted jaw crushing unit with grizzly feeder and discharge conveyor',
@@ -42,8 +42,8 @@ function Defs({ id }) {
         <stop offset="1" stopColor="#4A3820" />
       </linearGradient>
       <radialGradient id={id('glow')}>
-        <stop offset="0" stopColor={AMBER} stopOpacity="0.32" />
-        <stop offset="1" stopColor={AMBER} stopOpacity="0" />
+        <stop offset="0" stopColor={BRAND} stopOpacity="0.32" />
+        <stop offset="1" stopColor={BRAND} stopOpacity="0" />
       </radialGradient>
       <filter id={id('blur')} x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="8" />
@@ -152,7 +152,7 @@ function JawBody({ id, x = 322, y = 206 }) {
       <path d={`M${x + 26} ${y + 8} V${y + 80}`} stroke={STEEL_SOFT} strokeWidth="1" opacity="0.8" />
       <path d={`M${x + 84} ${y + 8} V${y + 80}`} stroke={STEEL_SOFT} strokeWidth="1" opacity="0.8" />
       <rect x={x + 38} y={y + 20} width="30" height="52" rx="1" fill="#0E1417" stroke={STEEL_LIGHT} strokeWidth="1" opacity="0.9" />
-      <path d={`M${x + 48} ${y + 28} l10 8 -10 10`} fill="none" stroke={AMBER} strokeWidth="1.4" />
+      <path d={`M${x + 48} ${y + 28} l10 8 -10 10`} fill="none" stroke={BRAND} strokeWidth="1.4" />
       <circle cx={x + 128} cy={y + 44} r="30" fill="#151C20" stroke={STEEL_LIGHT} strokeWidth="1.5" />
       <circle cx={x + 128} cy={y + 44} r="21" fill="none" stroke={STEEL_SOFT} strokeWidth="1" />
       <circle cx={x + 128} cy={y + 44} r="7" fill={STEEL} />
@@ -185,7 +185,7 @@ function VsiBody({ id, x = 330, y = 202 }) {
       <rect x={x + 36} y={y - 26} width="28" height="30" fill={`url(#${id('body')})`} stroke={STEEL} strokeWidth="1.2" />
       <circle cx={x + 51} cy={y + 50} r="34" fill="#0E1417" stroke={STEEL_LIGHT} strokeWidth="1.4" />
       <circle cx={x + 51} cy={y + 50} r="22" fill="none" stroke={STEEL_SOFT} strokeWidth="1" strokeDasharray="3 4" />
-      <circle cx={x + 51} cy={y + 50} r="8" fill={AMBER} opacity="0.9" />
+      <circle cx={x + 51} cy={y + 50} r="8" fill={BRAND} opacity="0.9" />
       <path d={`M${x + 51} ${y + 16} V${y + 84}`} stroke={STEEL_SOFT} strokeWidth="1" opacity="0.5" />
       <path d={`M${x + 17} ${y + 50} H${x + 85}`} stroke={STEEL_SOFT} strokeWidth="1" opacity="0.5" />
       <rect x={x + 104} y={y + 28} width="38" height="44" rx="2" fill="#20282D" stroke={STEEL} strokeWidth="1.2" />
@@ -246,14 +246,14 @@ function Flow({ d, slow = false, label }) {
       <path
         d={d}
         fill="none"
-        stroke={AMBER}
+        stroke={BRAND}
         strokeWidth="2"
         strokeLinecap="round"
         strokeDasharray="7 11"
         className={slow ? 'animate-flow-slow' : 'animate-flow'}
         opacity="0.95"
       />
-      <path d={d} fill="none" stroke={AMBER} strokeWidth="6" opacity="0.09" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={BRAND} strokeWidth="6" opacity="0.09" strokeLinecap="round" />
       {label ? (
         <text fontFamily="IBM Plex Mono, monospace" fontSize="7.5" letterSpacing="1.4" fill={STEEL_LIGHT} opacity="0.8">
           {label}
@@ -278,7 +278,7 @@ function Callout({ x, y, text, anchor = 'start' }) {
       >
         {text}
       </text>
-      <path d={`M${x} ${y + 5} v8`} stroke={AMBER} strokeWidth="1" opacity="0.7" />
+      <path d={`M${x} ${y + 5} v8`} stroke={BRAND} strokeWidth="1" opacity="0.7" />
     </g>
   )
 }

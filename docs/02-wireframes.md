@@ -67,7 +67,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 │  ✓ Application engineering ✓ Spares and service ✓ Turnkey          │
 │                                        ┌─────────────────────────┐ │
 │                                        │ Track Jaw Prime         │ │
-│                                        │   machine illustration  │ │
+│                                        │   machine record panel│ │
 │                                        │ feed opening│capacity│wt │ │
 │                                        └─────────────────────────┘ │
 ├────────────────────────────────────────────────────────────────────┤
@@ -79,7 +79,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ├────────────────────────────────────────────────────────────────────┤
 │ PRODUCT CATEGORIES (white)                                         │
 │  Heading + intro + [View all products]                             │
-│  6 category cards (art, count, name, description, outcome)         │
+│  6 category cards (index, count, name, description, outcome)         │
 │  footer row: “Not sure?” + compare link                            │
 ├────────────────────────────────────────────────────────────────────┤
 │ WHY PRALCKA (dark)                                                 │
@@ -88,10 +88,10 @@ These wireframes describe the shipped React templates. They are intentionally st
 ├────────────────────────────────────────────────────────────────────┤
 │ FEATURED SOLUTIONS (paper)                                         │
 │  Heading + [All solutions]                                         │
-│  3 cards: art, eyebrow, title, copy, bullets, link                 │
+│  3 cards: eyebrow, title, copy, bullets, link                 │
 ├────────────────────────────────────────────────────────────────────┤
 │ MANUFACTURING CREDIBILITY (white)                                  │
-│  Left: 2×2 capability panels + illustration disclaimer             │
+│  Left: 2×2 capability panels + verification note             │
 │  Right: heading, intro, 4 checks, 1985 / 2009 / 15 stats, CTAs     │
 ├────────────────────────────────────────────────────────────────────┤
 │ PROJECTS (clay)                                                    │
@@ -115,7 +115,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 **Conversion intent:** the hero captures high-intent buyers; the finder captures researchers; category cards serve catalogue browsers; the final CTA catches readers who scrolled the full page.
 
-**Mobile order:** identical. Hero art follows the copy. Trust strip becomes a 2-column grid. Finder becomes a single-column wizard. Category cards stack. Why grid becomes one column. Featured solutions stack. Manufacturing panels stack before the copy. Project cards stack. FAQ remains below the heading.
+**Mobile order:** identical. Hero machine-file panel follows the copy. Trust strip becomes a 2-column grid. Finder becomes a single-column wizard. Category cards stack. Why grid becomes one column. Featured solutions stack. Manufacturing panels stack before the copy. Project cards stack. FAQ remains below the heading.
 
 ---
 
@@ -147,7 +147,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 **Filters:** family (URL `?family=`), search, stage, mobility, capacity band, sort. All client-side; no page reload. Active filter count is announced.
 
-**Product card:** family badge, compare toggle, illustration, category, name, tagline, capacity or mobility, view link.
+**Product card:** family badge, compare toggle, category, name, tagline, capacity or mobility, view link.
 
 ---
 
@@ -157,7 +157,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ┌────────────────────────────────────────────────────────────────────┐
 │ PAGE HERO (dark, two columns)                                      │
 │  breadcrumb · family · H1 · tagline · meta · CTAs                  │
-│  Aside: machine illustration + 3 highlight figures                 │
+│  Aside: machine record + 3 highlight figures + diagram link        │
 ├────────────────────────────────────────────────────────────────────┤
 │ STICKY SECTION NAV: Overview · Specifications · Support · FAQs      │
 ├────────────────────────────────────────────────────────────────────┤
@@ -185,7 +185,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-**Data dependency:** name, family, category, mobility, stages, art, tagline, summary, description, bestFor, highlights, features, specs, maintenance, spares, related, brochure, FAQs, finder metadata, SEO.
+**Data dependency:** name, family, category, mobility, stages, tagline, summary, description, bestFor, highlights, features, specs, maintenance, spares, related, brochure, FAQs, finder metadata, SEO.
 
 **Trust handling:** specifications are labelled indicative; brochure is a request, not a dead download; spares require serial number confirmation.
 
@@ -196,7 +196,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ```
 ┌────────────────────────────────────────────────────────────────────┐
 │ HERO: breadcrumb · “Solution” · H1 · summary · meta · CTAs          │
-│ Aside: schematic process illustration                              │
+│ Aside: none — process shown as a numbered step list              │
 ├────────────────────────────────────────────────────────────────────┤
 │ THE PROBLEM (7/5)                                                  │
 │  Left: heading + challenge copy                                    │
@@ -204,10 +204,10 @@ These wireframes describe the shipped React templates. They are intentionally st
 ├────────────────────────────────────────────────────────────────────┤
 │ THE APPROACH (5/7)                                                 │
 │  Left: heading + “interfaces are part of the scope” card           │
-│  Right: approach copy + 4–5 step process flow                      │
+│  Right: approach copy + 4–5 numbered steps                         │
 ├────────────────────────────────────────────────────────────────────┤
 │ EQUIPMENT (white)                                                  │
-│  Rows: art thumb · badges · name · role · stage/mobility · link     │
+│  Rows: index · badges · name · role · stage/mobility · link         │
 ├────────────────────────────────────────────────────────────────────┤
 │ OUTCOMES + REFERENCE PROFILE (clay, 6/6)                           │
 │  Left: 4 outcome checks                                            │
@@ -226,7 +226,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ```
 ┌────────────────────────────────────────────────────────────────────┐
 │ HERO: breadcrumb · “Industry” · H1 · intro · meta · CTAs            │
-│ Aside: illustration + typical feed/output strip                    │
+│ Aside: sector file + typical feed/output facts                      │
 ├────────────────────────────────────────────────────────────────────┤
 │ OPERATING REALITY (7/5)                                            │
 │  Left: heading, short copy, “common failure points” list            │
@@ -252,7 +252,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ```
 ┌────────────────────────────────────────────────────────────────────┐
 │ HERO: breadcrumb · “Capability” · H1 · summary · meta · CTAs        │
-│ Aside: illustration with capability icon and location               │
+│ Aside: capability record with icon and location                    │
 ├────────────────────────────────────────────────────────────────────┤
 │ HOW IT WORKS (7/5)                                                 │
 │  Left: intro + 4 pillar panels (2×2)                               │
@@ -294,7 +294,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ```
 ┌────────────────────────────────────────────────────────────────────┐
 │ HERO: H1, intro, heritage/incorporated/works meta, CTAs            │
-│ Aside: factory illustration + location strip                       │
+│ Aside: works and head-office panel + diagram link                  │
 ├────────────────────────────────────────────────────────────────────┤
 │ WHO WE ARE (7/5)                                                   │
 │  Left: three paragraphs                                            │
@@ -372,7 +372,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 │ OR                                                                 │
 │ Toolbar: count · “add N more” · [ ] show differences only           │
 │ Table: specification | product 1 | product 2 | product 3            │
-│   Header cells: art, name, family, remove                           │
+│   Header cells: family, name, remove                                │
 │   Rows: family, type, mobility, stage, then union of spec labels    │
 │   Missing values: —                                                 │
 │ Disclaimer + [Discuss the shortlist]                                │
@@ -386,7 +386,32 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 ---
 
-## 13. 404
+## 13. Machine diagrams (`/diagrams`)
+
+```
+┌────────────────────────────────────────────────────────────────────┐
+│ HERO: “Technical library” · H1 · intro · meta · [Request drawings]  │
+├────────────────────────────────────────────────────────────────────┤
+│ NOTICE STRIP: illustrative drawings — not for construction          │
+├────────────────────────────────────────────────────────────────────┤
+│ FAMILY GROUP 1..6 (alternating paper/white)                         │
+│  family heading + drawing count                                     │
+│  2-column figure grid, each:                                        │
+│   drawing panel · badges · name · tagline · stages · specs link      │
+├────────────────────────────────────────────────────────────────────┤
+│ PROCESS DIAGRAMS (dark)                                             │
+│  Left: plant stages schematic  │  Right: production flow schematic  │
+│  Indicative-layout note                                             │
+├────────────────────────────────────────────────────────────────────┤
+│ FINAL CTA: request the controlled drawing for your project          │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+**Rule:** all `MachineArt` schematics and the horizontal `ProcessFlow` live on this page only. Content pages use text/spec panels and the vertical `StepList`. Each figure carries `id="diagram-{slug}"` so product, industry and capability pages can deep-link to it.
+
+---
+
+## 14. 404
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -399,15 +424,16 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 ---
 
-## 14. Responsive behaviour summary
+## 15. Responsive behaviour summary
 
 | Element | Desktop | Tablet | Mobile |
 |---|---|---|---|
 | Header nav | Full mega menu | Hamburger | Hamburger |
-| Hero | 7/5 split | Stacked | Stacked, art after copy |
+| Hero | 7/5 split | Stacked | Stacked, panel after copy |
 | Trust strip | 6 columns | 3 columns | 2 columns |
 | Finder | 5/7 split, sticky intro | Stacked | Single column |
 | Product grid | 3 columns | 2 columns | 1 column |
+| Diagram grid | 2 columns | 2 columns | 1 column |
 | Detail pages | 7/5 or 5/7 | Stacked | Stacked |
 | Compare table | Full width | Horizontal scroll | Horizontal scroll |
 | Sticky bars | Compare tray only | Compare tray | Action bar + compare tray |
@@ -415,7 +441,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 ---
 
-## 15. Accessibility notes by template
+## 16. Accessibility notes by template
 
 - One `h1` per page; section headings descend in order.
 - Skip link targets `#main`.
@@ -426,4 +452,4 @@ These wireframes describe the shipped React templates. They are intentionally st
 - Compare toggle uses `aria-pressed`; remove buttons have descriptive labels.
 - Tables include a caption; row headers use `<th scope="row">`.
 - Motion respects `prefers-reduced-motion`.
-- Focus ring is a 2px amber outline with 3px offset.
+- Focus ring is a 2px brand-cyan outline with 3px offset.

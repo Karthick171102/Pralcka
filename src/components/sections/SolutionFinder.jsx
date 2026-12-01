@@ -11,7 +11,6 @@ import {
   Tractor,
   Truck,
 } from 'lucide-react'
-import MachineArt from '../art/MachineArt'
 import Button from '../ui/Button'
 import Badge from '../ui/Badge'
 import { SelectField, TextField } from '../forms/Fields'
@@ -167,8 +166,8 @@ export default function SolutionFinder() {
     <div className="border border-ink-900/10 bg-white shadow-card">
       <div className="flex items-center justify-between gap-4 border-b border-ink-900/10 bg-ink-950 px-5 py-4 sm:px-7">
         <div className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full border border-amber-500/50">
-            <Compass className="h-3.5 w-3.5 text-amber-400" strokeWidth={1.8} />
+          <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full border border-brand-500/50">
+            <Compass className="h-3.5 w-3.5 text-brand-400" strokeWidth={1.8} />
           </span>
           <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-steel-300">Solution finder</p>
         </div>
@@ -187,17 +186,17 @@ export default function SolutionFinder() {
                 <div
                   className={cn(
                     'h-1 w-full rounded-full transition-colors',
-                    complete || active ? 'bg-amber-500' : 'bg-ink-900/10',
+                    complete || active ? 'bg-brand-500' : 'bg-ink-900/10',
                   )}
                 />
                 <div className="mt-2 flex items-center gap-1.5">
                   {complete ? (
-                    <Check aria-hidden="true" className="h-3 w-3 text-amber-600" strokeWidth={2.4} />
+                    <Check aria-hidden="true" className="h-3 w-3 text-brand-600" strokeWidth={2.4} />
                   ) : (
                     <span
                       className={cn(
                         'font-mono text-[0.58rem]',
-                        active ? 'text-amber-700' : 'text-steel-400',
+                        active ? 'text-brand-700' : 'text-steel-400',
                       )}
                     >
                       0{item.id}
@@ -222,8 +221,8 @@ export default function SolutionFinder() {
         {isResults ? (
           <div>
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100">
-                <Check aria-hidden="true" className="h-4 w-4 text-amber-700" strokeWidth={2.2} />
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100">
+                <Check aria-hidden="true" className="h-4 w-4 text-brand-700" strokeWidth={2.2} />
               </span>
               <div>
                 <h3 ref={headingRef} tabIndex={-1} className="font-display text-[1.35rem] font-semibold text-ink-900 outline-none">
@@ -262,13 +261,22 @@ export default function SolutionFinder() {
                   key={entry.product.slug}
                   className="grid gap-4 border border-ink-900/10 p-4 sm:grid-cols-[150px_1fr] sm:items-center sm:p-5"
                 >
-                  <div className="relative h-[96px] overflow-hidden bg-gradient-to-br from-ink-800 to-ink-950">
-                    <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-                    <MachineArt variant={entry.product.art} decorative className="relative h-full w-full p-1" />
+                  <div className="flex h-[96px] flex-col justify-between border border-ink-900/10 bg-paper p-3">
+                    <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-500">
+                      Capacity*
+                    </span>
+                    <div>
+                      <p className="font-display text-[1.35rem] font-semibold leading-none text-ink-900">
+                        {entry.range.min}–{entry.range.max}
+                      </p>
+                      <p className="mt-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-steel-500">
+                        TPH
+                      </p>
+                    </div>
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-amber-700">
+                      <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-brand-700">
                         Option {String(index + 1).padStart(2, '0')}
                       </span>
                       <Badge tone="steel">{entry.product.family}</Badge>
@@ -279,7 +287,7 @@ export default function SolutionFinder() {
                       </h4>
                       <Link
                         to={`/products/${entry.product.slug}`}
-                        className="inline-flex items-center gap-1 text-[0.74rem] font-medium text-ink-900 hover:text-amber-700"
+                        className="inline-flex items-center gap-1 text-[0.74rem] font-medium text-ink-900 hover:text-brand-700"
                       >
                         View machine
                         <ArrowRight aria-hidden="true" className="h-3 w-3" strokeWidth={1.8} />
@@ -301,7 +309,7 @@ export default function SolutionFinder() {
             </div>
 
             {result?.note ? (
-              <p className="mt-4 border-l-2 border-amber-500 bg-amber-100/40 p-3 text-[0.74rem] leading-5 text-amber-900">
+              <p className="mt-4 border-l-2 border-brand-500 bg-brand-100/40 p-3 text-[0.74rem] leading-5 text-brand-900">
                 {result.note}
               </p>
             ) : null}
@@ -315,7 +323,7 @@ export default function SolutionFinder() {
                       {node}
                     </span>
                     {index < list.length - 1 ? (
-                      <ArrowRight aria-hidden="true" className="h-3 w-3 text-amber-600" strokeWidth={2} />
+                      <ArrowRight aria-hidden="true" className="h-3 w-3 text-brand-600" strokeWidth={2} />
                     ) : null}
                   </li>
                 ))}
@@ -413,7 +421,7 @@ export default function SolutionFinder() {
                 />
                 <fieldset>
                   <legend className="text-[0.78rem] font-medium text-ink-800">
-                    Mobility preference <span aria-hidden="true" className="text-amber-700">*</span>
+                    Mobility preference <span aria-hidden="true" className="text-brand-700">*</span>
                   </legend>
                   <div className="mt-2 grid grid-cols-2 gap-2.5">
                     {mobilityCards.map((card) => {
@@ -425,7 +433,7 @@ export default function SolutionFinder() {
                           className={cn(
                             'relative flex cursor-pointer flex-col gap-1.5 border p-3 transition-colors',
                             checked
-                              ? 'border-amber-500 bg-amber-100/40'
+                              ? 'border-brand-500 bg-brand-100/40'
                               : 'border-ink-900/15 bg-white hover:border-ink-900/35',
                           )}
                         >
@@ -439,7 +447,7 @@ export default function SolutionFinder() {
                           />
                           <Icon
                             aria-hidden="true"
-                            className={cn('h-5 w-5', checked ? 'text-amber-700' : 'text-steel-500')}
+                            className={cn('h-5 w-5', checked ? 'text-brand-700' : 'text-steel-500')}
                             strokeWidth={1.6}
                           />
                           <span className="text-[0.82rem] font-medium text-ink-900">{card.label}</span>

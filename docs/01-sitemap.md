@@ -58,6 +58,7 @@ Every page has one primary conversion route (request a quotation / consultation)
 | `/projects` | Project index | Installation profiles with approval status | Discuss a similar project |
 | `/about` | About | Company story, timeline, principles, works | Request a consultation |
 | `/resources` | Resource library | Brochures, guides, field notes, FAQs | Request a document |
+| `/diagrams` | Technical library | Consolidated machine and process diagrams | Request a drawing |
 | `/contact` | Contact | Five enquiry journeys, direct lines, map | Submit enquiry |
 | `/privacy` | Privacy notice | Data handling (draft, legal review required) | Email privacy |
 | `*` | 404 | Recovery page | Browse products |

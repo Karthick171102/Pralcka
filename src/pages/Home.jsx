@@ -13,7 +13,6 @@ import {
   SlidersHorizontal,
   Wrench,
 } from 'lucide-react'
-import MachineArt from '../components/art/MachineArt'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
 import SectionHead from '../components/ui/SectionHead'
@@ -140,15 +139,15 @@ export default function Home() {
         <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
         <div
           aria-hidden="true"
-          className="absolute left-1/2 top-0 h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-amber-500/50 to-transparent"
+          className="absolute left-1/2 top-0 h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-500/50 to-transparent"
         />
 
         <div className="shell relative grid gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-20">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
               </span>
               <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-steel-300">
                 Madurai, India <span className="mx-1 text-steel-600">/</span> Manufacturing since 1985
@@ -160,7 +159,7 @@ export default function Home() {
               <br />
               crushing solutions
               <br />
-              <span className="text-amber-400">for reliable productivity.</span>
+              <span className="text-brand-400">for reliable productivity.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-[1.02rem] leading-7 text-steel-300 sm:text-lg sm:leading-8">
@@ -181,7 +180,7 @@ export default function Home() {
               {['Application engineering included', 'Spares and service support', 'Turnkey plant capability'].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-1.5 text-[0.72rem] text-steel-400">
-                    <Check aria-hidden="true" className="h-3.5 w-3.5 text-amber-500" strokeWidth={2.4} />
+                    <Check aria-hidden="true" className="h-3.5 w-3.5 text-brand-500" strokeWidth={2.4} />
                     {item}
                   </li>
                 ),
@@ -193,39 +192,61 @@ export default function Home() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-8 rounded-full bg-amber-500/[0.07] blur-3xl"
+                className="absolute -inset-8 rounded-full bg-brand-500/[0.07] blur-3xl"
               />
               <div className="corner-frame relative border border-white/10 bg-white/[0.025]">
                 <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                     <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-steel-300">
-                      Track Jaw Prime
+                      Machine file
                     </span>
                   </div>
                   <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-500">
-                    Primary / Track
+                    Track Jaw Prime
                   </span>
                 </div>
 
-                <div className="relative px-2 pb-2 pt-4">
-                  <MachineArt variant="trackJaw" annotate className="w-full animate-drift" />
-                </div>
+                <div className="p-5 sm:p-6">
+                  <p className="eyebrow-dark">Primary · Track-mounted</p>
+                  <p className="mt-3 font-display text-[1.4rem] font-semibold leading-snug text-white">
+                    {trackJaw?.tagline}
+                  </p>
 
-                <dl className="grid grid-cols-3 border-t border-white/10">
-                  {trackJaw?.highlights?.map((item) => (
-                    <div key={item.label} className="border-r border-white/10 px-3 py-3 last:border-r-0">
-                      <dt className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-steel-500">
-                        {item.label}
-                      </dt>
-                      <dd className="mt-1 font-display text-[0.88rem] font-medium text-white">{item.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                  <dl className="mt-6 grid grid-cols-3 border-y border-white/10">
+                    {trackJaw?.highlights?.map((item) => (
+                      <div key={item.label} className="border-r border-white/10 px-3 py-3 first:pl-0 last:border-r-0 last:pr-0">
+                        <dt className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-steel-500">
+                          {item.label}
+                        </dt>
+                        <dd className="mt-1 font-display text-[0.86rem] font-medium leading-tight text-white">
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link
+                      to={`/products/${trackJaw?.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 transition-colors hover:text-brand-300"
+                    >
+                      View the machine
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    </Link>
+                    <Link
+                      to={`/diagrams#diagram-${trackJaw?.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[0.78rem] text-steel-300 transition-colors hover:text-white"
+                    >
+                      Technical diagram
+                      <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    </Link>
+                  </div>
+                </div>
               </div>
 
-              <div className="absolute -bottom-5 -left-3 hidden items-center gap-2 border border-amber-500/40 bg-ink-950 px-3 py-2 sm:flex">
-                <Factory aria-hidden="true" className="h-4 w-4 text-amber-500" strokeWidth={1.7} />
+              <div className="absolute -bottom-5 -left-3 hidden items-center gap-2 border border-brand-500/40 bg-ink-950 px-3 py-2 sm:flex">
+                <Factory aria-hidden="true" className="h-4 w-4 text-brand-500" strokeWidth={1.7} />
                 <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-300">
                   In-house manufactured
                 </span>
@@ -233,7 +254,7 @@ export default function Home() {
             </div>
 
             <p className="mt-8 text-right font-mono text-[0.55rem] uppercase tracking-[0.14em] text-steel-600">
-              Technical illustration · not to scale
+              Illustrative specifications · confirm the current data sheet
             </p>
           </div>
         </div>
@@ -302,7 +323,7 @@ export default function Home() {
                   return (
                     <li key={item.title} className="flex gap-3.5">
                       <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-ink-900/15 bg-white">
-                        <Icon aria-hidden="true" className="h-4 w-4 text-amber-700" strokeWidth={1.7} />
+                        <Icon aria-hidden="true" className="h-4 w-4 text-brand-700" strokeWidth={1.7} />
                       </span>
                       <div>
                         <p className="font-display text-[0.92rem] font-semibold text-ink-900">{item.title}</p>
@@ -343,14 +364,18 @@ export default function Home() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {families.map((family, index) => (
               <Reveal key={family.key} delay={index * 60}>
-                <CategoryCard family={family} count={getProductsByFamily(family.key).length} />
+                <CategoryCard
+                  family={family}
+                  count={getProductsByFamily(family.key).length}
+                  index={index}
+                />
               </Reveal>
             ))}
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ink-900/10 pt-5">
             <p className="text-[0.78rem] text-steel-500">
               Not sure which family fits?{' '}
-              <Link to="/contact?type=sales" className="font-medium text-ink-900 underline decoration-amber-500 decoration-2 underline-offset-2">
+              <Link to="/contact?type=sales" className="font-medium text-ink-900 underline decoration-brand-500 decoration-2 underline-offset-2">
                 Send your requirement
               </Link>{' '}
               and we will narrow it down.
@@ -388,7 +413,7 @@ export default function Home() {
                 return (
                   <div key={point.title} className="group bg-ink-950 p-6 transition-colors hover:bg-ink-900">
                     <div className="flex items-start justify-between gap-4">
-                      <span className="flex h-9 w-9 items-center justify-center border border-white/15 text-amber-400 transition-colors group-hover:border-amber-500/50">
+                      <span className="flex h-9 w-9 items-center justify-center border border-white/15 text-brand-400 transition-colors group-hover:border-brand-500/50">
                         <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.6} />
                       </span>
                       <span className="font-mono text-[0.6rem] text-steel-600">0{index + 1}</span>
@@ -420,15 +445,12 @@ export default function Home() {
             {featuredSolutions.map((solution, index) => (
               <Reveal key={solution.title} delay={index * 80}>
                 <article className="group flex h-full flex-col overflow-hidden border border-ink-900/10 bg-white transition-shadow hover:shadow-lift">
-                  <div className="relative h-[190px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
-                    <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-                    <MachineArt
-                      variant={solution.art}
-                      decorative
-                      className="absolute inset-0 h-full w-full p-2 transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute left-4 top-4 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-amber-500">
+                  <div className="flex items-center justify-between gap-3 border-b border-ink-900/10 bg-paper px-6 py-4">
+                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-brand-700">
                       {solution.eyebrow}
+                    </span>
+                    <span className="font-display text-[1.15rem] font-semibold text-ink-900/20">
+                      0{index + 1}
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
@@ -437,14 +459,14 @@ export default function Home() {
                     <ul className="mt-4 space-y-2">
                       {solution.bullets.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2 text-[0.78rem] text-ink-800">
-                          <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" strokeWidth={2.2} />
+                          <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
                           {bullet}
                         </li>
                       ))}
                     </ul>
                     <Link
                       to={solution.to}
-                      className="mt-auto inline-flex items-center gap-2 border-t border-ink-900/10 pt-4 text-[0.8rem] font-medium text-ink-900 transition-colors hover:text-amber-700"
+                      className="mt-auto inline-flex items-center gap-2 border-t border-ink-900/10 pt-4 text-[0.8rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
                     >
                       Explore this solution
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
@@ -467,7 +489,7 @@ export default function Home() {
                 return (
                   <div key={step.title} className="group bg-white p-6">
                     <div className="flex items-start justify-between gap-4">
-                      <span className="flex h-10 w-10 items-center justify-center border border-ink-900/15 bg-steel-50 text-amber-700 transition-colors group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-ink-950">
+                      <span className="flex h-10 w-10 items-center justify-center border border-ink-900/15 bg-steel-50 text-brand-700 transition-colors group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-ink-950">
                         <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
                       </span>
                       <span className="font-mono text-[0.6rem] text-steel-400">0{index + 1}</span>
@@ -479,7 +501,7 @@ export default function Home() {
               })}
             </div>
             <p className="mt-4 flex items-start gap-2 font-mono text-[0.58rem] uppercase leading-5 tracking-[0.1em] text-steel-500">
-              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-500" />
+              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
               Illustrative capability map. Approved factory, CNC, QA and spares photography to replace these panels
               before launch.
             </p>
@@ -499,7 +521,7 @@ export default function Home() {
                 'Spares identified against the machine record',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[0.86rem] text-ink-800">
-                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.2} />
                   {item}
                 </li>
               ))}
@@ -554,7 +576,7 @@ export default function Home() {
 
           <div className="mt-8 grid gap-6 border border-ink-900/10 bg-ink-950 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-amber-400">Our proof standard</p>
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-400">Our proof standard</p>
               <h3 className="mt-2 font-display text-[1.2rem] font-semibold text-white">
                 No borrowed logos. No recycled quotes.
               </h3>
@@ -566,7 +588,7 @@ export default function Home() {
             <ul className="grid gap-2 sm:grid-cols-2 lg:col-span-5">
               {proofStandard.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[0.78rem] text-steel-300">
-                  <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" strokeWidth={2.2} />
+                  <Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={2.2} />
                   {item}
                 </li>
               ))}

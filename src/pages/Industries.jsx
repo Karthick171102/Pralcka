@@ -5,7 +5,6 @@ import Button from '../components/ui/Button'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import CTASection from '../components/ui/CTASection'
-import MachineArt from '../components/art/MachineArt'
 import { industries } from '../data/industries'
 import { getProduct } from '../data/products'
 import { site } from '../data/site'
@@ -82,26 +81,26 @@ export default function Industries() {
               return (
                 <Reveal key={industry.slug} delay={index * 50}>
                   <article className="group grid overflow-hidden border border-ink-900/10 bg-white transition-all duration-300 hover:border-ink-900/25 hover:shadow-lift lg:grid-cols-12">
-                    <Link
-                      to={`/industries/${industry.slug}`}
-                      className="relative min-h-[210px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 lg:col-span-4"
-                    >
+                    <div className="relative flex min-h-[190px] flex-col justify-between overflow-hidden bg-ink-950 p-6 lg:col-span-4">
                       <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-                      <MachineArt
-                        variant={industry.art}
-                        decorative
-                        className="absolute inset-0 h-full w-full p-4 transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                      <span className="absolute left-4 top-4 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-amber-500">
-                        {String(index + 1).padStart(2, '0')} / Sector
+                      <span className="relative font-display text-[3.2rem] font-semibold leading-none text-brand-400/80">
+                        {String(index + 1).padStart(2, '0')}
                       </span>
-                    </Link>
+                      <div className="relative">
+                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-steel-500">
+                          Sector
+                        </span>
+                        <p className="mt-1 font-display text-[1.15rem] font-semibold text-white">
+                          {industry.name}
+                        </p>
+                      </div>
+                    </div>
 
                     <div className="flex flex-col p-6 lg:col-span-8 sm:p-7">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <h2 className="font-display text-[1.35rem] font-semibold text-ink-900">
-                            <Link to={`/industries/${industry.slug}`} className="transition-colors hover:text-amber-700">
+                            <Link to={`/industries/${industry.slug}`} className="transition-colors hover:text-brand-700">
                               {industry.name}
                             </Link>
                           </h2>
@@ -124,7 +123,7 @@ export default function Industries() {
                       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                         {industry.benefits.slice(0, 4).map((benefit) => (
                           <li key={benefit} className="flex items-start gap-2 text-[0.79rem] leading-6 text-ink-800">
-                            <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-600" strokeWidth={2.2} />
+                            <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
                             {benefit}
                           </li>
                         ))}
@@ -136,7 +135,7 @@ export default function Industries() {
                         </span>
                         <Link
                           to={`/industries/${industry.slug}`}
-                          className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-amber-700"
+                          className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
                         >
                           Explore this sector
                           <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -167,7 +166,7 @@ export default function Industries() {
             <div className="grid gap-px overflow-hidden border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2">
               {crossCutting.map((item, index) => (
                 <div key={item.title} className="bg-paper p-6">
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-amber-700">
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brand-700">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3 className="mt-3 font-display text-[1rem] font-semibold text-ink-900">{item.title}</h3>

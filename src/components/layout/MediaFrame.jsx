@@ -20,7 +20,7 @@ export default function MediaFrame({ children, label, caption, className, bodyCl
       />
       {label ? (
         <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />
           <span
             className={cn(
               'font-mono text-[0.6rem] uppercase tracking-[0.16em]',

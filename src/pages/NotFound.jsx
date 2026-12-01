@@ -50,14 +50,14 @@ export default function NotFound() {
                 className="group flex items-start justify-between gap-5 border border-ink-900/10 bg-white p-5 transition-colors hover:border-ink-900/30 sm:p-6"
               >
                 <div>
-                  <p className="font-display text-[1.05rem] font-semibold text-ink-900 group-hover:text-amber-700">
+                  <p className="font-display text-[1.05rem] font-semibold text-ink-900 group-hover:text-brand-700">
                     {link.label}
                   </p>
                   <p className="mt-1.5 text-[0.82rem] leading-6 text-steel-600">{link.description}</p>
                 </div>
                 <ArrowRight
                   aria-hidden="true"
-                  className="mt-1 h-4 w-4 shrink-0 text-steel-400 transition-transform group-hover:translate-x-1 group-hover:text-amber-700"
+                  className="mt-1 h-4 w-4 shrink-0 text-steel-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-700"
                   strokeWidth={1.8}
                 />
               </Link>
@@ -66,7 +66,7 @@ export default function NotFound() {
 
           <div className="mt-8 flex flex-col gap-4 border border-ink-900/10 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-amber-700">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-brand-700">
                 <Search aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <div>

@@ -31,12 +31,14 @@ Explore products
 ✓ Spares and service support
 ✓ Turnkey plant capability
 
-**Machine card**
-- Label: Track Jaw Prime
-- Meta: Primary / Track
+**Machine file panel**
+- Header: Machine file / Track Jaw Prime
+- Eyebrow: Primary · Track-mounted
+- Line: Primary crushing that follows the rock face.
 - Figures: Feed opening 900 × 600 mm* · Capacity 120–250 TPH* · Transport weight 34 t*
 - Badge: In-house manufactured
-- Caption: Technical illustration · not to scale
+- Links: View the machine · Technical diagram
+- Caption: Illustrative specifications · confirm the current data sheet
 
 ---
 
@@ -264,8 +266,8 @@ Sub-assembly and final assembly with clearance, torque and run-in checks recorde
 **Spares and dispatch**
 Wear parts and critical spares identified against the machine record, with dispatch coordinated to site.
 
-**Illustration note**
-Illustrative capability map. Approved factory, CNC, QA and spares photography to replace these panels before launch.
+**Verification note**
+Text-only capability panels. Approved factory, CNC, QA and spares photography to replace them before launch.
 
 **Right column**
 

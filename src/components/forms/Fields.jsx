@@ -15,7 +15,7 @@ export function FieldShell({ label, name, required, error, hint, children, class
       <label htmlFor={name} className="text-[0.78rem] font-medium text-ink-800">
         {label}
         {required ? (
-          <span aria-hidden="true" className="ml-1 text-amber-700">
+          <span aria-hidden="true" className="ml-1 text-brand-700">
             *
           </span>
         ) : (
@@ -163,7 +163,7 @@ export function FileField({ label, name, file, onChange, error, hint, accept, re
         }}
         className={cn(
           'relative flex flex-col items-start gap-2 border border-dashed bg-white p-4 transition-colors',
-          dragging ? 'border-amber-500 bg-amber-100/40' : 'border-ink-900/25',
+          dragging ? 'border-brand-500 bg-brand-100/40' : 'border-ink-900/25',
           error && 'border-red-600/70',
         )}
       >
@@ -184,13 +184,13 @@ export function FileField({ label, name, file, onChange, error, hint, accept, re
           </div>
         ) : (
           <>
-            <UploadCloud aria-hidden="true" className="h-5 w-5 text-amber-600" strokeWidth={1.7} />
+            <UploadCloud aria-hidden="true" className="h-5 w-5 text-brand-600" strokeWidth={1.7} />
             <p className="text-[0.78rem] leading-5 text-steel-600">
               Drag a file here, or{' '}
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="font-medium text-ink-900 underline decoration-amber-500 decoration-2 underline-offset-2 hover:text-amber-700"
+                className="font-medium text-ink-900 underline decoration-brand-500 decoration-2 underline-offset-2 hover:text-brand-700"
               >
                 browse
               </button>
@@ -225,7 +225,7 @@ export function CheckboxField({ name, checked, onChange, error, children }) {
           onChange={onChange}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-ink-900/30 text-amber-600 accent-amber-600"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-ink-900/30 text-brand-600 accent-brand-600"
         />
         <label htmlFor={name} className="text-[0.76rem] leading-5 text-steel-600">
           {children}

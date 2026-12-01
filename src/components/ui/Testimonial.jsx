@@ -57,7 +57,7 @@ export default function Testimonial({
   return (
     <figure className={cn('flex h-full flex-col justify-between border border-ink-900/10 bg-white p-6', className)}>
       <div>
-        <Quote aria-hidden="true" className="h-6 w-6 text-amber-500" strokeWidth={1.6} />
+        <Quote aria-hidden="true" className="h-6 w-6 text-brand-500" strokeWidth={1.6} />
         <blockquote className="mt-4 text-[0.95rem] leading-7 text-ink-800">“{quote}”</blockquote>
       </div>
       <figcaption className="mt-6 flex items-start gap-3 border-t border-ink-900/10 pt-4">

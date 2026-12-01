@@ -82,7 +82,7 @@ export default function Projects() {
         <div className="shell">
           <div className="grid gap-6 border border-ink-900/10 bg-ink-950 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-amber-400">Our proof standard</p>
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-400">Our proof standard</p>
               <h2 className="mt-2 font-display text-[1.35rem] font-semibold text-white">
                 No borrowed logos. No recycled quotations.
               </h2>
@@ -94,7 +94,7 @@ export default function Projects() {
             <ul className="grid gap-2 sm:grid-cols-2 lg:col-span-5">
               {proofStandard.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[0.79rem] leading-6 text-steel-300">
-                  <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-500" strokeWidth={2.2} />
+                  <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={2.2} />
                   {item}
                 </li>
               ))}
@@ -118,7 +118,7 @@ export default function Projects() {
             ))}
           </div>
           <p className="mt-6 flex items-start gap-2 text-[0.72rem] leading-5 text-steel-500">
-            <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" strokeWidth={1.8} />
+            <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" strokeWidth={1.8} />
             Profiles marked “Customer approval pending” are working records. They must not be presented as public
             references until written approval is on file. [verify before publishing]
           </p>
@@ -140,7 +140,7 @@ export default function Projects() {
           </div>
           <div className="mt-6 flex flex-col gap-3 border border-ink-900/10 bg-paper p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <FileCheck2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" strokeWidth={1.8} />
+              <FileCheck2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" strokeWidth={1.8} />
               <p className="text-[0.8rem] leading-6 text-steel-600">
                 Are you a Pralcka customer? If you are willing to approve a statement and outcome data, we would like
                 to hear from you.

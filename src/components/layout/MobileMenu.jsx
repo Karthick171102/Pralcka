@@ -112,7 +112,7 @@ export default function MobileMenu({ open, onClose }) {
                               <Link
                                 to={group.to}
                                 onClick={onClose}
-                                className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-amber-500"
+                                className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brand-500"
                               >
                                 {group.title}
                               </Link>
@@ -189,15 +189,15 @@ export default function MobileMenu({ open, onClose }) {
 
         <div className="mt-8 space-y-3 border-t border-white/10 pt-6 text-[0.82rem] text-steel-400">
           <a href={site.phone.href} className="flex items-center gap-3 hover:text-white">
-            <Phone aria-hidden="true" className="h-4 w-4 text-amber-500" strokeWidth={1.8} />
+            <Phone aria-hidden="true" className="h-4 w-4 text-brand-500" strokeWidth={1.8} />
             {site.phone.display}
           </a>
           <a href={`mailto:${site.email.sales}`} className="flex items-center gap-3 hover:text-white">
-            <Mail aria-hidden="true" className="h-4 w-4 text-amber-500" strokeWidth={1.8} />
+            <Mail aria-hidden="true" className="h-4 w-4 text-brand-500" strokeWidth={1.8} />
             {site.email.sales}
           </a>
           <p className="flex items-start gap-3">
-            <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" strokeWidth={1.8} />
+            <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" strokeWidth={1.8} />
             <span>
               {site.address.line1}
               <br />

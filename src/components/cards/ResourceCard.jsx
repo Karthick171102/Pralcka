@@ -12,7 +12,7 @@ export default function ResourceCard({ resource, className }) {
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <Badge tone={resource.type === 'Article' ? 'steel' : 'amber'}>{resource.type}</Badge>
+        <Badge tone={resource.type === 'Article' ? 'steel' : 'brand'}>{resource.type}</Badge>
         <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-400">{resource.meta}</span>
       </div>
       <h3 className="mt-4 font-display text-[1.05rem] font-semibold leading-snug text-ink-900">{resource.title}</h3>
@@ -22,7 +22,7 @@ export default function ResourceCard({ resource, className }) {
         {resource.type === 'Article' ? (
           <Link
             to={`/resources#${resource.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-ink-900 hover:text-amber-700"
+            className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-ink-900 hover:text-brand-700"
           >
             Read note
             <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -30,7 +30,7 @@ export default function ResourceCard({ resource, className }) {
         ) : (
           <Link
             to={`/contact?type=sales&interest=${resource.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-ink-900 hover:text-amber-700"
+            className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-ink-900 hover:text-brand-700"
           >
             <Download aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
             {resource.action}

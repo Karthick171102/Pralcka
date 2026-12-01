@@ -21,7 +21,7 @@ export default function Breadcrumbs({ items = [], tone = 'light', className }) {
               ) : (
                 <Link
                   to={item.to}
-                  className={cn('transition-colors', dark ? 'hover:text-amber-400' : 'hover:text-amber-700')}
+                  className={cn('transition-colors', dark ? 'hover:text-brand-400' : 'hover:text-brand-700')}
                 >
                   {item.name}
                 </Link>

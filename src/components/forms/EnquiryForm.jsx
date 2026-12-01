@@ -378,7 +378,7 @@ export default function EnquiryForm({ type = 'sales', className }) {
         />
       </div>
       <div className="border-b border-ink-900/10 p-6 sm:p-8">
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-amber-700">
+        <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-700">
           {type === 'sales' ? 'Sales enquiry' : type === 'service' ? 'Service request' : type === 'spares' ? 'Spare-parts enquiry' : type === 'dealer' ? 'Dealer / partnership' : 'Careers'}
         </p>
         <h2 className="mt-2 font-display text-[1.5rem] font-semibold text-ink-900">{copy.legend}</h2>
@@ -775,7 +775,7 @@ export default function EnquiryForm({ type = 'sales', className }) {
             />
             <CheckboxField name="consent" checked={values.consent} onChange={update} error={errors.consent}>
               I agree that Pralcka may contact me about this enquiry. I have read the{' '}
-              <Link to="/privacy" className="text-ink-900 underline decoration-amber-500 decoration-2 underline-offset-2">
+              <Link to="/privacy" className="text-ink-900 underline decoration-brand-500 decoration-2 underline-offset-2">
                 privacy notice
               </Link>
               . Consent can be withdrawn at any time.
@@ -785,7 +785,7 @@ export default function EnquiryForm({ type = 'sales', className }) {
 
         <div className="mt-8 flex flex-col gap-4 border-t border-ink-900/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-sm text-[0.68rem] leading-5 text-steel-500">
-            Fields marked <span className="text-amber-700">*</span> are required. We use your details only to
+            Fields marked <span className="text-brand-700">*</span> are required. We use your details only to
             respond to this enquiry.
           </p>
           <Button type="submit" size="lg" disabled={status === 'submitting'} className="shrink-0">

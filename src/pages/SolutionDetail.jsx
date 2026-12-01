@@ -5,9 +5,8 @@ import PageHero from '../components/ui/PageHero'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
 import SectionHead from '../components/ui/SectionHead'
-import ProcessFlow from '../components/ui/ProcessFlow'
+import StepList from '../components/ui/StepList'
 import CTASection from '../components/ui/CTASection'
-import MachineArt from '../components/art/MachineArt'
 import NotFound from './NotFound'
 import { getSolution, solutions } from '../data/solutions'
 import { getProduct } from '../data/products'
@@ -72,26 +71,13 @@ export default function SolutionDetail() {
             </Button>
           </>
         }
-        aside={
-          <div className="corner-frame border border-white/10 bg-white/[0.025] p-2">
-            <MachineArt variant={solution.art} annotate className="w-full" />
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-3 py-3">
-              <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-500">
-                Schematic process view
-              </span>
-              <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-600">
-                Not to scale
-              </span>
-            </div>
-          </div>
-        }
       />
 
       <section className="bg-white py-14 sm:py-16">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
               <span className="eyebrow">The problem</span>
             </div>
             <h2 className="display-3 mt-4 text-ink-900">Where this circuit usually goes wrong.</h2>
@@ -99,12 +85,12 @@ export default function SolutionDetail() {
           </div>
           <aside className="lg:col-span-5">
             <div className="border border-ink-900/10 bg-paper p-6">
-              <CircleAlert aria-hidden="true" className="h-5 w-5 text-amber-700" strokeWidth={1.7} />
+              <CircleAlert aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
               <p className="mt-4 tech-label">What we need to know</p>
               <ul className="mt-3 space-y-2.5">
                 {solution.considerations.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-[0.82rem] leading-6 text-ink-800">
-                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-amber-500" />
+                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
                     {item}
                   </li>
                 ))}
@@ -126,7 +112,7 @@ export default function SolutionDetail() {
               intro="The stages below are selected together. Changing one usually changes the load on the next."
             />
             <div className="mt-6 border border-ink-900/10 bg-white p-5">
-              <Layers aria-hidden="true" className="h-5 w-5 text-amber-700" strokeWidth={1.7} />
+              <Layers aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
               <p className="mt-3 text-[0.85rem] font-medium text-ink-900">Interfaces are part of the scope.</p>
               <p className="mt-1 text-[0.8rem] leading-6 text-steel-600">
                 Screen area, surge capacity, conveyor rates and chute design are agreed alongside the crusher
@@ -138,7 +124,7 @@ export default function SolutionDetail() {
             <p className="prose-p">{solution.approach}</p>
             <div className="mt-8">
               <p className="tech-label">Typical process</p>
-              <ProcessFlow steps={solution.flow} className="mt-6" />
+              <StepList steps={solution.flow} className="mt-6" />
             </div>
           </div>
         </div>
@@ -157,19 +143,17 @@ export default function SolutionDetail() {
             }
           />
           <div className="mt-8 divide-y divide-ink-900/10 border-y border-ink-900/10">
-            {equipment.map((item) => {
+            {equipment.map((item, index) => {
               if (!item.product) return null
               return (
                 <div key={item.slug} className="group grid gap-4 py-5 sm:grid-cols-12 sm:items-center">
                   <div className="sm:col-span-3">
-                    <div className="relative h-[92px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
-                      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-30" />
-                      <MachineArt
-                        variant={item.product.art}
-                        decorative
-                        className="absolute inset-0 h-full w-full p-1"
-                      />
-                    </div>
+                    <span className="font-display text-[1.8rem] font-semibold leading-none text-brand-500/30">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <p className="mt-2 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-500">
+                      Machine
+                    </p>
                   </div>
                   <div className="sm:col-span-5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -177,7 +161,7 @@ export default function SolutionDetail() {
                       <Badge tone="outline">{item.product.mobility}</Badge>
                     </div>
                     <h3 className="mt-2 font-display text-[1.08rem] font-semibold text-ink-900">
-                      <Link to={`/products/${item.product.slug}`} className="transition-colors hover:text-amber-700">
+                      <Link to={`/products/${item.product.slug}`} className="transition-colors hover:text-brand-700">
                         {item.product.name}
                       </Link>
                     </h3>
@@ -189,7 +173,7 @@ export default function SolutionDetail() {
                     </p>
                     <Link
                       to={`/products/${item.product.slug}`}
-                      className="mt-1 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-amber-700"
+                      className="mt-1 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
                     >
                       View machine
                       <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -207,14 +191,14 @@ export default function SolutionDetail() {
         <div className="shell relative grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
               <span className="eyebrow">What good looks like</span>
             </div>
             <h2 className="display-3 mt-4 text-ink-900">Outcomes this solution is designed for.</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {solution.outcomes.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 border border-ink-900/10 bg-white/70 p-3.5 text-[0.82rem] leading-6 text-ink-800">
-                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.2} />
                   {item}
                 </li>
               ))}
@@ -225,7 +209,7 @@ export default function SolutionDetail() {
             <div className="lg:col-span-6">
               <div className="h-full border border-ink-900/10 bg-ink-950 p-6 text-white sm:p-7">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-amber-400">
+                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-400">
                     Reference profile
                   </p>
                   <Badge tone="pending" dot>
@@ -247,7 +231,7 @@ export default function SolutionDetail() {
                 <p className="mt-4 text-[0.7rem] leading-5 text-steel-500">{project.note}</p>
                 <Link
                   to={`/projects#${project.id}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-amber-400 hover:text-amber-300"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 hover:text-brand-300"
                 >
                   See installation profiles
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -257,7 +241,7 @@ export default function SolutionDetail() {
           ) : (
             <div className="lg:col-span-6">
               <div className="h-full border border-dashed border-ink-900/20 bg-white/60 p-6">
-                <Target aria-hidden="true" className="h-5 w-5 text-amber-700" strokeWidth={1.7} />
+                <Target aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
                 <h3 className="mt-3 font-display text-[1.1rem] font-semibold text-ink-900">
                   A reference profile is being prepared.
                 </h3>
@@ -293,10 +277,10 @@ export default function SolutionDetail() {
                 to={`/solutions/${item.slug}`}
                 className="group border border-ink-900/10 bg-paper p-5 transition-colors hover:border-ink-900/30 hover:bg-white"
               >
-                <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-amber-700">
+                <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-brand-700">
                   Solution
                 </span>
-                <p className="mt-2 font-display text-[1rem] font-semibold leading-snug text-ink-900 group-hover:text-amber-700">
+                <p className="mt-2 font-display text-[1rem] font-semibold leading-snug text-ink-900 group-hover:text-brand-700">
                   {item.name}
                 </p>
                 <p className="mt-2 text-[0.78rem] leading-6 text-steel-600">{item.summary}</p>

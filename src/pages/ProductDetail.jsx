@@ -17,7 +17,6 @@ import SectionHead from '../components/ui/SectionHead'
 import SpecTable from '../components/ui/SpecTable'
 import Accordion from '../components/ui/Accordion'
 import CTASection from '../components/ui/CTASection'
-import MachineArt from '../components/art/MachineArt'
 import RelatedProducts from '../components/cards/RelatedProducts'
 import CompareTray from '../components/sections/CompareTray'
 import NotFound from './NotFound'
@@ -100,7 +99,7 @@ export default function ProductDetail() {
               aria-pressed={selected}
               className={`inline-flex items-center gap-2 rounded-sm border px-4 py-3 text-[0.82rem] font-medium transition-colors ${
                 selected
-                  ? 'border-amber-500 bg-amber-500 text-ink-950'
+                  ? 'border-brand-500 bg-brand-500 text-ink-950'
                   : 'border-white/25 text-white hover:border-white/60 hover:bg-white/10'
               } ${!selected && compare.isFull ? 'cursor-not-allowed opacity-40' : ''}`}
             >
@@ -110,11 +109,18 @@ export default function ProductDetail() {
           </>
         }
         aside={
-          <div className="corner-frame border border-white/10 bg-white/[0.025] p-2">
-            <MachineArt variant={product.art} annotate className="w-full" />
-            <dl className="grid grid-cols-3 border-t border-white/10">
+          <div className="corner-frame border border-white/10 bg-white/[0.025] p-5">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+              <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-300">
+                Machine record
+              </span>
+              <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-600">
+                {product.family}
+              </span>
+            </div>
+            <dl className="grid grid-cols-3 border-b border-white/10">
               {product.highlights?.map((item) => (
-                <div key={item.label} className="border-r border-white/10 px-3 py-3 last:border-r-0">
+                <div key={item.label} className="border-r border-white/10 px-3 py-4 first:pl-0 last:border-r-0 last:pr-0">
                   <dt className="font-mono text-[0.5rem] uppercase leading-4 tracking-[0.08em] text-steel-500">
                     {item.label}
                   </dt>
@@ -122,6 +128,16 @@ export default function ProductDetail() {
                 </div>
               ))}
             </dl>
+            <p className="mt-4 text-[0.72rem] leading-5 text-steel-500">
+              Illustrative figures. Confirm the current Pralcka data sheet before specifying.
+            </p>
+            <Link
+              to={`/diagrams#diagram-${product.slug}`}
+              className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 transition-colors hover:text-brand-300"
+            >
+              View technical diagram
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+            </Link>
           </div>
         }
       />
@@ -139,7 +155,7 @@ export default function ProductDetail() {
           ))}
           <Link
             to={`/contact?type=sales&product=${product.slug}`}
-            className="ml-auto hidden shrink-0 items-center gap-1.5 text-[0.76rem] font-medium text-amber-700 hover:text-amber-600 sm:inline-flex"
+            className="ml-auto hidden shrink-0 items-center gap-1.5 text-[0.76rem] font-medium text-brand-700 hover:text-brand-600 sm:inline-flex"
           >
             Request a quote
             <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -151,7 +167,7 @@ export default function ProductDetail() {
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
               <span className="eyebrow">What it does</span>
             </div>
             <h2 className="display-3 mt-4 text-ink-900">The role this machine plays in the plant.</h2>
@@ -175,7 +191,7 @@ export default function ProductDetail() {
               <ul className="mt-4 space-y-3">
                 {product.bestFor.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-[0.86rem] leading-6 text-ink-800">
-                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-amber-600" strokeWidth={2.2} />
+                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.2} />
                     {item}
                   </li>
                 ))}
@@ -205,7 +221,7 @@ export default function ProductDetail() {
             {product.features.map((feature, index) => (
               <div key={feature.title} className="bg-white p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-amber-700">
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brand-700">
                     Feature
                   </span>
                   <span className="font-mono text-[0.6rem] text-steel-400">0{index + 1}</span>
@@ -224,7 +240,7 @@ export default function ProductDetail() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+                  <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
                   <span className="eyebrow">Technical data</span>
                 </div>
                 <h2 className="display-3 mt-4 text-ink-900">Specifications</h2>
@@ -248,7 +264,7 @@ export default function ProductDetail() {
           <aside className="lg:col-span-5">
             <div className="space-y-4">
               <div className="bg-ink-950 p-6 text-white">
-                <FileText aria-hidden="true" className="h-6 w-6 text-amber-500" strokeWidth={1.6} />
+                <FileText aria-hidden="true" className="h-6 w-6 text-brand-500" strokeWidth={1.6} />
                 <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-steel-500">
                   Documentation
                 </p>
@@ -271,7 +287,7 @@ export default function ProductDetail() {
               </div>
 
               <div className="border border-ink-900/10 bg-paper p-6">
-                <MessageSquare aria-hidden="true" className="h-5 w-5 text-amber-700" strokeWidth={1.7} />
+                <MessageSquare aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
                 <h3 className="mt-3 font-display text-[1rem] font-semibold text-ink-900">Configuring a plant?</h3>
                 <p className="mt-2 text-[0.8rem] leading-6 text-steel-600">
                   This machine is usually selected as part of a circuit. Share the full requirement and we will size
@@ -296,7 +312,7 @@ export default function ProductDetail() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="border border-ink-900/10 bg-white p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center border border-ink-900/15 text-amber-700">
+                <span className="flex h-9 w-9 items-center justify-center border border-ink-900/15 text-brand-700">
                   <Wrench aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
                 </span>
                 <h3 className="font-display text-[1.05rem] font-semibold text-ink-900">Maintenance notes</h3>
@@ -304,7 +320,7 @@ export default function ProductDetail() {
               <ul className="mt-5 space-y-3">
                 {product.maintenance.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-[0.84rem] leading-6 text-steel-600">
-                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-amber-500" />
+                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
                     {item}
                   </li>
                 ))}
@@ -313,7 +329,7 @@ export default function ProductDetail() {
 
             <div className="border border-ink-900/10 bg-white p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center border border-ink-900/15 text-amber-700">
+                <span className="flex h-9 w-9 items-center justify-center border border-ink-900/15 text-brand-700">
                   <PackageSearch aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
                 </span>
                 <h3 className="font-display text-[1.05rem] font-semibold text-ink-900">Spare-parts scope</h3>
@@ -321,7 +337,7 @@ export default function ProductDetail() {
               <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 {product.spares.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-[0.82rem] leading-6 text-steel-600">
-                    <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-600" strokeWidth={2.2} />
+                    <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
                     {item}
                   </li>
                 ))}

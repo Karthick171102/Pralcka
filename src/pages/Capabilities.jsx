@@ -15,9 +15,8 @@ import PageHero from '../components/ui/PageHero'
 import Button from '../components/ui/Button'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import ProcessFlow from '../components/ui/ProcessFlow'
+import StepList from '../components/ui/StepList'
 import CTASection from '../components/ui/CTASection'
-import MachineArt from '../components/art/MachineArt'
 import { capabilities } from '../data/capabilities'
 import { site } from '../data/site'
 import { useSeo } from '../lib/useSeo'
@@ -99,19 +98,16 @@ export default function Capabilities() {
                     to={`/capabilities/${capability.slug}`}
                     className="group flex h-full flex-col border border-ink-900/10 bg-white transition-all duration-300 hover:border-ink-900/25 hover:shadow-lift"
                   >
-                    <div className="relative h-[132px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
-                      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-30" />
-                      <MachineArt
-                        variant={capability.art}
-                        decorative
-                        className="absolute inset-0 h-full w-full p-2 opacity-90 transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                      <span className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center border border-white/20 bg-ink-950/70 text-amber-400">
+                    <div className="flex items-center justify-between gap-3 border-b border-ink-900/10 bg-ink-950 px-5 py-4">
+                      <span className="flex h-8 w-8 items-center justify-center border border-white/20 bg-white/[0.04] text-brand-400">
                         <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
+                      </span>
+                      <span className="font-display text-[1.5rem] font-semibold leading-none text-white/20">
+                        {String(index + 1).padStart(2, '0')}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h2 className="font-display text-[1.02rem] font-semibold leading-snug text-ink-900 group-hover:text-amber-700">
+                      <h2 className="font-display text-[1.02rem] font-semibold leading-snug text-ink-900 group-hover:text-brand-700">
                         {capability.name}
                       </h2>
                       <p className="mt-2 flex-1 text-[0.79rem] leading-6 text-steel-600">{capability.short}</p>
@@ -151,7 +147,7 @@ export default function Capabilities() {
           </div>
           <div className="lg:col-span-7">
             <div className="border border-ink-900/10 bg-paper p-6 sm:p-8">
-              <ProcessFlow steps={productionFlow} />
+              <StepList steps={productionFlow} />
             </div>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <div className="border border-ink-900/10 bg-white p-6">

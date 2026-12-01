@@ -128,8 +128,8 @@ export default function Contact() {
                         className={cn(
                           'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border',
                           isActive
-                            ? 'border-amber-500/50 bg-amber-500/10 text-amber-400'
-                            : 'border-ink-900/15 text-amber-700',
+                            ? 'border-brand-500/50 bg-brand-500/10 text-brand-400'
+                            : 'border-ink-900/15 text-brand-700',
                         )}
                       >
                         <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
@@ -141,7 +141,7 @@ export default function Contact() {
                             aria-hidden="true"
                             className={cn(
                               'h-3.5 w-3.5 shrink-0 transition-transform',
-                              isActive ? 'text-amber-400' : 'text-steel-400 group-hover:translate-x-0.5',
+                              isActive ? 'text-brand-400' : 'text-steel-400 group-hover:translate-x-0.5',
                             )}
                             strokeWidth={1.8}
                           />
@@ -166,7 +166,7 @@ export default function Contact() {
                   <div>
                     <dt className="text-steel-500">Sales</dt>
                     <dd className="mt-0.5">
-                      <a href={`tel:${routePhones.sales.replace(/\s/g, '')}`} className="font-medium text-ink-900 hover:text-amber-700">
+                      <a href={`tel:${routePhones.sales.replace(/\s/g, '')}`} className="font-medium text-ink-900 hover:text-brand-700">
                         {routePhones.sales}
                       </a>
                     </dd>
@@ -174,7 +174,7 @@ export default function Contact() {
                   <div>
                     <dt className="text-steel-500">Service</dt>
                     <dd className="mt-0.5">
-                      <a href={`tel:${routePhones.service.replace(/\s/g, '')}`} className="font-medium text-ink-900 hover:text-amber-700">
+                      <a href={`tel:${routePhones.service.replace(/\s/g, '')}`} className="font-medium text-ink-900 hover:text-brand-700">
                         {routePhones.service}
                       </a>
                     </dd>
@@ -182,7 +182,7 @@ export default function Contact() {
                   <div>
                     <dt className="text-steel-500">Spares</dt>
                     <dd className="mt-0.5">
-                      <a href={`tel:${routePhones.spares.replace(/\s/g, '')}`} className="font-medium text-ink-900 hover:text-amber-700">
+                      <a href={`tel:${routePhones.spares.replace(/\s/g, '')}`} className="font-medium text-ink-900 hover:text-brand-700">
                         {routePhones.spares}
                       </a>
                     </dd>
@@ -190,7 +190,7 @@ export default function Contact() {
                   <div>
                     <dt className="text-steel-500">Email</dt>
                     <dd className="mt-0.5">
-                      <a href={`mailto:${route.email}`} className="font-medium text-ink-900 hover:text-amber-700">
+                      <a href={`mailto:${route.email}`} className="font-medium text-ink-900 hover:text-brand-700">
                         {route.email}
                       </a>
                     </dd>
@@ -209,7 +209,7 @@ export default function Contact() {
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               {nextSteps.map((step, index) => (
                 <div key={step.title} className="border border-ink-900/10 bg-white p-4">
-                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-amber-700">
+                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-brand-700">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <p className="mt-2 text-[0.84rem] font-medium text-ink-900">{step.title}</p>
@@ -235,7 +235,7 @@ export default function Contact() {
             />
             <div className="mt-6 space-y-4">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-amber-700">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-brand-700">
                   <MapPin aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
                 </span>
                 <div>
@@ -248,7 +248,7 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-amber-700">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-brand-700">
                   <Clock aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
                 </span>
                 <div>
@@ -260,14 +260,14 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-amber-700">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 text-brand-700">
                   <Mail aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
                 </span>
                 <div>
                   <p className="text-[0.86rem] font-medium text-ink-900">General enquiries</p>
                   <a
                     href={`mailto:${site.email.general}`}
-                    className="mt-0.5 block text-[0.82rem] leading-6 text-steel-600 hover:text-amber-700"
+                    className="mt-0.5 block text-[0.82rem] leading-6 text-steel-600 hover:text-brand-700"
                   >
                     {site.email.general}
                   </a>

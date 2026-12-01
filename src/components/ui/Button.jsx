@@ -7,7 +7,7 @@ const base =
 
 const variants = {
   primary:
-    'bg-amber-500 text-ink-950 hover:bg-amber-400 active:bg-amber-600 shadow-[0_1px_0_rgba(255,255,255,0.25)_inset]',
+    'bg-brand-500 text-ink-950 hover:bg-brand-400 active:bg-brand-600 shadow-[0_1px_0_rgba(255,255,255,0.25)_inset]',
   dark: 'bg-ink-900 text-white hover:bg-ink-800 active:bg-ink-950',
   outline:
     'border border-ink-900/25 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-ink-900 hover:text-white',

@@ -263,7 +263,7 @@ export default function Products() {
         <div className="shell">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-[0.8rem] text-steel-600">
-              <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5 text-amber-700" strokeWidth={1.8} />
+              <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5 text-brand-700" strokeWidth={1.8} />
               <span className="font-medium text-ink-900">{filtered.length}</span>
               {filtered.length === 1 ? 'machine' : 'machines'}
               {activeFilters ? ` matching ${activeFilters} ${activeFilters === 1 ? 'filter' : 'filters'}` : ' in the range'}
@@ -329,10 +329,10 @@ export default function Products() {
                     className="group flex items-center gap-3 border border-ink-900/10 bg-white p-3 transition-colors hover:border-ink-900/30"
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink-950">
-                      <span className="font-mono text-[0.55rem] text-amber-500">{product.family.slice(0, 2).toUpperCase()}</span>
+                      <span className="font-mono text-[0.55rem] text-brand-500">{product.family.slice(0, 2).toUpperCase()}</span>
                     </span>
                     <span>
-                      <span className="block text-[0.8rem] font-medium text-ink-900 group-hover:text-amber-700">
+                      <span className="block text-[0.8rem] font-medium text-ink-900 group-hover:text-brand-700">
                         {product.name}
                       </span>
                       <span className="mt-0.5 block font-mono text-[0.56rem] uppercase tracking-[0.1em] text-steel-500">

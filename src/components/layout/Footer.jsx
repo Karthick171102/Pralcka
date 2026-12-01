@@ -19,14 +19,14 @@ export default function Footer() {
             </p>
             <div className="mt-6 space-y-3 text-[0.84rem]">
               <a href={site.phone.href} className="flex items-center gap-3 transition-colors hover:text-white">
-                <Phone aria-hidden="true" className="h-4 w-4 text-amber-500" strokeWidth={1.8} />
+                <Phone aria-hidden="true" className="h-4 w-4 text-brand-500" strokeWidth={1.8} />
                 {site.phone.display}
               </a>
               <a
                 href={`mailto:${site.email.sales}`}
                 className="flex items-center gap-3 transition-colors hover:text-white"
               >
-                <Mail aria-hidden="true" className="h-4 w-4 text-amber-500" strokeWidth={1.8} />
+                <Mail aria-hidden="true" className="h-4 w-4 text-brand-500" strokeWidth={1.8} />
                 {site.email.sales}
               </a>
               <a
@@ -35,11 +35,11 @@ export default function Footer() {
                 rel="noreferrer"
                 className="flex items-center gap-3 transition-colors hover:text-white"
               >
-                <MessageCircle aria-hidden="true" className="h-4 w-4 text-amber-500" strokeWidth={1.8} />
+                <MessageCircle aria-hidden="true" className="h-4 w-4 text-brand-500" strokeWidth={1.8} />
                 WhatsApp enquiries
               </a>
               <p className="flex items-start gap-3 leading-6">
-                <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" strokeWidth={1.8} />
+                <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" strokeWidth={1.8} />
                 <span>
                   {site.address.line1}
                   <br />
@@ -77,7 +77,7 @@ export default function Footer() {
             </Button>
             <Link
               to="/resources"
-              className="mt-3 inline-flex items-center gap-2 text-[0.78rem] text-amber-400 hover:text-amber-300"
+              className="mt-3 inline-flex items-center gap-2 text-[0.78rem] text-brand-400 hover:text-brand-300"
             >
               Product brochures and guides
             </Link>

@@ -31,13 +31,13 @@ export default function MobileActionBar() {
               <span
                 className={cn(
                   'flex h-8 w-8 items-center justify-center rounded-full transition-colors',
-                  action.highlight ? 'bg-amber-500 text-ink-950' : 'text-steel-300',
-                  active && 'text-amber-400',
+                  action.highlight ? 'bg-brand-500 text-ink-950' : 'text-steel-300',
+                  active && 'text-brand-400',
                 )}
               >
                 <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.9} />
               </span>
-              <span className={cn('text-[0.6rem] font-medium tracking-wide', active ? 'text-amber-400' : 'text-steel-300')}>
+              <span className={cn('text-[0.6rem] font-medium tracking-wide', active ? 'text-brand-400' : 'text-steel-300')}>
                 {action.label}
               </span>
             </>

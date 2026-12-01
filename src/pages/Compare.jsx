@@ -4,7 +4,6 @@ import { ArrowRight, Check, Columns3, Plus, RotateCcw, Scale, X } from 'lucide-r
 import PageHero from '../components/ui/PageHero'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
-import MachineArt from '../components/art/MachineArt'
 import { allProducts, getProduct } from '../data/products'
 import { useCompare } from '../lib/stores'
 import { useSeo } from '../lib/useSeo'
@@ -96,7 +95,7 @@ export default function Compare() {
         <div className="shell">
           {!products.length ? (
             <div className="border border-dashed border-ink-900/20 bg-white p-8 text-center sm:p-12">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center border border-ink-900/15 text-amber-700">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center border border-ink-900/15 text-brand-700">
                 <Scale aria-hidden="true" className="h-6 w-6" strokeWidth={1.6} />
               </span>
               <h2 className="mt-5 font-display text-[1.4rem] font-semibold text-ink-900">Nothing selected yet.</h2>
@@ -136,7 +135,7 @@ export default function Compare() {
                     type="checkbox"
                     checked={onlyDifferences}
                     onChange={(event) => setOnlyDifferences(event.target.checked)}
-                    className="h-4 w-4 rounded-sm border-ink-900/30 text-amber-600 focus:ring-amber-500"
+                    className="h-4 w-4 rounded-sm border-ink-900/30 text-brand-600 focus:ring-brand-500"
                   />
                   Show differences only
                   <span className="font-mono text-[0.6rem] text-steel-500">({differenceRows.length})</span>
@@ -155,20 +154,21 @@ export default function Compare() {
                       </th>
                       {products.map((product) => (
                         <th key={product.slug} scope="col" className="min-w-[190px] border-l border-ink-900/10 px-4 py-4 align-top">
-                          <div className="relative h-[86px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
-                            <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-30" />
-                            <MachineArt variant={product.art} decorative className="absolute inset-0 h-full w-full p-1" />
+                          <div className="flex items-center justify-between gap-2 border-b border-ink-900/10 pb-2">
+                            <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-brand-700">
+                              {product.family}
+                            </span>
                             <button
                               type="button"
                               onClick={() => compare.remove(product.slug)}
                               aria-label={`Remove ${product.name} from comparison`}
-                              className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink-950/80 text-steel-300 hover:bg-ink-950 hover:text-white"
+                              className="flex h-6 w-6 items-center justify-center rounded-full border border-ink-900/15 text-steel-500 hover:border-ink-900/40 hover:text-ink-900"
                             >
                               <X aria-hidden="true" className="h-3 w-3" strokeWidth={2.2} />
                             </button>
                           </div>
                           <p className="mt-3 font-display text-[0.98rem] font-semibold leading-snug text-ink-900">
-                            <Link to={`/products/${product.slug}`} className="hover:text-amber-700">
+                            <Link to={`/products/${product.slug}`} className="hover:text-brand-700">
                               {product.name}
                             </Link>
                           </p>
@@ -232,7 +232,7 @@ export default function Compare() {
             <div className="mt-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <Columns3 aria-hidden="true" className="h-4 w-4 text-amber-700" strokeWidth={1.8} />
+                  <Columns3 aria-hidden="true" className="h-4 w-4 text-brand-700" strokeWidth={1.8} />
                   <h2 className="font-display text-[1.05rem] font-semibold text-ink-900">
                     {products.length ? 'Add another machine' : 'Popular starting points'}
                   </h2>

@@ -19,8 +19,8 @@ export default function ProcessFlow({ steps = [], className, tone = 'light' }) {
                 className={cn(
                   'relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-[0.72rem] font-medium',
                   dark
-                    ? 'border-amber-500/50 bg-ink-950 text-amber-400'
-                    : 'border-amber-500/50 bg-paper text-amber-700',
+                    ? 'border-brand-500/50 bg-ink-950 text-brand-400'
+                    : 'border-brand-500/50 bg-paper text-brand-700',
                 )}
               >
                 {String(index + 1).padStart(2, '0')}

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
-import MachineArt from '../art/MachineArt'
 import Badge from '../ui/Badge'
 import { cn } from '../../lib/utils'
 
@@ -13,21 +12,11 @@ export default function ProjectCard({ project, className }) {
         className,
       )}
     >
-      <div className="relative h-[210px] overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-        <MachineArt
-          variant={project.art}
-          decorative
-          className="absolute inset-0 h-full w-full p-3 transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <div className="absolute left-4 top-4">
-          <Badge tone="dark">{project.application}</Badge>
-        </div>
-        <div className="absolute right-4 top-4">
-          <Badge tone="pending" dot>
-            {project.status}
-          </Badge>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-900/10 bg-ink-950 px-4 py-3">
+        <Badge tone="dark">{project.application}</Badge>
+        <Badge tone="pending" dot>
+          {project.status}
+        </Badge>
       </div>
 
       <div className="p-5 sm:p-6">
@@ -51,7 +40,7 @@ export default function ProjectCard({ project, className }) {
         </dl>
 
         <p className="mt-4 flex items-start gap-2 text-[0.68rem] leading-5 text-steel-500">
-          <Check aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0 text-amber-600" strokeWidth={2.2} />
+          <Check aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0 text-brand-600" strokeWidth={2.2} />
           {project.note}
         </p>
       </div>
@@ -71,7 +60,7 @@ export function ProjectRow({ project }) {
         </p>
         <p className="mt-1 font-display text-[1rem] font-medium text-ink-900">{project.title}</p>
       </div>
-      <span className="inline-flex items-center gap-2 text-[0.78rem] text-amber-700">
+      <span className="inline-flex items-center gap-2 text-[0.78rem] text-brand-700">
         View profile
         <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.8} />
       </span>

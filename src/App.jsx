@@ -13,6 +13,7 @@ import CapabilityDetail from './pages/CapabilityDetail'
 import Projects from './pages/Projects'
 import About from './pages/About'
 import Resources from './pages/Resources'
+import Diagrams from './pages/Diagrams'
 import Contact from './pages/Contact'
 import Privacy from './pages/Privacy'
 import NotFound from './pages/NotFound'
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="projects" element={<Projects />} />
         <Route path="about" element={<About />} />
         <Route path="resources" element={<Resources />} />
+        <Route path="diagrams" element={<Diagrams />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />

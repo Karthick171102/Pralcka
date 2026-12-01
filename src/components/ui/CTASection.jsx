@@ -19,13 +19,13 @@ export default function CTASection({
       />
       <div
         aria-hidden="true"
-        className="absolute -right-2 top-1/2 hidden h-[260px] w-[260px] -translate-y-1/2 rounded-full border border-amber-500/20 lg:block"
+        className="absolute -right-2 top-1/2 hidden h-[260px] w-[260px] -translate-y-1/2 rounded-full border border-brand-500/20 lg:block"
       />
       <div className="shell relative py-16 sm:py-20 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <div className="mb-5 flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
               <span className="eyebrow-dark">Next step</span>
             </div>
             <h2 className="display-2 max-w-3xl text-white">{title}</h2>
@@ -57,7 +57,7 @@ export default function CTASection({
                 <div>
                   <dt className="text-steel-500">Sales</dt>
                   <dd className="mt-0.5">
-                    <a href={site.phone.href} className="font-medium text-white hover:text-amber-400">
+                    <a href={site.phone.href} className="font-medium text-white hover:text-brand-400">
                       {site.phone.display}
                     </a>
                   </dd>
@@ -65,7 +65,7 @@ export default function CTASection({
                 <div>
                   <dt className="text-steel-500">Email</dt>
                   <dd className="mt-0.5">
-                    <a href={`mailto:${site.email.sales}`} className="font-medium text-white hover:text-amber-400">
+                    <a href={`mailto:${site.email.sales}`} className="font-medium text-white hover:text-brand-400">
                       {site.email.sales}
                     </a>
                   </dd>

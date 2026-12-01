@@ -42,7 +42,7 @@ export default function CompareTray() {
             </button>
             <Link
               to="/compare"
-              className="inline-flex items-center gap-1.5 rounded-sm bg-amber-500 px-3 py-2 text-[0.72rem] font-medium text-ink-950 hover:bg-amber-400"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-brand-500 px-3 py-2 text-[0.72rem] font-medium text-ink-950 hover:bg-brand-400"
             >
               Compare
               <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />

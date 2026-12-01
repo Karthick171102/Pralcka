@@ -160,7 +160,7 @@ export default function Resources() {
           {articles.length ? (
             <div className="mt-12">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+                <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
                 <span className="eyebrow">Field notes</span>
               </div>
               <h2 className="display-3 mt-4 text-ink-900">Read before you specify.</h2>
@@ -177,7 +177,7 @@ export default function Resources() {
                   >
                     <div className="border-b border-ink-900/10 p-6 sm:p-8">
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="inline-flex items-center gap-1.5 border border-amber-500/40 bg-amber-100/70 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-amber-700">
+                        <span className="inline-flex items-center gap-1.5 border border-brand-500/40 bg-brand-100/70 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-brand-700">
                           <BookOpen aria-hidden="true" className="h-3 w-3" strokeWidth={2} />
                           Field note
                         </span>

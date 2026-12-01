@@ -63,6 +63,7 @@ npm run preview   # preview the production build
 | `/projects` | Project and installation profiles |
 | `/about` | Company story and timeline |
 | `/resources` | Brochures, guides, field notes and FAQs |
+| `/diagrams` | Consolidated machine and process diagram library |
 | `/contact` | Sales, service, spares, dealer and careers journeys |
 | `/privacy` | Privacy notice |
 | `*` | Not found |
@@ -79,7 +80,7 @@ src/
   main.jsx                App entry + router
   index.css               Design tokens, base styles, component classes
   components/
-    art/                  MachineArt — technical SVG illustrations
+    art/                  MachineArt — diagram library, used only by /diagrams
     cards/                Product, category, project, resource cards
     forms/                EnquiryForm and accessible field primitives
     layout/               Header, MobileMenu, Footer, MobileActionBar, Logo

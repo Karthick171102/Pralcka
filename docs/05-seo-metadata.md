@@ -31,6 +31,7 @@
 | `/projects` | Projects and Installation Profiles \| Pralcka | Pralcka installation profiles: tracked primary crushing, M-Sand circuits, turnkey aggregate plants, C&D recycling and screening upgrades. Published with customer approval. | index,follow |
 | `/about` | About Pralcka — Crushing Equipment Manufactured in Madurai | Pralcka Machinery Manufacturing Pvt. Ltd. engineers and manufactures crushers, screens, washers and feeders in Madurai, India. Manufacturing heritage since 1985; incorporated in 2009. | index,follow |
 | `/resources` | Resources — Brochures, Guides, Field Notes and FAQs \| Pralcka | Pralcka technical resources: range brochures, selection guides, plant handbook, field notes on throughput and mobility, and equipment FAQs. Request current documents. | index,follow |
+| `/diagrams` | Machine Diagrams — Technical Library \| Pralcka | Illustrative Pralcka machine diagrams for jaw, cone and VSI crushers, screens, washers and feeders, consolidated in one technical library. Request current drawings. | index,follow |
 | `/contact` | Contact Pralcka — Sales, Service, Spares, Dealers and Careers | Contact Pralcka Machinery Manufacturing in Madurai. Routes for sales and plant enquiries, service requests, spare parts, dealer partnerships and careers. | index,follow |
 | `/privacy` | Privacy Notice | How Pralcka Machinery Manufacturing handles personal data submitted through website enquiries, service requests, spare-parts enquiries, dealer applications and careers applications. | noindex,follow |
 | `/404` | Page not found | The page you requested could not be found. Browse Pralcka solutions, products and capabilities. | noindex,follow |
@@ -154,9 +155,10 @@ Recommended OG images (1200 × 630):
 
 - Homepage: Track Jaw Prime in a quarry setting (approved photography).
 - Product pages: machine hero shot with model name.
-- Solution pages: plant overview or process diagram.
+- Solution pages: plant overview (approved photography).
 - Capability pages: factory/assembly image.
-- Projects: approved site image or neutral schematic.
+- Projects: approved site image.
+- Diagrams: neutral brand card or link-preview crop of an illustrative drawing.
 
 Until photography is approved, use a neutral brand card with the page title. Do not use stock images that imply a Pralcka installation.
 
@@ -187,6 +189,7 @@ Include all indexable routes:
 - `/projects`
 - `/about`
 - `/resources`
+- `/diagrams`
 - `/contact`
 
 Set `<lastmod>` from content changes, not build time. Exclude `/privacy` and the 404. Add `hreflang` only if an international version is launched.
@@ -203,6 +206,7 @@ Set `<lastmod>` from content changes, not build time. Exclude `/privacy` and the
 | Industry detail | Equipment product pages, relevant solution, project profile, contact |
 | Capability detail | Related capabilities, contextual contact route |
 | Resources | Product/solution pages referenced by the document, contact |
+| Diagrams | Product detail pages, drawings request, contact |
 
 Use descriptive anchor text (“Track Jaw Prime primary jaw crusher”), not “click here”.
 

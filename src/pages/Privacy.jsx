@@ -104,9 +104,9 @@ export default function Privacy() {
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <div className="border border-amber-600/30 bg-amber-500/10 p-5">
-                <ShieldCheck aria-hidden="true" className="h-5 w-5 text-amber-700" strokeWidth={1.7} />
-                <p className="mt-3 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-amber-700">
+              <div className="border border-brand-600/30 bg-brand-500/10 p-5">
+                <ShieldCheck aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
+                <p className="mt-3 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-brand-700">
                   Legal review required
                 </p>
                 <p className="mt-2 text-[0.8rem] leading-6 text-ink-800">
@@ -125,7 +125,7 @@ export default function Privacy() {
                 </p>
                 <a
                   href={`mailto:${site.email.general}`}
-                  className="mt-2 inline-block text-[0.82rem] font-medium text-ink-900 hover:text-amber-700"
+                  className="mt-2 inline-block text-[0.82rem] font-medium text-ink-900 hover:text-brand-700"
                 >
                   {site.email.general}
                 </a>
@@ -144,7 +144,7 @@ export default function Privacy() {
               {sections.map((section, index) => (
                 <section key={section.title}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[0.62rem] text-amber-700">
+                    <span className="font-mono text-[0.62rem] text-brand-700">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <h2 className="font-display text-[1.25rem] font-semibold text-ink-900">{section.title}</h2>

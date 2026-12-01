@@ -83,6 +83,7 @@ export const footerColumns = [
       { label: 'Quality assurance', to: '/capabilities/quality-assurance' },
       { label: 'Projects', to: '/projects' },
       { label: 'Resources', to: '/resources' },
+      { label: 'Machine diagrams', to: '/diagrams' },
       { label: 'Careers', to: '/contact?type=careers' },
       { label: 'Dealer enquiries', to: '/contact?type=dealer' },
     ],

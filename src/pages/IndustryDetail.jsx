@@ -6,7 +6,6 @@ import Badge from '../components/ui/Badge'
 import SectionHead from '../components/ui/SectionHead'
 import CTASection from '../components/ui/CTASection'
 import ProductCard from '../components/cards/ProductCard'
-import MachineArt from '../components/art/MachineArt'
 import NotFound from './NotFound'
 import { getIndustry, industries } from '../data/industries'
 import { getProduct } from '../data/products'
@@ -66,18 +65,28 @@ export default function IndustryDetail() {
           </>
         }
         aside={
-          <div className="corner-frame border border-white/10 bg-white/[0.025] p-2">
-            <MachineArt variant={industry.art} annotate className="w-full" />
-            <div className="grid grid-cols-2 border-t border-white/10">
-              <div className="border-r border-white/10 px-3 py-3">
-                <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Typical feed</p>
-                <p className="mt-1 text-[0.8rem] font-medium text-white">{industry.materials[0]}</p>
+          <div className="corner-frame border border-white/10 bg-white/[0.025] p-5">
+            <p className="eyebrow-dark">Sector file</p>
+            <dl className="mt-4 grid grid-cols-2 gap-4 border-b border-white/10 pb-5">
+              <div>
+                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Typical feed</dt>
+                <dd className="mt-1 font-display text-[0.92rem] font-medium leading-snug text-white">{industry.materials[0]}</dd>
               </div>
-              <div className="px-3 py-3">
-                <p className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Output</p>
-                <p className="mt-1 text-[0.8rem] font-medium text-white">Saleable product</p>
+              <div>
+                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Output</dt>
+                <dd className="mt-1 font-display text-[0.92rem] font-medium leading-snug text-white">Saleable product</dd>
               </div>
-            </div>
+            </dl>
+            <p className="mt-4 text-[0.72rem] leading-5 text-steel-500">
+              Equipment selection follows feed data, target grading and site conditions.
+            </p>
+            <Link
+              to="/diagrams"
+              className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 transition-colors hover:text-brand-300"
+            >
+              Technical diagram library
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+            </Link>
           </div>
         }
       />
@@ -86,14 +95,14 @@ export default function IndustryDetail() {
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-amber-500" />
+              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
               <span className="eyebrow">Operating reality</span>
             </div>
             <h2 className="display-3 mt-4 text-ink-900">What makes this sector demanding.</h2>
             <p className="prose-p mt-4">{industry.short}</p>
             <div className="mt-7 border border-ink-900/10 bg-paper">
               <div className="flex items-center gap-2.5 border-b border-ink-900/10 px-5 py-3.5">
-                <AlertCircle aria-hidden="true" className="h-4 w-4 text-amber-700" strokeWidth={1.8} />
+                <AlertCircle aria-hidden="true" className="h-4 w-4 text-brand-700" strokeWidth={1.8} />
                 <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-steel-600">
                   Common failure points
                 </p>
@@ -101,7 +110,7 @@ export default function IndustryDetail() {
               <ul className="divide-y divide-ink-900/10">
                 {industry.challenges.map((item) => (
                   <li key={item} className="flex items-start gap-3 px-5 py-3.5 text-[0.84rem] leading-6 text-ink-800">
-                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-amber-500" />
+                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
                     {item}
                   </li>
                 ))}
@@ -127,7 +136,7 @@ export default function IndustryDetail() {
                 <ul className="mt-3 space-y-2.5">
                   {industry.benefits.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-[0.82rem] leading-6 text-ink-800">
-                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-600" strokeWidth={2.2} />
+                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
                       {item}
                     </li>
                   ))}
@@ -178,7 +187,7 @@ export default function IndustryDetail() {
                 { title: 'Ownership plan', body: 'Wear parts, inspection intervals and service access.' },
               ].map((item, index) => (
                 <div key={item.title} className="flex gap-3.5 border-b border-ink-900/10 pb-4 last:border-0 last:pb-0">
-                  <span className="font-mono text-[0.62rem] text-amber-700">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-[0.62rem] text-brand-700">{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <p className="font-display text-[0.92rem] font-semibold text-ink-900">{item.title}</p>
                     <p className="mt-0.5 text-[0.8rem] leading-6 text-steel-600">{item.body}</p>
@@ -192,7 +201,7 @@ export default function IndustryDetail() {
             {project ? (
               <div className="border border-ink-900/10 bg-ink-950 p-6 text-white sm:p-7">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-amber-400">
+                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-400">
                     Reference profile
                   </p>
                   <Badge tone="pending" dot>
@@ -212,7 +221,7 @@ export default function IndustryDetail() {
                 <p className="mt-4 text-[0.7rem] leading-5 text-steel-500">{project.note}</p>
                 <Link
                   to={`/projects#${project.id}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-amber-400 hover:text-amber-300"
+                  className="mt-5 inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-brand-400 hover:text-brand-300"
                 >
                   View installation profiles
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -220,7 +229,7 @@ export default function IndustryDetail() {
               </div>
             ) : (
               <div className="border border-dashed border-ink-900/20 bg-white/60 p-6">
-                <Layers aria-hidden="true" className="h-5 w-5 text-amber-700" strokeWidth={1.7} />
+                <Layers aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
                 <h3 className="mt-3 font-display text-[1.1rem] font-semibold text-ink-900">
                   Reference profile pending approval.
                 </h3>
@@ -247,7 +256,7 @@ export default function IndustryDetail() {
                 to={`/industries/${item.slug}`}
                 className="group border border-ink-900/10 bg-paper p-5 transition-colors hover:border-ink-900/30 hover:bg-white"
               >
-                <p className="font-display text-[0.98rem] font-semibold text-ink-900 group-hover:text-amber-700">
+                <p className="font-display text-[0.98rem] font-semibold text-ink-900 group-hover:text-brand-700">
                   {item.name}
                 </p>
                 <p className="mt-1.5 text-[0.78rem] leading-6 text-steel-600">{item.short}</p>
