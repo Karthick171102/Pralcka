@@ -152,6 +152,152 @@
     transform: translate3d(0, 0, 0);
   }
 
+  /* ---------- Full-viewport hero atmosphere ---------- */
+  .hero-atmosphere {
+    --mx: 0;
+    --my: 0;
+    background:
+      radial-gradient(90% 70% at 8% 88%, rgba(226, 35, 26, 0.12) 0%, transparent 62%),
+      radial-gradient(120% 90% at 78% 14%, rgba(0, 174, 239, 0.18) 0%, rgba(0, 174, 239, 0.03) 38%, transparent 64%),
+      linear-gradient(180deg, #071016 0%, #080d11 54%, #05080a 100%);
+  }
+
+  .hero-atmosphere__grid {
+    position: absolute;
+    inset: -12%;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(75% 70% at 60% 40%, black 0%, transparent 100%);
+    opacity: 0.7;
+    transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -14px), 0);
+    transition: transform 0.5s ease-out;
+    animation: heroGridDrift 30s linear infinite;
+  }
+
+  .hero-atmosphere__spotlight {
+    position: absolute;
+    inset: -15%;
+    background: radial-gradient(closest-side, rgba(0, 174, 239, 0.14) 0%, transparent 72%);
+    translate: calc(var(--mx) * 22%) calc(var(--my) * 22%);
+    transition: translate 0.5s ease-out;
+  }
+
+  .hero-atmosphere__glow {
+    position: absolute;
+    border-radius: 9999px;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+  }
+
+  .hero-atmosphere__glow--a {
+    left: -18rem;
+    top: -16rem;
+    height: 44rem;
+    width: 44rem;
+    background: radial-gradient(circle, rgba(0, 174, 239, 0.42) 0%, transparent 64%);
+    animation: heroFloat 20s ease-in-out infinite;
+  }
+
+  .hero-atmosphere__glow--b {
+    right: -12rem;
+    top: 6%;
+    height: 36rem;
+    width: 36rem;
+    background: radial-gradient(circle, rgba(0, 174, 239, 0.3) 0%, transparent 64%);
+    animation: heroFloat 26s ease-in-out infinite reverse;
+  }
+
+  .hero-atmosphere__glow--c {
+    bottom: -16rem;
+    left: 34%;
+    height: 30rem;
+    width: 30rem;
+    background: radial-gradient(circle, rgba(226, 35, 26, 0.22) 0%, transparent 66%);
+    animation: heroFloat 32s ease-in-out infinite;
+  }
+
+  .hero-atmosphere__wires {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0.75;
+  }
+
+  .hero-atmosphere__scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 32%, rgba(0, 174, 239, 0.06) 50%, transparent 68%);
+    background-size: 240% 100%;
+    animation: heroSweep 11s ease-in-out infinite;
+  }
+
+  .hero-atmosphere__vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, transparent 58%, rgba(4, 7, 9, 0.55) 100%);
+  }
+
+  .scroll-cue {
+    position: relative;
+    display: block;
+    height: 40px;
+    width: 1px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(0, 174, 239, 0.7), transparent);
+  }
+
+  .scroll-cue::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -8px;
+    height: 8px;
+    width: 100%;
+    background: #00aeef;
+    animation: scrollCue 1.9s ease-in-out infinite;
+  }
+
+  /* ---------- Route loader ---------- */
+  .page-loader {
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+
+  .page-loader--visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .page-loader--hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .page-loader__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(60% 60% at 50% 50%, black 0%, transparent 100%);
+    opacity: 0.6;
+  }
+
+  .page-loader__ring {
+    border-top-color: #00aeef;
+    animation: loaderRing 1.5s linear infinite;
+  }
+
+  .page-loader__bar {
+    box-shadow: 0 0 14px rgba(0, 174, 239, 0.75);
+    transition: width 0.18s ease;
+  }
+
   .grid-fade {
     mask-image: linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
   }
@@ -223,5 +369,73 @@
 
   .mask-fade-r {
     mask-image: linear-gradient(to right, black 82%, transparent 100%);
+  }
+}
+
+/* ---------- Motion keyframes and scroll-driven section reveal ---------- */
+@keyframes heroGridDrift {
+  to {
+    background-position: 56px 56px, 56px 56px;
+  }
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+}
+
+@keyframes heroSweep {
+  0%,
+  100% {
+    background-position: 125% 0;
+  }
+  50% {
+    background-position: -25% 0;
+  }
+}
+
+@keyframes scrollCue {
+  0% {
+    top: -8px;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes loaderRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sectionRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(:first-of-type) {
+      animation: sectionRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
   }
 }

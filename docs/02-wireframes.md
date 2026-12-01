@@ -30,6 +30,8 @@ These wireframes describe the shipped React templates. They are intentionally st
 - Header is sticky from the primary bar down.
 - Mega menus are keyboard accessible; Escape closes; route change closes.
 - Content max width: 1280px (`shell`), 20–40px side padding.
+- Every route shows a full-screen Pralcka loader while the next page paints; the page is revealed after it fades.
+- Every hero fills the remaining first viewport (`100svh` minus the header), carries the animated `HeroBackdrop`, and ends with a scroll cue. Sections below animate in on scroll where scroll-driven animations are supported.
 
 ### Mobile (<1024px)
 
@@ -452,4 +454,5 @@ These wireframes describe the shipped React templates. They are intentionally st
 - Compare toggle uses `aria-pressed`; remove buttons have descriptive labels.
 - Tables include a caption; row headers use `<th scope="row">`.
 - Motion respects `prefers-reduced-motion`.
+- The route loader announces “Loading page” through `role="status"`, locks background scroll while active, and is skipped instantly under reduced motion.
 - Focus ring is a 2px brand-cyan outline with 3px offset.

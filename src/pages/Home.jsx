@@ -19,6 +19,8 @@ import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Accordion from '../components/ui/Accordion'
 import CTASection from '../components/ui/CTASection'
+import HeroBackdrop from '../components/ui/HeroBackdrop'
+import ScrollCue from '../components/ui/ScrollCue'
 import CategoryCard from '../components/cards/CategoryCard'
 import ProjectCard from '../components/cards/ProjectCard'
 import ResourceCard from '../components/cards/ResourceCard'
@@ -134,15 +136,15 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-ink-950">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-50" />
-        <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
+      <section className="relative isolate flex min-h-[calc(100svh_-_72px)] flex-col overflow-hidden bg-ink-950 lg:min-h-[calc(100svh_-_108px)]">
+        <HeroBackdrop />
         <div
           aria-hidden="true"
-          className="absolute left-1/2 top-0 h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-500/50 to-transparent"
+          className="pointer-events-none absolute left-1/2 top-0 z-10 h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand-500/50 to-transparent"
         />
 
-        <div className="shell relative grid gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-20">
+        <div className="shell relative z-10 flex flex-1 items-center py-12 sm:py-16 lg:py-20">
+          <div className="grid w-full gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="relative flex h-2 w-2">
@@ -257,7 +259,9 @@ export default function Home() {
               Illustrative specifications · confirm the current data sheet
             </p>
           </div>
+          </div>
         </div>
+        <ScrollCue />
       </section>
 
       {/* TRUST STRIP */}

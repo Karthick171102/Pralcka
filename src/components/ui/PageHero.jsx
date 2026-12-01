@@ -1,5 +1,7 @@
 import { cn } from '../../lib/utils'
 import Breadcrumbs from './Breadcrumbs'
+import HeroBackdrop from './HeroBackdrop'
+import ScrollCue from './ScrollCue'
 
 export default function PageHero({
   eyebrow,
@@ -14,17 +16,21 @@ export default function PageHero({
   size = 'default',
 }) {
   return (
-    <section className={cn('relative isolate overflow-hidden bg-ink-950 text-white', className)}>
-      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-60" />
-      <div aria-hidden="true" className="absolute inset-0 bg-hero-glow" />
+    <section
+      className={cn(
+        'relative isolate flex min-h-[calc(100svh_-_72px)] flex-col overflow-hidden bg-ink-950 text-white lg:min-h-[calc(100svh_-_108px)]',
+        className,
+      )}
+    >
+      <HeroBackdrop />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
       />
       <div
         className={cn(
-          'shell relative',
-          size === 'compact' ? 'pb-12 pt-7 sm:pb-14' : 'pb-16 pt-7 sm:pb-20 lg:pb-24',
+          'shell relative z-10 flex flex-1 flex-col justify-center',
+          size === 'compact' ? 'py-14 sm:py-16' : 'py-16 sm:py-20 lg:py-24',
         )}
       >
         {breadcrumbs.length ? <Breadcrumbs items={breadcrumbs} tone="dark" /> : null}
@@ -63,6 +69,7 @@ export default function PageHero({
           {aside ? <div className="lg:col-span-5">{aside}</div> : null}
         </div>
       </div>
+      <ScrollCue />
     </section>
   )
 }
