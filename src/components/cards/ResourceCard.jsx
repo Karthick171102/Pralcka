@@ -3,36 +3,40 @@ import { ArrowUpRight, Download } from 'lucide-react'
 import Badge from '../ui/Badge'
 import { cn } from '../../lib/utils'
 
-export default function ResourceCard({ resource, className }) {
+export default function ResourceCard({ resource, index = 0, className }) {
   return (
     <article
       className={cn(
-        'group flex flex-col border border-ink-900/10 bg-white p-5 transition-all hover:border-ink-900/25 hover:shadow-card sm:p-6',
+        'group flex flex-col border-t border-dashed border-ink-900/25 pt-4 transition-colors',
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-3">
-        <Badge tone={resource.type === 'Article' ? 'steel' : 'brand'}>{resource.type}</Badge>
-        <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-400">{resource.meta}</span>
+      <div className="flex items-start justify-between gap-3">
+        <span className="font-mono text-[0.6rem] uppercase text-ink-400">
+          [{String(index + 1).padStart(2, '0')}] {resource.type}
+        </span>
+        <span className="font-mono text-[0.58rem] uppercase text-ink-400">{resource.meta}</span>
       </div>
-      <h3 className="mt-4 font-display text-[1.05rem] font-semibold leading-snug text-ink-900">{resource.title}</h3>
-      <p className="mt-2 flex-1 text-[0.82rem] leading-6 text-steel-600">{resource.description}</p>
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink-900/10 pt-4">
-        <span className="text-[0.68rem] text-steel-500">{resource.audience}</span>
+      <h3 className="mt-4 font-display text-[1.4rem] leading-[1.1] tracking-[-0.03em] text-ink-950">
+        {resource.title}
+      </h3>
+      <p className="mt-3 flex-1 text-[0.84rem] leading-6 text-ink-600">{resource.description}</p>
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-ink-900/20 pt-3">
+        <span className="font-mono text-[0.6rem] uppercase text-ink-400">{resource.audience}</span>
         {resource.type === 'Article' ? (
           <Link
             to={`/resources#${resource.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-ink-900 hover:text-brand-700"
+            className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase text-ink-900 transition-colors hover:text-gold-600"
           >
-            Read note
-            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+            Read
+            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
           </Link>
         ) : (
           <Link
             to={`/contact?type=sales&interest=${resource.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-ink-900 hover:text-brand-700"
+            className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase text-ink-900 transition-colors hover:text-gold-600"
           >
-            <Download aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+            <Download aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
             {resource.action}
           </Link>
         )}

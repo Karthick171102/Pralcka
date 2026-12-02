@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../lib/utils'
 
-export default function Reveal({ children, className, delay = 0, as: Tag = 'div' }) {
+export default function Reveal({ children, className, delay = 0, as: Tag = 'div', mask = false }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
 
@@ -21,7 +21,7 @@ export default function Reveal({ children, className, delay = 0, as: Tag = 'div'
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
     )
     observer.observe(node)
     return () => observer.disconnect()
@@ -30,7 +30,7 @@ export default function Reveal({ children, className, delay = 0, as: Tag = 'div'
   return (
     <Tag
       ref={ref}
-      className={cn('reveal', visible && 'is-visible', className)}
+      className={cn(mask ? 'reveal-mask' : 'reveal', visible && 'is-visible', className)}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

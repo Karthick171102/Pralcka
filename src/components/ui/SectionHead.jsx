@@ -1,7 +1,13 @@
 import { cn } from '../../lib/utils'
 
+/**
+ * Editorial section head: dashed rule, mono bracket label, oversized
+ * normal-weight heading. Optional intro sits in a second column, and an
+ * action can be pinned to the baseline.
+ */
 export default function SectionHead({
   eyebrow,
+  index,
   title,
   intro,
   tone = 'light',
@@ -14,25 +20,60 @@ export default function SectionHead({
   return (
     <div
       className={cn(
-        'flex flex-col gap-6',
-        action && 'md:flex-row md:items-end md:justify-between',
-        align === 'center' && 'items-center text-center md:flex-col md:items-center',
+        'border-t border-dashed pt-5',
+        dark ? 'border-cream-50/25' : 'border-ink-900/30',
         className,
       )}
     >
-      <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
+      <div
+        className={cn(
+          'flex flex-col gap-y-4 sm:flex-row sm:items-start sm:justify-between',
+          align === 'center' && 'sm:flex-col sm:items-center sm:text-center',
+        )}
+      >
         {eyebrow ? (
-          <div className={cn('mb-4 flex items-center gap-3', align === 'center' && 'justify-center')}>
-            <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-            <span className={dark ? 'eyebrow-dark' : 'eyebrow'}>{eyebrow}</span>
+          <p
+            className={cn(
+              'font-mono text-[0.68rem] uppercase leading-5 tracking-[0.02em]',
+              dark ? 'text-cream-200/60' : 'text-ink-500',
+            )}
+          >
+            {index ? `[${String(index).padStart(2, '0')} — ${eyebrow}]` : `[${eyebrow}]`}
+          </p>
+        ) : null}
+        {action ? <div className="shrink-0">{action}</div> : null}
+      </div>
+
+      <div
+        className={cn(
+          'mt-8 grid gap-x-8 gap-y-6 lg:grid-cols-12',
+          align === 'center' && 'text-center',
+        )}
+      >
+        <div className={cn('lg:col-span-7', align === 'center' && 'lg:col-span-12')}>
+          <Heading
+            className={cn(
+              'display-2 max-w-[18ch]',
+              dark ? 'text-cream-50' : 'text-ink-950',
+              align === 'center' && 'mx-auto',
+            )}
+          >
+            {title}
+          </Heading>
+        </div>
+        {intro ? (
+          <div className={cn('lg:col-span-5 lg:pt-2', align === 'center' && 'lg:col-span-8 lg:col-start-3')}>
+            <p
+              className={cn(
+                'max-w-xl text-[0.95rem] leading-[1.7]',
+                dark ? 'text-cream-100/65' : 'text-ink-600',
+              )}
+            >
+              {intro}
+            </p>
           </div>
         ) : null}
-        <Heading className={cn('display-2', dark ? 'text-white' : 'text-ink-900')}>{title}</Heading>
-        {intro ? (
-          <p className={cn('mt-5 max-w-xl', dark ? 'text-steel-300' : 'lead')}>{intro}</p>
-        ) : null}
       </div>
-      {action ? <div className="shrink-0">{action}</div> : null}
     </div>
   )
 }

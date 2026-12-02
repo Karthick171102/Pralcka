@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, FileText } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
 import PageHero from '../components/ui/PageHero'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
@@ -65,7 +65,7 @@ export default function Diagrams() {
         ]}
         actions={
           <>
-            <Button to="/contact?type=sales&request=drawings" arrow>
+            <Button to="/contact?type=sales&request=drawings" variant="light" arrow>
               Request current drawings
             </Button>
             <Button to="/products" variant="outline-light">
@@ -75,15 +75,15 @@ export default function Diagrams() {
         }
       />
 
-      <section className="bg-white py-10 sm:py-12">
-        <div className="shell">
-          <div className="flex flex-col gap-4 border-l-2 border-brand-500 bg-brand-50 p-5 sm:flex-row sm:items-start sm:gap-5 sm:p-6">
-            <FileText aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" strokeWidth={1.7} />
+      <section className="border-t border-dashed border-ink-900/25">
+        <div className="shell py-10 sm:py-12">
+          <div className="flex flex-col gap-4 border-l border-gold-500 pl-5 sm:flex-row sm:items-start sm:gap-5">
+            <FileText aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" strokeWidth={1.5} />
             <div>
-              <p className="font-display text-[0.95rem] font-semibold text-ink-900">
-                Illustrative drawings — not for construction.
+              <p className="font-mono text-[0.64rem] uppercase tracking-[0.02em] text-ink-500">
+                [Illustrative drawings — not for construction.]
               </p>
-              <p className="mt-1 max-w-3xl text-[0.82rem] leading-6 text-steel-600">
+              <p className="mt-2 max-w-3xl text-[0.84rem] leading-6 text-ink-600">
                 General arrangement, dimensions, transport envelope and wear-part details must come from the current
                 Pralcka data sheet or project drawing. Figures marked * require engineering sign-off.
               </p>
@@ -97,59 +97,62 @@ export default function Diagrams() {
         return (
           <section
             key={family.key}
-            className={familyIndex % 2 === 0 ? 'bg-paper py-14 sm:py-16' : 'bg-white py-14 sm:py-16'}
+            className={
+              familyIndex % 2 === 0
+                ? 'section border-t border-dashed border-ink-900/25'
+                : 'section border-t border-dashed border-ink-900/25 bg-cream-100/40'
+            }
           >
             <div className="shell">
-              <div className="flex flex-col gap-4 border-b border-ink-900/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-                    <span className="eyebrow">{family.name}</span>
-                  </div>
-                  <h2 className="display-3 mt-3 text-ink-900">{family.outcome}</h2>
-                </div>
-                <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-steel-500">
-                  {String(products.length).padStart(2, '0')} drawings
-                </span>
-              </div>
+              <SectionHead
+                index={String(familyIndex + 1).padStart(2, '0')}
+                eyebrow={family.name}
+                title={family.outcome}
+                action={
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400">
+                    {String(products.length).padStart(2, '0')} drawings
+                  </span>
+                }
+              />
 
-              <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <div className="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-2">
                 {products.map((product, index) => (
-                  <figure
-                    key={product.slug}
-                    id={`diagram-${product.slug}`}
-                    className="group scroll-mt-32 overflow-hidden border border-ink-900/10 bg-white"
-                  >
-                    <div className="relative overflow-hidden bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-3 sm:p-4">
-                      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
+                  <figure key={product.slug} id={`diagram-${product.slug}`} className="group scroll-mt-32">
+                    <div className="media-frame aspect-[16/10] bg-ink-950">
+                      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-30" />
                       <MachineArt
                         variant={product.art}
                         annotate
-                        className="relative w-full transition-transform duration-500 group-hover:scale-[1.015]"
+                        className="absolute inset-0 h-full w-full p-4 transition-transform duration-500 group-hover:scale-[1.015] sm:p-6"
                       />
+                      <span className="absolute left-4 top-4 font-mono text-[0.55rem] uppercase tracking-[0.02em] text-cream-200/50">
+                        [FIG. {String(index + 1).padStart(2, '0')}]
+                      </span>
                     </div>
-                    <figcaption className="p-5 sm:p-6">
+                    <figcaption className="border-t border-dashed border-ink-900/25 pt-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge tone="steel">{product.family}</Badge>
                           <Badge tone="outline">{product.mobility}</Badge>
                         </div>
-                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-steel-400">
+                        <span className="font-mono text-[0.55rem] uppercase tracking-[0.02em] text-ink-400">
                           {String(index + 1).padStart(2, '0')} / Drawing
                         </span>
                       </div>
-                      <h3 className="mt-4 font-display text-[1.2rem] font-semibold text-ink-900">{product.name}</h3>
-                      <p className="mt-2 text-[0.83rem] leading-6 text-steel-600">{product.tagline}</p>
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ink-900/10 pt-4">
-                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-500">
+                      <h3 className="mt-3 font-display text-[1.35rem] leading-tight tracking-[-0.03em] text-ink-950">
+                        {product.name}
+                      </h3>
+                      <p className="mt-2 text-[0.84rem] leading-6 text-ink-600">{product.tagline}</p>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-ink-900/20 pt-3">
+                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">
                           {product.stages.join(' / ')}
                         </span>
                         <Link
                           to={`/products/${product.slug}`}
-                          className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
+                          className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-950 transition-colors hover:text-gold-600"
                         >
                           Specifications
-                          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </Link>
                       </div>
                     </figcaption>
@@ -161,30 +164,44 @@ export default function Diagrams() {
         )
       })}
 
-      <section className="relative isolate overflow-hidden bg-ink-950 py-16 sm:py-20">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-        <div className="shell relative">
+      <section className="relative isolate overflow-hidden border-t border-dashed border-cream-50/20 bg-ink-950 text-cream-50">
+        <div className="shell py-16 sm:py-20">
           <SectionHead
             tone="dark"
+            index="07"
             eyebrow="Process diagrams"
             title="How the stages connect."
             intro="The same engineering logic applies from a single machine to a complete plant. These schematics show the typical sequence, not a fixed layout."
           />
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="border border-white/10 bg-white/[0.025] p-6">
-              <p className="eyebrow-dark">Plant stages</p>
+          <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div className="border-t border-dashed border-cream-50/20 pt-5">
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-cream-200/50">
+                [Plant stages]
+              </p>
               <ProcessFlow steps={plantFlow} tone="dark" className="mt-8" />
             </div>
-            <div className="border border-white/10 bg-white/[0.025] p-6">
-              <p className="eyebrow-dark">Production flow</p>
+            <div className="border-t border-dashed border-cream-50/20 pt-5">
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-cream-200/50">
+                [Production flow]
+              </p>
               <ProcessFlow steps={productionFlow} tone="dark" className="mt-8" />
             </div>
           </div>
-          <p className="mt-6 font-mono text-[0.58rem] uppercase leading-5 tracking-[0.1em] text-steel-500">
+          <p className="mt-8 border-t border-dashed border-cream-50/20 pt-4 font-mono text-[0.58rem] uppercase leading-5 tracking-[0.02em] text-cream-200/40">
             Schematics are indicative. Final layout, mass balance and equipment selection follow the project data sheet.
           </p>
         </div>
       </section>
+
+      <div className="shell flex justify-end py-6">
+        <Link
+          to="/products"
+          className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500 transition-colors hover:text-ink-950"
+        >
+          Back to product range
+          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+        </Link>
+      </div>
 
       <CTASection
         title="Need the controlled drawing for your project?"

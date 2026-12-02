@@ -1,9 +1,35 @@
 # Pralcka Website — Wireframes
 
-**Version:** 1.0
-**Last updated:** 26 November 2026
+**Version:** 2.0
+**Last updated:** 2 December 2026
 
-These wireframes describe the shipped React templates. They are intentionally structural: spacing, type scale and colour are defined by the design tokens in `06-component-library.md`, not by pixel-perfect mockups.
+These wireframes describe the shipped React templates. They are intentionally structural: spacing, type scale and colour come from the design tokens in `tailwind.config.js` and `src/index.css`, not from pixel-perfect mockups.
+
+---
+
+## 0. Design language (v2)
+
+The site follows an editorial, cinematic system rather than a boxed corporate template.
+
+| Token | Value | Use |
+|---|---|---|
+| Paper | `cream-50` `#FFFEF6` | Default page background |
+| Alternate paper | `cream-100` `#F8F4EA` | Alternating sections, recessed bands |
+| Ink | `ink-950` `#101010` | Type, dark media bands, primary buttons |
+| Muted ink | `ink-400`–`ink-700` | Secondary copy, metadata, captions |
+| Gold | `gold-500`–`gold-700` | Hover, active labels, small accents |
+| Cyan | `brand-500` | Technical/diagram accent only |
+| Signal | `signal-600` | Validation and risk signals only |
+
+- **Type:** Instrument Sans (display and body) at normal weight, tight tracking and oversized scale; Geist Mono for bracket labels, navigation, buttons and metadata. No semibold display headings.
+- **Labels:** `[01 — Section name]`, `[Pralcka / Madurai]`, `[verify]` in mono uppercase, usually with gold for the index.
+- **Rules:** dashed hairline rules replace cards. Sections are separated by full-width dashed borders, never by floating white boxes or drop shadows.
+- **Media:** full-bleed or wide-format frames with ink scrims; imagery sits inside the grid rather than in rounded cards.
+- **Buttons:** bracket-corner buttons with a rolling two-line label and an arrow that stays inline with the text. Light variants are used on ink bands.
+- **Motion:** Lenis smooth scrolling; IntersectionObserver reveal and mask reveals; line-up hero entries; marquee proof strip; light parallax on editorial media. All motion is disabled or reduced under `prefers-reduced-motion`.
+- **Header:** fixed and transparent over the hero, then a cream bar with ink text and a dashed bottom border once the hero is passed. The mega menu is a full-width cream panel.
+- **Hero:** every route opens with a `100svh` video hero. Content is sized so the fold is exactly one viewport at common phone, tablet and laptop sizes; the rest of the page begins on scroll.
+- **Loader:** a cream full-screen loader with mono metadata and a thin ink progress rule while the next route paints.
 
 ---
 
@@ -13,26 +39,27 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ UTILITY BAR  location · manufacturing since 1985      phone · email · dealer │
-├──────────────────────────────────────────────────────────────────────────────┤
-│ LOGO   Home Solutions Products Industries Capabilities Projects About …      │
-│                                                    WhatsApp  [Request Quote]  │
+│ [PRALCKA]        Solutions Products Industries Capabilities …   Contact  [→] │  ← transparent over hero
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
+│                          FULL-VIEWPORT HERO (100svh)                         │
+│                                                                              │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  cream bar with dashed rule after the hero scroll                            │
+├──────────────────────────────────────────────────────────────────────────────┤
 │                              PAGE CONTENT                                    │
-│                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ FOOTER  company + contact │ products │ solutions │ company │ start here      │
 │         legal line · privacy · dealer · back to top · verification notice     │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Header is sticky from the primary bar down.
-- Mega menus are keyboard accessible; Escape closes; route change closes.
+- Header is fixed from the first paint. It is transparent with cream text over the hero and switches to `cream-50/95` with ink text and a dashed bottom border after roughly one viewport of scroll.
+- Mega menus open as a full-width cream panel; keyboard accessible; Escape and outside pointer close them; route change closes them.
 - Content max width: 1280px (`shell`), 20–40px side padding.
-- Every route shows a full-screen Pralcka loader while the next page paints; the page is revealed after it fades.
-- Every hero fills the remaining first viewport (`100svh` minus the header), plays the local `hero-plant.mp4` background behind brand scrims, and ends with a scroll cue. Sections below animate in on scroll where scroll-driven animations are supported.
-- On fine-pointer devices the first fold draws a custom cursor (cyan dot plus trailing ring) that expands over links and buttons; it is not rendered for touch or reduced motion. Side panels in the hero are hidden below `lg` so the fold stays a single screen.
+- Every route shows a cream full-screen loader while the next page paints; the page is revealed after it fades.
+- Every hero fills exactly the first viewport (`100svh`), plays the local `hero-plant.mp4` background behind ink scrims, and ends with a scroll cue. No content from the next section is visible in the first fold.
+- On fine-pointer devices the hero draws a custom cursor (gold dot plus trailing ring) that expands over links and buttons; it is not rendered for touch or reduced motion. Side panels in the hero are hidden below `lg` so the fold stays a single screen.
 
 ### Mobile (<1024px)
 
@@ -41,9 +68,10 @@ These wireframes describe the shipped React templates. They are intentionally st
 │ LOGO                 [menu]  │
 ├──────────────────────────────┤
 │                              │
-│        PAGE CONTENT          │
+│       FULL-VIEWPORT HERO     │
 │                              │
-│                              │
+├──────────────────────────────┤
+│       PAGE CONTENT           │
 ├──────────────────────────────┤
 │ FOOTER                       │
 ├──────────────────────────────┤
@@ -53,7 +81,9 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 - Action bar hidden on `/contact`.
 - Footer includes bottom padding equal to the action bar height.
-- Mobile menu is a full-height drawer with accordion groups.
+- Mobile menu is a full-screen cream panel with accordion groups, a focus trap and Lenis paused while open.
+- Hero copy, actions, meta rows and the scroll cue are compacted so the hero still measures one viewport at 390×844.
+
 
 ---
 
@@ -61,64 +91,63 @@ These wireframes describe the shipped React templates. They are intentionally st
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│ HERO (dark)                                                        │
-│  ● Madurai / Manufacturing since 1985                              │
-│  H1 Engineered crushing solutions                                  │
-│     for reliable productivity.                                     │
+│ HERO — FULL VIEWPORT, VIDEO, INK                                   │
+│  [Pralcka / Madurai]                                  [Since 1985] │
+│  [Engineered crushing & screening]                                 │
+│  H1 Engineered / crushing for / reliable output.                   │
 │  Intro paragraph                                                   │
-│  [Request a tailored solution] [Explore products]                  │
-│  ✓ Application engineering ✓ Spares and service ✓ Turnkey          │
-│                                        ┌─────────────────────────┐ │
-│                                        │ Track Jaw Prime         │ │
-│                                        │   machine record panel│ │
-│                                        │ feed opening│capacity│wt │ │
-│                                        └─────────────────────────┘ │
+│  [Request a quote →]  [Explore products]                           │
+│  Right column: 15 machine lines · 3 mobility classes · turnkey     │
+│  [Scroll to explore]                          address / footage    │
 ├────────────────────────────────────────────────────────────────────┤
-│ TRUST STRIP (dark)  1985 · 100% · CNC · 3 mobility · Turnkey · Parts│
+│ PROOF MARQUEE (cream, dashed border)                               │
+│  1985 · in-house fabrication · CNC · track / wheeled / static · …  │
 ├────────────────────────────────────────────────────────────────────┤
-│ SOLUTION FINDER (paper)                                            │
-│  Left: heading + 3 supporting points + link to solutions            │
-│  Right: 3-step wizard card (material → process → site → results)   │
+│ COMPANY STATEMENT (cream)                                          │
+│  [01] oversized statement, supporting paragraph, proof figures     │
 ├────────────────────────────────────────────────────────────────────┤
-│ PRODUCT CATEGORIES (white)                                         │
-│  Heading + intro + [View all products]                             │
-│  6 category cards (index, count, name, description, outcome)         │
-│  footer row: “Not sure?” + compare link                            │
+│ SOLUTION FINDER (cream-100 band)                                   │
+│  Left: [02 — Solution finder] heading + supporting points           │
+│  Right: 3-step editor (material → process → site → results)         │
 ├────────────────────────────────────────────────────────────────────┤
-│ WHY PRALCKA (dark)                                                 │
-│  Left sticky: heading + intro + [Our capabilities]                 │
-│  Right: 2×3 grid of six proof points with icons                    │
+│ PRODUCT FAMILIES (cream)                                           │
+│  [03 — Product range] heading + [View all products]                │
+│  6 editorial family cards: index, name, outcome, machine count     │
 ├────────────────────────────────────────────────────────────────────┤
-│ FEATURED SOLUTIONS (paper)                                         │
-│  Heading + [All solutions]                                         │
-│  3 cards: eyebrow, title, copy, bullets, link                 │
+│ FEATURED SOLUTIONS (cream)                                         │
+│  [04 — Solutions] heading + [All solutions]                        │
+│  3 numbered rows: index, wide machine art, title, summary, link    │
 ├────────────────────────────────────────────────────────────────────┤
-│ MANUFACTURING CREDIBILITY (white)                                  │
-│  Left: 2×2 capability panels + verification note             │
-│  Right: heading, intro, 4 checks, 1985 / 2009 / 15 stats, CTAs     │
+│ WHY PRALCKA (cream)                                                │
+│  [05 — Why Pralcka] left heading + right 2×3 proof grid            │
 ├────────────────────────────────────────────────────────────────────┤
-│ PROJECTS (clay)                                                    │
-│  Heading + [All installation profiles]                             │
-│  3 project cards with approval status                              │
-│  Dark proof-standard panel                                         │
+│ MANUFACTURING (ink, full bleed)                                    │
+│  [06 — Manufacturing] heading, 4 checks, 1985 / 2009 / 15 stats    │
+│  Capability links + factory-visit CTA                              │
 ├────────────────────────────────────────────────────────────────────┤
-│ RESOURCES (white)                                                  │
-│  Heading + [All resources]                                         │
-│  4 resource cards                                                  │
+│ PROJECTS (cream)                                                   │
+│  [07 — Installations] heading + [All installation profiles]        │
+│  3 dashed project rows with location, machine and approval status  │
+│  Proof-standard note                                               │
 ├────────────────────────────────────────────────────────────────────┤
-│ FAQ (paper)                                                        │
+│ RESOURCES (cream-100 band)                                         │
+│  [08 — Resources] heading + [All resources]                        │
+│  4 editorial resource cards                                        │
+├────────────────────────────────────────────────────────────────────┤
+│ FAQ (cream)                                                        │
 │  Left: heading + link to more FAQs                                 │
 │  Right: accordion (5 questions)                                    │
 ├────────────────────────────────────────────────────────────────────┤
-│ FINAL CTA (dark)                                                   │
-│  Heading + copy + [Request a consultation] [Call sales]            │
-│  Direct-lines card                                                 │
+│ FINAL CTA (ink poster, full bleed)                                 │
+│  H2 + copy + [Request a consultation] [Call sales]                 │
+│  Poster image reused from the hero, ink scrim, no card             │
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-**Conversion intent:** the hero captures high-intent buyers; the finder captures researchers; category cards serve catalogue browsers; the final CTA catches readers who scrolled the full page.
+**Conversion intent:** the hero captures high-intent buyers; the finder captures researchers; family cards serve catalogue browsers; the numbered solution rows connect outcomes to circuits; the final poster CTA catches readers who scrolled the full page.
 
-**Mobile order:** identical. Hero machine-file panel follows the copy. Trust strip becomes a 2-column grid. Finder becomes a single-column wizard. Category cards stack. Why grid becomes one column. Featured solutions stack. Manufacturing panels stack before the copy. Project cards stack. FAQ remains below the heading.
+**Mobile order:** identical, with hero stats hidden below `sm` so the fold still measures one viewport. The proof marquee stays single-line and scrolls. The finder becomes a single-column editor. Family and solution rows stack; the manufacturing stats become a compact two-column grid; project and resource rows stack; the FAQ keeps its heading above the accordion.
+
 
 ---
 
@@ -164,21 +193,21 @@ These wireframes describe the shipped React templates. They are intentionally st
 ├────────────────────────────────────────────────────────────────────┤
 │ STICKY SECTION NAV: Overview · Specifications · Support · FAQs      │
 ├────────────────────────────────────────────────────────────────────┤
-│ OVERVIEW (white, 7/5)                                              │
+│ OVERVIEW (cream-50, 7/5)                                              │
 │  Left: “What it does”, description, summary, stage/mobility badges  │
 │  Right: best-fit applications card + CTA                           │
 ├────────────────────────────────────────────────────────────────────┤
-│ DESIGN DETAIL (paper)                                              │
+│ DESIGN DETAIL (cream-100)                                              │
 │  6 feature panels in a 3×2 grid                                    │
 ├────────────────────────────────────────────────────────────────────┤
-│ SPECIFICATIONS (white, 7/5)                                        │
+│ SPECIFICATIONS (cream-50, 7/5)                                        │
 │  Left: specification table + indicative badge + note               │
 │  Right: brochure request card + “configuring a plant?” card        │
 ├────────────────────────────────────────────────────────────────────┤
-│ MAINTENANCE & SPARES (paper)                                       │
+│ MAINTENANCE & SPARES (cream-100)                                       │
 │  Two cards: maintenance notes; spare-parts scope + request CTA     │
 ├────────────────────────────────────────────────────────────────────┤
-│ FAQS (white, 5/7)                                                  │
+│ FAQS (cream-50, 5/7)                                                  │
 │  Left: heading + “still deciding?” card                            │
 │  Right: accordion                                                   │
 ├────────────────────────────────────────────────────────────────────┤
@@ -209,10 +238,10 @@ These wireframes describe the shipped React templates. They are intentionally st
 │  Left: heading + “interfaces are part of the scope” card           │
 │  Right: approach copy + 4–5 numbered steps                         │
 ├────────────────────────────────────────────────────────────────────┤
-│ EQUIPMENT (white)                                                  │
+│ EQUIPMENT (cream-50)                                                  │
 │  Rows: index · badges · name · role · stage/mobility · link         │
 ├────────────────────────────────────────────────────────────────────┤
-│ OUTCOMES + REFERENCE PROFILE (clay, 6/6)                           │
+│ OUTCOMES + REFERENCE PROFILE (cream-100, 6/6)                           │
 │  Left: 4 outcome checks                                            │
 │  Right: project profile card with approval status, or pending card  │
 ├────────────────────────────────────────────────────────────────────┤
@@ -235,10 +264,10 @@ These wireframes describe the shipped React templates. They are intentionally st
 │  Left: heading, short copy, “common failure points” list            │
 │  Right: materials chips + benefits + CTA                           │
 ├────────────────────────────────────────────────────────────────────┤
-│ EQUIPMENT (paper)                                                  │
+│ EQUIPMENT (cream-100)                                                  │
 │  3-column product card grid                                        │
 ├────────────────────────────────────────────────────────────────────┤
-│ APPROACH + REFERENCE PROFILE (clay, 6/6)                           │
+│ APPROACH + REFERENCE PROFILE (cream-100, 6/6)                           │
 │  Left: 4-step approach                                             │
 │  Right: project profile or pending-approval card                   │
 ├────────────────────────────────────────────────────────────────────┤
@@ -397,7 +426,7 @@ These wireframes describe the shipped React templates. They are intentionally st
 ├────────────────────────────────────────────────────────────────────┤
 │ NOTICE STRIP: illustrative drawings — not for construction          │
 ├────────────────────────────────────────────────────────────────────┤
-│ FAMILY GROUP 1..6 (alternating paper/white)                         │
+│ FAMILY GROUP 1..6 (alternating cream-50 / cream-100)                         │
 │  family heading + drawing count                                     │
 │  2-column figure grid, each:                                        │
 │   drawing panel · badges · name · tagline · stages · specs link      │

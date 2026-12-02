@@ -94,29 +94,29 @@ export default function Privacy() {
         breadcrumbs={[{ name: 'Home', to: '/' }, { name: 'Privacy' }]}
         size="compact"
         actions={
-          <Button href={`mailto:${site.email.general}`} icon={Mail} variant="outline-light">
+          <Button href={`mailto:${site.email.general}`} icon={Mail} variant="light">
             Contact on privacy
           </Button>
         }
       />
 
-      <section className="bg-white py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <div className="border border-brand-600/30 bg-brand-500/10 p-5">
-                <ShieldCheck aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
-                <p className="mt-3 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-brand-700">
-                  Legal review required
+            <div className="lg:sticky lg:top-[calc(var(--header-height)+32px)]">
+              <div className="border-l border-gold-500 pl-5">
+                <ShieldCheck aria-hidden="true" className="h-5 w-5 text-gold-600" strokeWidth={1.5} />
+                <p className="mt-3 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">
+                  [Legal review required]
                 </p>
-                <p className="mt-2 text-[0.8rem] leading-6 text-ink-800">
+                <p className="mt-2 text-[0.82rem] leading-6 text-ink-700">
                   This notice is a content placeholder. It must be reviewed against Indian data protection law and the
                   company’s actual processing activities before launch. [legal review]
                 </p>
               </div>
-              <div className="mt-4 border border-ink-900/10 bg-paper p-5">
-                <p className="tech-label">Contact</p>
-                <p className="mt-2 text-[0.82rem] leading-6 text-steel-600">
+              <div className="mt-8 border-t border-dashed border-ink-900/25 pt-5">
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">[Contact]</p>
+                <p className="mt-3 text-[0.82rem] leading-6 text-ink-500">
                   {site.legalName}
                   <br />
                   {site.address.line1}
@@ -125,33 +125,35 @@ export default function Privacy() {
                 </p>
                 <a
                   href={`mailto:${site.email.general}`}
-                  className="mt-2 inline-block text-[0.82rem] font-medium text-ink-900 hover:text-brand-700"
+                  className="mt-2 inline-block text-[0.82rem] text-ink-950 transition-colors hover:text-gold-600"
                 >
                   {site.email.general}
                 </a>
-                <p className="mt-3 font-mono text-[0.55rem] uppercase leading-5 tracking-[0.1em] text-steel-500">
+                <p className="mt-3 font-mono text-[0.55rem] uppercase leading-5 tracking-[0.02em] text-ink-400">
                   Address and contact details to be verified. [verify]
                 </p>
               </div>
-              <p className="mt-4 font-mono text-[0.55rem] uppercase tracking-[0.1em] text-steel-500">
+              <p className="mt-5 font-mono text-[0.55rem] uppercase tracking-[0.02em] text-ink-400">
                 Last updated: [date]
               </p>
             </div>
           </aside>
 
           <div className="lg:col-span-8">
-            <div className="space-y-8">
+            <div className="border-t border-dashed border-ink-900/25">
               {sections.map((section, index) => (
-                <section key={section.title}>
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[0.62rem] text-brand-700">
+                <section key={section.title} className="border-b border-dashed border-ink-900/20 py-6">
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <h2 className="font-display text-[1.25rem] font-semibold text-ink-900">{section.title}</h2>
+                    <h2 className="font-display text-[1.35rem] leading-tight tracking-[-0.03em] text-ink-950">
+                      {section.title}
+                    </h2>
                   </div>
-                  <div className="mt-3 space-y-3 border-l border-ink-900/10 pl-6 sm:pl-8">
+                  <div className="mt-3 space-y-3 pl-9">
                     {section.body.map((paragraph) => (
-                      <p key={paragraph.slice(0, 40)} className="text-[0.9rem] leading-7 text-steel-600">
+                      <p key={paragraph.slice(0, 40)} className="text-[0.88rem] leading-[1.75] text-ink-600">
                         {paragraph}
                       </p>
                     ))}
@@ -160,13 +162,13 @@ export default function Privacy() {
               ))}
             </div>
 
-            <div className="mt-10 border border-ink-900/10 bg-paper p-6">
-              <p className="text-[0.88rem] font-medium text-ink-900">Questions about this notice?</p>
-              <p className="mt-1.5 text-[0.82rem] leading-6 text-steel-600">
+            <div className="mt-10 border-t border-dashed border-ink-900/25 pt-5">
+              <p className="text-[0.9rem] text-ink-950">Questions about this notice?</p>
+              <p className="mt-1.5 text-[0.82rem] leading-6 text-ink-500">
                 Write to us with “Privacy” in the subject line and we will route the request to the responsible team.
               </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Button href={`mailto:${site.email.general}?subject=Privacy%20request`} size="sm">
+              <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+                <Button href={`mailto:${site.email.general}?subject=Privacy%20request`} size="sm" arrow>
                   Email privacy
                 </Button>
                 <Button to="/contact?type=sales" size="sm" variant="outline">

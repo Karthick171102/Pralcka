@@ -315,35 +315,45 @@ export default function EnquiryForm({ type = 'sales', className }) {
 
   if (status === 'success') {
     return (
-      <div ref={containerRef} className={cn('border border-ink-900/10 bg-white p-6 sm:p-8', className)}>
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50">
-          <CheckCircle2 aria-hidden="true" className="h-6 w-6 text-emerald-600" strokeWidth={1.8} />
+      <div
+        ref={containerRef}
+        className={cn('scroll-mt-28 border-t border-dashed border-ink-900/30 pt-6', className)}
+      >
+        <div className="flex h-12 w-12 items-center justify-center border border-emerald-700/40 text-emerald-700">
+          <CheckCircle2 aria-hidden="true" className="h-6 w-6" strokeWidth={1.5} />
         </div>
-        <h3 className="mt-5 font-display text-[1.4rem] font-semibold text-ink-900">{copy.successTitle}</h3>
-        <p className="mt-2 max-w-xl text-[0.9rem] leading-7 text-steel-600">{copy.successBody}</p>
+        <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">
+          [Enquiry received]
+        </p>
+        <h3 className="mt-2 font-display text-[1.7rem] leading-tight tracking-[-0.035em] text-ink-950">
+          {copy.successTitle}
+        </h3>
+        <p className="mt-3 max-w-xl text-[0.9rem] leading-[1.75] text-ink-600">{copy.successBody}</p>
 
-        <dl className="mt-6 grid gap-3 border-y border-ink-900/10 py-5 sm:grid-cols-2">
+        <dl className="mt-7 grid gap-6 border-t border-dashed border-ink-900/25 pt-5 sm:grid-cols-2">
           <div>
-            <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-steel-500">
+            <dt className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">
               {copy.referenceLabel}
             </dt>
-            <dd className="mt-1 font-display text-[1.1rem] font-semibold text-ink-900">{result?.reference}</dd>
+            <dd className="mt-1.5 font-display text-[1.25rem] tracking-[-0.02em] text-ink-950">
+              {result?.reference}
+            </dd>
           </div>
           <div>
-            <dt className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-steel-500">Next step</dt>
-            <dd className="mt-1 text-[0.85rem] leading-6 text-ink-800">
+            <dt className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">[Next step]</dt>
+            <dd className="mt-1.5 text-[0.85rem] leading-6 text-ink-600">
               Our team reviews the details and responds by phone or email.
             </dd>
           </div>
         </dl>
 
-        <p className="mt-4 text-[0.75rem] leading-5 text-steel-500">
+        <p className="mt-4 text-[0.72rem] leading-5 text-ink-400">
           {site.responseExpectation}{' '}
-          <span className="text-steel-400">[confirm before publishing]</span>
+          <span className="text-ink-300">[confirm before publishing]</span>
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button href={site.phone.href} icon={Phone} variant="dark">
+        <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-dashed border-ink-900/20 pt-5">
+          <Button href={site.phone.href} icon={Phone} arrow>
             Call us
           </Button>
           <Button href={site.whatsapp.href} icon={MessageCircle} variant="outline">
@@ -364,7 +374,7 @@ export default function EnquiryForm({ type = 'sales', className }) {
       ref={containerRef}
       onSubmit={handleSubmit}
       noValidate
-      className={cn('scroll-mt-28 border border-ink-900/10 bg-white', className)}
+      className={cn('scroll-mt-28 border-t border-dashed border-ink-900/30', className)}
     >
       <div className="absolute -left-[9999px] top-auto" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -377,30 +387,30 @@ export default function EnquiryForm({ type = 'sales', className }) {
           autoComplete="off"
         />
       </div>
-      <div className="border-b border-ink-900/10 p-6 sm:p-8">
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-700">
-          {type === 'sales' ? 'Sales enquiry' : type === 'service' ? 'Service request' : type === 'spares' ? 'Spare-parts enquiry' : type === 'dealer' ? 'Dealer / partnership' : 'Careers'}
+      <div className="border-b border-dashed border-ink-900/20 pb-6 pt-5">
+        <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">
+          {type === 'sales' ? '[Sales enquiry]' : type === 'service' ? '[Service request]' : type === 'spares' ? '[Spare-parts enquiry]' : type === 'dealer' ? '[Dealer / partnership]' : '[Careers]'}
         </p>
-        <h2 className="mt-2 font-display text-[1.5rem] font-semibold text-ink-900">{copy.legend}</h2>
-        <p className="mt-2 max-w-2xl text-[0.88rem] leading-6 text-steel-600">{copy.intro}</p>
+        <h2 className="mt-3 font-display text-[1.7rem] leading-tight tracking-[-0.035em] text-ink-950">{copy.legend}</h2>
+        <p className="mt-2 max-w-2xl text-[0.88rem] leading-6 text-ink-600">{copy.intro}</p>
       </div>
 
-      <div className="p-6 sm:p-8">
+      <div className="pt-6">
         {errorEntries.length ? (
           <div
             ref={summaryRef}
             role="alert"
             tabIndex={-1}
-            className="mb-7 border border-red-600/30 bg-red-50 p-4 outline-none"
+            className="mb-8 border-l-2 border-signal-600 bg-signal-600/5 py-3 pl-4 pr-4 outline-none"
           >
-            <p className="flex items-center gap-2 text-[0.82rem] font-medium text-red-800">
-              <AlertCircle aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+            <p className="flex items-center gap-2 text-[0.82rem] text-signal-700">
+              <AlertCircle aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
               Check the fields below ({errorEntries.length} to fix)
             </p>
-            <ul className="mt-2 grid gap-1 pl-6 text-[0.76rem] text-red-700">
+            <ul className="mt-2 grid gap-1 pl-6 text-[0.76rem] text-signal-700">
               {errorEntries.map(([name, message]) => (
                 <li key={name}>
-                  <a href={`#${name}`} className="underline underline-offset-2 hover:text-red-900">
+                  <a href={`#${name}`} className="underline underline-offset-2 hover:text-ink-950">
                     {message}
                   </a>
                 </li>
@@ -410,16 +420,16 @@ export default function EnquiryForm({ type = 'sales', className }) {
         ) : null}
 
         {status === 'error' ? (
-          <div role="alert" className="mb-7 flex items-start gap-2 border border-red-600/30 bg-red-50 p-4 text-[0.82rem] text-red-800">
-            <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} />
+          <div role="alert" className="mb-8 flex items-start gap-2 border-l-2 border-signal-600 bg-signal-600/5 py-3 pl-4 pr-4 text-[0.82rem] text-signal-700">
+            <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.8} />
             {submitError}
           </div>
         ) : null}
 
         <fieldset className="min-w-0">
-          <legend className="mb-5 flex w-full items-center gap-3 border-b border-ink-900/10 pb-3">
-            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-steel-500">01</span>
-            <span className="font-display text-[1rem] font-semibold text-ink-900">Your details</span>
+          <legend className="mb-5 flex w-full items-center gap-3 border-b border-dashed border-ink-900/20 pb-3">
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">01</span>
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">Your details</span>
           </legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField
@@ -508,9 +518,9 @@ export default function EnquiryForm({ type = 'sales', className }) {
         </fieldset>
 
         <fieldset className="mt-9 min-w-0">
-          <legend className="mb-5 flex w-full items-center gap-3 border-b border-ink-900/10 pb-3">
-            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-steel-500">02</span>
-            <span className="font-display text-[1rem] font-semibold text-ink-900">
+          <legend className="mb-5 flex w-full items-center gap-3 border-b border-dashed border-ink-900/20 pb-3">
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">02</span>
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
               {type === 'sales'
                 ? 'Project requirements'
                 : type === 'service'
@@ -726,9 +736,9 @@ export default function EnquiryForm({ type = 'sales', className }) {
         </fieldset>
 
         <fieldset className="mt-9 min-w-0">
-          <legend className="mb-5 flex w-full items-center gap-3 border-b border-ink-900/10 pb-3">
-            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-steel-500">03</span>
-            <span className="font-display text-[1rem] font-semibold text-ink-900">Details and attachments</span>
+          <legend className="mb-5 flex w-full items-center gap-3 border-b border-dashed border-ink-900/20 pb-3">
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-gold-700">03</span>
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">Details and attachments</span>
           </legend>
           <div className="grid gap-5">
             <TextareaField
@@ -775,7 +785,7 @@ export default function EnquiryForm({ type = 'sales', className }) {
             />
             <CheckboxField name="consent" checked={values.consent} onChange={update} error={errors.consent}>
               I agree that Pralcka may contact me about this enquiry. I have read the{' '}
-              <Link to="/privacy" className="text-ink-900 underline decoration-brand-500 decoration-2 underline-offset-2">
+              <Link to="/privacy" className="text-ink-950 underline decoration-gold-500 decoration-1 underline-offset-4 transition-colors hover:text-gold-600">
                 privacy notice
               </Link>
               . Consent can be withdrawn at any time.
@@ -783,9 +793,9 @@ export default function EnquiryForm({ type = 'sales', className }) {
           </div>
         </fieldset>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-ink-900/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-sm text-[0.68rem] leading-5 text-steel-500">
-            Fields marked <span className="text-brand-700">*</span> are required. We use your details only to
+        <div className="mt-10 flex flex-col gap-4 border-t border-dashed border-ink-900/25 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-sm text-[0.7rem] leading-5 text-ink-400">
+            Fields marked <span className="text-gold-600">*</span> are required. We use your details only to
             respond to this enquiry.
           </p>
           <Button type="submit" size="lg" disabled={status === 'submitting'} className="shrink-0">

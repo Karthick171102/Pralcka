@@ -7,8 +7,8 @@ export default function ProcessFlow({ steps = [], className, tone = 'light' }) {
       <div
         aria-hidden="true"
         className={cn(
-          'absolute left-0 right-0 top-[22px] hidden h-px md:block',
-          dark ? 'bg-white/15' : 'bg-ink-900/15',
+          'absolute left-0 right-0 top-[13px] hidden h-px md:block',
+          dark ? 'bg-cream-50/20' : 'bg-ink-900/20',
         )}
       />
       <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-5">
@@ -17,24 +17,29 @@ export default function ProcessFlow({ steps = [], className, tone = 'light' }) {
             <div className="flex items-center gap-3 md:block">
               <span
                 className={cn(
-                  'relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-mono text-[0.72rem] font-medium',
+                  'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-[0.58rem] uppercase',
                   dark
-                    ? 'border-brand-500/50 bg-ink-950 text-brand-400'
-                    : 'border-brand-500/50 bg-paper text-brand-700',
+                    ? 'border-cream-50/30 bg-ink-950 text-gold-300'
+                    : 'border-ink-900/30 bg-cream-50 text-gold-700',
                 )}
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
               <h3
                 className={cn(
-                  'font-display text-[1.02rem] font-medium md:mt-4',
-                  dark ? 'text-white' : 'text-ink-900',
+                  'font-display text-[1.05rem] leading-snug tracking-[-0.02em] md:mt-4',
+                  dark ? 'text-cream-50' : 'text-ink-950',
                 )}
               >
                 {step.title}
               </h3>
             </div>
-            <p className={cn('mt-2 pl-14 text-[0.84rem] leading-6 md:pl-0', dark ? 'text-steel-400' : 'text-steel-600')}>
+            <p
+              className={cn(
+                'mt-2 pl-10 text-[0.84rem] leading-6 md:pl-0',
+                dark ? 'text-cream-100/55' : 'text-ink-600',
+              )}
+            >
               {step.detail}
             </p>
           </li>

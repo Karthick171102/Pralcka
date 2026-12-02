@@ -7,7 +7,7 @@ const actions = [
   { label: 'Call', icon: Phone, href: site.phone.href, external: true },
   { label: 'WhatsApp', icon: MessageCircle, href: site.whatsapp.href, external: true, highlight: true },
   { label: 'Products', icon: Boxes, to: '/products' },
-  { label: 'Get Quote', icon: FileText, to: '/contact?type=sales' },
+  { label: 'Get quote', icon: FileText, to: '/contact?type=sales' },
 ]
 
 export default function MobileActionBar() {
@@ -18,7 +18,7 @@ export default function MobileActionBar() {
     <nav
       aria-label="Quick actions"
       className={cn(
-        'fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-950/95 backdrop-blur-md lg:hidden',
+        'fixed inset-x-0 bottom-0 z-40 border-t border-dashed border-ink-900/25 bg-cream-50/95 text-ink-900 backdrop-blur-md lg:hidden',
         hidden && 'hidden',
       )}
     >
@@ -30,31 +30,39 @@ export default function MobileActionBar() {
             <>
               <span
                 className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full transition-colors',
-                  action.highlight ? 'bg-brand-500 text-ink-950' : 'text-steel-300',
-                  active && 'text-brand-400',
+                  'flex h-5 items-center justify-center transition-colors',
+                  active ? 'text-gold-600' : 'text-ink-700',
+                  action.highlight && 'text-gold-700',
                 )}
               >
-                <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                <Icon aria-hidden="true" className="h-[17px] w-[17px]" strokeWidth={1.6} />
               </span>
-              <span className={cn('text-[0.6rem] font-medium tracking-wide', active ? 'text-brand-400' : 'text-steel-300')}>
+              <span
+                className={cn(
+                  'mt-1 font-mono text-[0.54rem] uppercase leading-none tracking-[0.02em]',
+                  active ? 'text-gold-600' : 'text-ink-500',
+                )}
+              >
                 {action.label}
               </span>
             </>
           )
           return (
-            <li key={action.label} className="safe-bottom">
+            <li
+              key={action.label}
+              className={cn('safe-bottom border-r border-dashed border-ink-900/15 last:border-r-0')}
+            >
               {action.external ? (
                 <a
                   href={action.href}
                   target={action.href.startsWith('http') ? '_blank' : undefined}
                   rel={action.href.startsWith('http') ? 'noreferrer' : undefined}
-                  className="flex flex-col items-center gap-0.5 py-2.5"
+                  className="flex flex-col items-center py-2.5"
                 >
                   {content}
                 </a>
               ) : (
-                <Link to={action.to} className="flex flex-col items-center gap-0.5 py-2.5">
+                <Link to={action.to} className="flex flex-col items-center py-2.5">
                   {content}
                 </Link>
               )}

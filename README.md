@@ -28,6 +28,22 @@ No backend is required to run the front end. Forms post to a configurable endpoi
 
 ---
 
+## Design system
+
+The redesign follows an editorial, cinematic direction:
+
+- **Palette:** cream paper (`#FFFEF6`), alternate cream (`#F8F4EA`), ink (`#101010`), muted ink greys, gold accents (`#DBA356` family). The original cyan is kept as a technical/diagram accent; red is reserved for validation and risk signals.
+- **Type:** Instrument Sans for display and body copy at normal weight; Geist Mono for bracket labels, navigation, buttons and metadata. Both load from Google Fonts in `index.html`.
+- **Layout:** dashed hairline rules and full-width section bands instead of boxed white cards; mono labels such as `[03 — Product range]`; oversized normal-weight headings.
+- **Heroes:** every route opens with a full-viewport (`100svh`) video hero using `public/media/hero-plant.mp4`, with ink scrims, bracket labels and a scroll cue. Content is tuned so the fold stays one screen at 390×844, 768×1024, 1024×768, 1366×768 and larger.
+- **Header:** fixed and transparent over the hero, then a cream bar after the hero scroll, with a full-width cream mega menu.
+- **Buttons:** bracket-corner buttons with a rolling label and inline arrow; light variants are used on ink sections.
+- **Motion:** Lenis smooth scroll, IntersectionObserver reveals and masks, line-up hero entries, marquee and light parallax. All motion respects `prefers-reduced-motion`.
+- **Accessibility:** skip link, landmarks, one `h1` per route, visible focus, keyboard menus, labelled fields, and reduced-motion fallbacks.
+
+
+---
+
 ## Quick start
 
 ```bash
@@ -258,6 +274,7 @@ The footer and relevant pages carry visible pre-launch notes until sign-off.
 | `docs/03-homepage-copy.md` | Full homepage copy deck |
 | `docs/04-product-copy-track-jaw-prime-sandrop.md` | Product copy pattern and verification checklist |
 | `docs/05-seo-metadata.md` | Titles, descriptions, schema and technical SEO |
+| `docs/06-media.md` | Hero video, poster and media licensing |
 
 ---
 

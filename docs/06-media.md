@@ -7,7 +7,9 @@ All media lives in `public/media/` and is served from the site root (`/media/...
 | File | Purpose | Details |
 |---|---|---|
 | `hero-plant.mp4` | First-fold background on every route | 1600×900, H.264, no audio, 20.4 s seamless loop, 2.4 MB |
-| `hero-plant-poster.jpg` | Poster frame shown before the video decodes | 1600×900, 181 KB |
+| `hero-plant-poster.jpg` | Poster frame shown before the video decodes; reused as the homepage final-CTA poster | 1600×900, 181 KB |
+
+The video sits inside a `100svh` hero on every route. It is cropped with `object-fit: cover`, so the fold stays full-bleed on phone, tablet and desktop without letterboxing.
 
 **Source:** Pexels — “Efficient Rock Crushing Machinery in Action” (video 40615769),
 <https://www.pexels.com/video/40615769/>.

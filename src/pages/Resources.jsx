@@ -62,7 +62,7 @@ export default function Resources() {
         ]}
         actions={
           <>
-            <Button to="/contact?type=sales" arrow>
+            <Button to="/contact?type=sales" variant="light" arrow>
               Request a document
             </Button>
             <Button to="/resources#crusher-faqs" variant="outline-light">
@@ -72,7 +72,7 @@ export default function Resources() {
         }
       />
 
-      <div className="sticky top-[72px] z-30 border-b border-ink-900/10 bg-paper/95 backdrop-blur-md">
+      <div className="sticky top-[var(--header-height)] z-30 border-b border-dashed border-ink-900/25 bg-cream-50/95 backdrop-blur-md">
         <div className="shell flex flex-col gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto pb-1">
             {resourceTypes.map((item) => (
@@ -82,14 +82,14 @@ export default function Resources() {
                 onClick={() => setType(item)}
                 aria-pressed={type === item}
                 className={cn(
-                  'shrink-0 border px-3 py-1.5 text-[0.76rem] font-medium transition-colors',
+                  'shrink-0 border px-3 py-1.5 font-mono text-[0.62rem] uppercase transition-colors',
                   type === item
-                    ? 'border-ink-900 bg-ink-900 text-white'
-                    : 'border-ink-900/15 bg-white text-steel-600 hover:border-ink-900/40',
+                    ? 'border-ink-950 bg-ink-950 text-cream-50'
+                    : 'border-ink-900/20 text-ink-600 hover:border-ink-900/50 hover:text-ink-950',
                 )}
               >
                 {item}
-                <span className="ml-1 font-mono text-[0.56rem] opacity-60">
+                <span className="ml-1 text-[0.56rem] opacity-60">
                   {item === 'All' ? resources.length : resources.filter((resource) => resource.type === item).length}
                 </span>
               </button>
@@ -98,8 +98,8 @@ export default function Resources() {
           <div className="relative sm:w-64">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-400"
-              strokeWidth={1.8}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+              strokeWidth={1.6}
             />
             <label htmlFor="resource-search" className="sr-only">
               Search resources
@@ -117,7 +117,7 @@ export default function Resources() {
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-steel-500 hover:bg-ink-900/5 hover:text-ink-900"
+                className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center text-ink-500 transition-colors hover:text-ink-950"
               >
                 <X aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
               </button>
@@ -126,11 +126,11 @@ export default function Resources() {
         </div>
       </div>
 
-      <section className="bg-paper py-12 sm:py-14">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[0.8rem] text-steel-600">
-              <span className="font-medium text-ink-900">{filtered.length}</span>{' '}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-ink-900/25 pt-4">
+            <p className="font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-500">
+              <span className="text-ink-950">{filtered.length}</span>{' '}
               {filtered.length === 1 ? 'resource' : 'resources'}
               {type !== 'All' ? ` in ${type}` : ''}
               {query ? ` matching “${query}”` : ''}
@@ -142,7 +142,7 @@ export default function Resources() {
                   setType('All')
                   setQuery('')
                 }}
-                className="text-[0.76rem] font-medium text-steel-600 hover:text-ink-900"
+                className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500 transition-colors hover:text-ink-950"
               >
                 Clear filters
               </button>
@@ -150,69 +150,67 @@ export default function Resources() {
           </div>
 
           {documents.length ? (
-            <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {documents.map((resource) => (
-                <ResourceCard key={resource.slug} resource={resource} />
+            <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {documents.map((resource, index) => (
+                <ResourceCard key={resource.slug} resource={resource} index={index} />
               ))}
             </div>
           ) : null}
 
           {articles.length ? (
-            <div className="mt-12">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-                <span className="eyebrow">Field notes</span>
-              </div>
-              <h2 className="display-3 mt-4 text-ink-900">Read before you specify.</h2>
-              <p className="mt-3 max-w-2xl text-[0.9rem] leading-7 text-steel-600">
-                Short, practical notes on the variables that decide plant performance. No brochure language.
-              </p>
+            <div className="mt-16">
+              <SectionHead
+                index="01"
+                eyebrow="Field notes"
+                title="Read before you specify."
+                intro="Short, practical notes on the variables that decide plant performance. No brochure language."
+              />
 
-              <div className="mt-8 space-y-5">
-                {articles.map((article) => (
+              <div className="mt-10">
+                {articles.map((article, index) => (
                   <article
                     key={article.slug}
                     id={article.slug}
-                    className="scroll-mt-32 border border-ink-900/10 bg-white"
+                    className="scroll-mt-32 border-t border-dashed border-ink-900/25 py-8"
                   >
-                    <div className="border-b border-ink-900/10 p-6 sm:p-8">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="inline-flex items-center gap-1.5 border border-brand-500/40 bg-brand-100/70 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-brand-700">
-                          <BookOpen aria-hidden="true" className="h-3 w-3" strokeWidth={2} />
-                          Field note
+                    <div className="grid gap-6 lg:grid-cols-12">
+                      <div className="lg:col-span-3">
+                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">
+                          [{String(index + 1).padStart(2, '0')} — Field note]
                         </span>
-                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-500">
+                        <p className="mt-3 font-mono text-[0.6rem] uppercase leading-5 tracking-[0.02em] text-ink-500">
                           {article.meta}
-                        </span>
+                        </p>
                       </div>
-                      <h3 className="mt-4 font-display text-[1.45rem] font-semibold leading-tight text-ink-900">
-                        {article.title}
-                      </h3>
-                      <p className="mt-2 max-w-3xl text-[0.9rem] leading-7 text-steel-600">{article.description}</p>
-                    </div>
-                    <div className="grid gap-5 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
-                      <div className="lg:col-span-8">
-                        <div className="space-y-4">
+                      <div className="lg:col-span-6">
+                        <h3 className="font-display text-[1.55rem] leading-[1.08] tracking-[-0.03em] text-ink-950">
+                          {article.title}
+                        </h3>
+                        <p className="mt-3 max-w-2xl text-[0.88rem] leading-[1.7] text-ink-600">
+                          {article.description}
+                        </p>
+                        <div className="mt-4 space-y-3">
                           {article.body?.map((paragraph) => (
-                            <p key={paragraph.slice(0, 40)} className="text-[0.9rem] leading-7 text-steel-600">
+                            <p key={paragraph.slice(0, 40)} className="text-[0.86rem] leading-[1.75] text-ink-600">
                               {paragraph}
                             </p>
                           ))}
                         </div>
                       </div>
-                      <aside className="lg:col-span-4">
-                        <div className="border border-ink-900/10 bg-paper p-5">
-                          <p className="tech-label">Written for</p>
-                          <p className="mt-1.5 text-[0.84rem] font-medium text-ink-900">{article.audience}</p>
-                          <div className="mt-4 border-t border-ink-900/10 pt-4">
-                            <p className="text-[0.78rem] leading-6 text-steel-600">
-                              Have a plant-specific version of this question? Send the details and we will answer
-                              against your circuit.
-                            </p>
-                            <Button to="/contact?type=sales" size="sm" variant="outline" className="mt-3" fullWidth arrow>
-                              Ask an engineer
-                            </Button>
+                      <aside className="lg:col-span-3">
+                        <div className="border-t border-dashed border-ink-900/20 pt-4">
+                          <div className="flex items-center gap-1.5 font-mono text-[0.56rem] uppercase tracking-[0.02em] text-ink-400">
+                            <BookOpen aria-hidden="true" className="h-3 w-3" strokeWidth={1.8} />
+                            Written for
                           </div>
+                          <p className="mt-1.5 text-[0.84rem] text-ink-900">{article.audience}</p>
+                          <p className="mt-4 text-[0.78rem] leading-6 text-ink-500">
+                            Have a plant-specific version of this question? Send the details and we will answer
+                            against your circuit.
+                          </p>
+                          <Button to="/contact?type=sales" size="sm" variant="outline" className="mt-4" fullWidth arrow>
+                            Ask an engineer
+                          </Button>
                         </div>
                       </aside>
                     </div>
@@ -223,13 +221,15 @@ export default function Resources() {
           ) : null}
 
           {!filtered.length ? (
-            <div className="mt-6 border border-dashed border-ink-900/20 bg-white p-10 text-center">
-              <FileText aria-hidden="true" className="mx-auto h-6 w-6 text-steel-400" strokeWidth={1.6} />
-              <h2 className="mt-3 font-display text-[1.2rem] font-semibold text-ink-900">No resources match</h2>
-              <p className="mx-auto mt-2 max-w-md text-[0.85rem] leading-6 text-steel-600">
+            <div className="mt-8 border-t border-dashed border-ink-900/25 py-12 text-center">
+              <FileText aria-hidden="true" className="mx-auto h-6 w-6 text-ink-300" strokeWidth={1.4} />
+              <h2 className="mt-3 font-display text-[1.35rem] tracking-[-0.03em] text-ink-950">
+                No resources match
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-[0.85rem] leading-6 text-ink-600">
                 Try a different format, or ask us for the document directly. Current revisions are issued on request.
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 <Button
                   type="button"
                   variant="outline"
@@ -249,17 +249,21 @@ export default function Resources() {
         </div>
       </section>
 
-      <section id="crusher-faqs" className="scroll-mt-32 border-t border-ink-900/10 bg-white py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section
+        id="crusher-faqs"
+        className="section scroll-mt-32 border-t border-dashed border-ink-900/25 bg-cream-100/40"
+      >
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <SectionHead
+              index="02"
               eyebrow="Equipment FAQs"
               title="Questions buyers ask before they commit."
               intro="Straight answers on plant choice, configuration, documentation and what happens after an enquiry."
             />
-            <div className="mt-6 border border-ink-900/10 bg-paper p-5">
-              <p className="text-[0.84rem] font-medium text-ink-900">Question not answered here?</p>
-              <p className="mt-1 text-[0.8rem] leading-6 text-steel-600">
+            <div className="mt-8 border-t border-dashed border-ink-900/25 pt-5">
+              <p className="text-[0.9rem] text-ink-950">Question not answered here?</p>
+              <p className="mt-1.5 text-[0.8rem] leading-6 text-ink-500">
                 Send the machine model, material and site details. We will answer against your application rather than
                 in generalities.
               </p>
@@ -270,7 +274,7 @@ export default function Resources() {
           </div>
           <div className="lg:col-span-7">
             <Accordion items={homepageFaqs} />
-            <p className="mt-5 text-[0.7rem] leading-5 text-steel-500">
+            <p className="mt-5 text-[0.7rem] leading-5 text-ink-400">
               Answers containing [verify] or [confirm] require sign-off before publication. See the content
               verification register in the project documentation.
             </p>
@@ -278,18 +282,20 @@ export default function Resources() {
         </div>
       </section>
 
-      <section className="bg-paper py-12 sm:py-14">
-        <div className="shell flex flex-col items-start justify-between gap-5 border border-ink-900/10 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell flex flex-col items-start justify-between gap-6 border-t border-dashed border-ink-900/25 pt-6 sm:flex-row sm:items-end">
           <div>
-            <p className="tech-label">Need a document now?</p>
-            <h2 className="mt-2 font-display text-[1.25rem] font-semibold text-ink-900">
+            <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
+              [Need a document now?]
+            </p>
+            <h2 className="display-3 mt-4 max-w-[20ch] text-ink-950">
               Request the current revision by email.
             </h2>
-            <p className="mt-1.5 text-[0.84rem] leading-6 text-steel-600">
+            <p className="mt-2 max-w-xl text-[0.86rem] leading-6 text-ink-600">
               Tell us the machine or plant and we will send the applicable data sheet or brochure.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <Button to="/contact?type=sales&request=brochure" arrow>
               Request a brochure
             </Button>

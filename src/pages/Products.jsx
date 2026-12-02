@@ -123,15 +123,15 @@ export default function Products() {
         ]}
         actions={
           <>
-            <Button to="/compare" variant="outline-light" arrow>
+            <Button to="/compare" variant="light" arrow>
               Compare machines
             </Button>
-            <Button to="/contact?type=sales">Request guidance</Button>
+            <Button to="/contact?type=sales" variant="outline-light">Request guidance</Button>
           </>
         }
       />
 
-      <div className="sticky top-[72px] z-30 border-b border-ink-900/10 bg-paper/95 backdrop-blur-md">
+      <div className="sticky top-[var(--header-height)] z-30 border-b border-dashed border-ink-900/25 bg-cream-50/95 backdrop-blur-md">
         <div className="shell py-3">
           <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto pb-1">
             <button
@@ -139,13 +139,13 @@ export default function Products() {
               onClick={() => setFamily('all')}
               aria-pressed={family === 'all'}
               className={cn(
-                'shrink-0 border px-3 py-1.5 text-[0.76rem] font-medium transition-colors',
+                'shrink-0 border px-3 py-1.5 font-mono text-[0.62rem] uppercase transition-colors',
                 family === 'all'
-                  ? 'border-ink-900 bg-ink-900 text-white'
-                  : 'border-ink-900/15 bg-white text-steel-600 hover:border-ink-900/40',
+                  ? 'border-ink-950 bg-ink-950 text-cream-50'
+                  : 'border-ink-900/20 text-ink-600 hover:border-ink-900/50 hover:text-ink-950',
               )}
             >
-              All <span className="ml-1 font-mono text-[0.6rem] opacity-60">{allProducts.length}</span>
+              All <span className="ml-1 text-[0.56rem] opacity-60">{allProducts.length}</span>
             </button>
             {families.map((item) => {
               const count = allProducts.filter((product) => product.familyKey === item.key).length
@@ -156,13 +156,13 @@ export default function Products() {
                   onClick={() => setFamily(item.key)}
                   aria-pressed={family === item.key}
                   className={cn(
-                    'shrink-0 border px-3 py-1.5 text-[0.76rem] font-medium transition-colors',
+                    'shrink-0 border px-3 py-1.5 font-mono text-[0.62rem] uppercase transition-colors',
                     family === item.key
-                      ? 'border-ink-900 bg-ink-900 text-white'
-                      : 'border-ink-900/15 bg-white text-steel-600 hover:border-ink-900/40',
+                      ? 'border-ink-950 bg-ink-950 text-cream-50'
+                      : 'border-ink-900/20 text-ink-600 hover:border-ink-900/50 hover:text-ink-950',
                   )}
                 >
-                  {item.name} <span className="ml-1 font-mono text-[0.6rem] opacity-60">{count}</span>
+                  {item.name} <span className="ml-1 text-[0.56rem] opacity-60">{count}</span>
                 </button>
               )
             })}
@@ -259,12 +259,12 @@ export default function Products() {
         </div>
       </div>
 
-      <section className="bg-paper py-10 sm:py-14">
+      <section className="py-10 sm:py-14">
         <div className="shell">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-[0.8rem] text-steel-600">
-              <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5 text-brand-700" strokeWidth={1.8} />
-              <span className="font-medium text-ink-900">{filtered.length}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-ink-900/25 pt-4">
+            <p className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-500">
+              <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5 text-gold-600" strokeWidth={1.6} />
+              <span className="text-ink-950">{filtered.length}</span>
               {filtered.length === 1 ? 'machine' : 'machines'}
               {activeFilters ? ` matching ${activeFilters} ${activeFilters === 1 ? 'filter' : 'filters'}` : ' in the range'}
             </p>
@@ -272,28 +272,28 @@ export default function Products() {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 text-[0.76rem] font-medium text-steel-600 hover:text-ink-900"
+                className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500 transition-colors hover:text-ink-950"
               >
-                <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.6} />
                 Clear filters
               </button>
             ) : null}
           </div>
 
           {filtered.length ? (
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((product) => (
                 <ProductCard key={product.slug} product={product} />
               ))}
             </div>
           ) : (
-            <div className="mt-6 border border-dashed border-ink-900/20 bg-white p-10 text-center">
-              <h2 className="font-display text-[1.2rem] font-semibold text-ink-900">No machines match these filters</h2>
-              <p className="mx-auto mt-2 max-w-md text-[0.85rem] leading-6 text-steel-600">
+            <div className="mt-8 border-t border-dashed border-ink-900/25 py-12 text-center">
+              <h2 className="font-display text-[1.4rem] tracking-[-0.03em] text-ink-950">No machines match these filters</h2>
+              <p className="mx-auto mt-3 max-w-md text-[0.85rem] leading-6 text-ink-600">
                 The range is configured around specific duties. Clear the filters, or send your material and capacity
                 target and we will identify the closest configuration.
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 <Button type="button" onClick={reset} variant="outline">
                   Clear filters
                 </Button>
@@ -304,38 +304,38 @@ export default function Products() {
             </div>
           )}
 
-          <p className="mt-6 text-[0.7rem] leading-5 text-steel-500">
+          <p className="mt-8 border-t border-dashed border-ink-900/20 pt-4 text-[0.7rem] leading-5 text-ink-400">
             Capacity figures marked * are indicative and vary with feed gradation, rock competence, setting and
             circuit design. Confirm the current data sheet before specifying. [verify before publishing]
           </p>
 
           {recentProducts.length ? (
-            <div className="mt-12 border-t border-ink-900/10 pt-8">
+            <div className="mt-12 border-t border-dashed border-ink-900/25 pt-8">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-display text-[1.1rem] font-semibold text-ink-900">Recently viewed</h2>
+                <h2 className="font-display text-[1.15rem] tracking-[-0.02em] text-ink-950">Recently viewed</h2>
                 <button
                   type="button"
                   onClick={recent.clear}
-                  className="text-[0.74rem] text-steel-500 hover:text-ink-900"
+                  className="font-mono text-[0.6rem] uppercase text-ink-400 transition-colors hover:text-ink-950"
                 >
                   Clear history
                 </button>
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
                 {recentProducts.map((product) => (
                   <Link
                     key={product.slug}
                     to={`/products/${product.slug}`}
-                    className="group flex items-center gap-3 border border-ink-900/10 bg-white p-3 transition-colors hover:border-ink-900/30"
+                    className="group flex items-center gap-3 border-t border-dashed border-ink-900/20 py-3 transition-colors"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink-950">
-                      <span className="font-mono text-[0.55rem] text-brand-500">{product.family.slice(0, 2).toUpperCase()}</span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/20">
+                      <span className="font-mono text-[0.52rem] text-ink-500">{product.family.slice(0, 2).toUpperCase()}</span>
                     </span>
                     <span>
-                      <span className="block text-[0.8rem] font-medium text-ink-900 group-hover:text-brand-700">
+                      <span className="block text-[0.82rem] text-ink-950 transition-colors group-hover:text-gold-600">
                         {product.name}
                       </span>
-                      <span className="mt-0.5 block font-mono text-[0.56rem] uppercase tracking-[0.1em] text-steel-500">
+                      <span className="mt-0.5 block font-mono text-[0.56rem] uppercase tracking-[0.02em] text-ink-400">
                         {product.mobility}
                       </span>
                     </span>

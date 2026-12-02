@@ -1,15 +1,16 @@
-export default function ScrollCue({ label = 'Scroll to explore' }) {
+export default function ScrollCue({ label = 'Scroll down', tone = 'dark' }) {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none relative z-10 hidden w-full justify-center pb-5 pt-2 sm:flex"
-    >
-      <div className="flex flex-col items-center gap-2">
-        <span className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-steel-500">
-          {label}
-        </span>
-        <span className="scroll-cue" />
-      </div>
+    <div aria-hidden="true" className="pointer-events-none relative z-10 flex items-end gap-3">
+      <span className="scroll-cue" />
+      <span
+        className={
+          tone === 'dark'
+            ? 'font-mono text-[0.62rem] uppercase tracking-[0.02em] text-cream-200/60'
+            : 'font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-500'
+        }
+      >
+        {label}
+      </span>
     </div>
   )
 }

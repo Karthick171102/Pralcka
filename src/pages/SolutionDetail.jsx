@@ -63,7 +63,7 @@ export default function SolutionDetail() {
         ]}
         actions={
           <>
-            <Button to={`/contact?type=sales&interest=${solution.slug}`} size="lg" arrow>
+            <Button to={`/contact?type=sales&interest=${solution.slug}`} variant="light" size="lg" arrow>
               Discuss this solution
             </Button>
             <Button to="/solutions" variant="outline-light" size="lg">
@@ -73,29 +73,28 @@ export default function SolutionDetail() {
         }
       />
 
-      <section className="bg-white py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-              <span className="eyebrow">The problem</span>
-            </div>
-            <h2 className="display-3 mt-4 text-ink-900">Where this circuit usually goes wrong.</h2>
-            <p className="prose-p mt-4">{solution.challenge}</p>
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.02em] text-ink-500">
+              [01 — The problem]
+            </p>
+            <h2 className="display-3 mt-6 max-w-[20ch] text-ink-950">Where this circuit usually goes wrong.</h2>
+            <p className="prose-p mt-5 max-w-2xl">{solution.challenge}</p>
           </div>
           <aside className="lg:col-span-5">
-            <div className="border border-ink-900/10 bg-paper p-6">
-              <CircleAlert aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
-              <p className="mt-4 tech-label">What we need to know</p>
-              <ul className="mt-3 space-y-2.5">
+            <div className="border-t border-dashed border-ink-900/30 pt-5">
+              <CircleAlert aria-hidden="true" className="h-5 w-5 text-gold-600" strokeWidth={1.4} />
+              <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">[What we need to know]</p>
+              <ul className="mt-4">
                 {solution.considerations.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[0.82rem] leading-6 text-ink-800">
-                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
+                  <li key={item} className="flex items-start gap-2.5 border-b border-dashed border-ink-900/20 py-3 text-[0.84rem] leading-6 text-ink-700">
+                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 bg-gold-500" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <Button to={`/contact?type=sales&interest=${solution.slug}`} className="mt-5" fullWidth arrow>
+              <Button to={`/contact?type=sales&interest=${solution.slug}`} className="mt-6" fullWidth arrow>
                 Send your details
               </Button>
             </div>
@@ -103,18 +102,18 @@ export default function SolutionDetail() {
         </div>
       </section>
 
-      <section className="bg-paper py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <SectionHead
               eyebrow="The approach"
               title="Engineered as a circuit, not a shopping list."
               intro="The stages below are selected together. Changing one usually changes the load on the next."
             />
-            <div className="mt-6 border border-ink-900/10 bg-white p-5">
-              <Layers aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
-              <p className="mt-3 text-[0.85rem] font-medium text-ink-900">Interfaces are part of the scope.</p>
-              <p className="mt-1 text-[0.8rem] leading-6 text-steel-600">
+            <div className="mt-8 border-t border-dashed border-ink-900/25 pt-5">
+              <Layers aria-hidden="true" className="h-5 w-5 text-gold-600" strokeWidth={1.4} />
+              <p className="mt-3 text-[0.9rem] text-ink-950">Interfaces are part of the scope.</p>
+              <p className="mt-1.5 text-[0.82rem] leading-6 text-ink-600">
                 Screen area, surge capacity, conveyor rates and chute design are agreed alongside the crusher
                 selection, so the plant can actually deliver the design tonnage.
               </p>
@@ -123,16 +122,17 @@ export default function SolutionDetail() {
           <div className="lg:col-span-7">
             <p className="prose-p">{solution.approach}</p>
             <div className="mt-8">
-              <p className="tech-label">Typical process</p>
-              <StepList steps={solution.flow} className="mt-6" />
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400">[Typical process]</p>
+              <StepList steps={solution.flow} className="mt-5" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-16">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
           <SectionHead
+            index="02"
             eyebrow="Equipment"
             title="The machines usually involved."
             intro="These are the starting points for this solution. Final selection depends on the feed data, capacity target and site layout."
@@ -142,16 +142,16 @@ export default function SolutionDetail() {
               </Button>
             }
           />
-          <div className="mt-8 divide-y divide-ink-900/10 border-y border-ink-900/10">
+          <div className="mt-10">
             {equipment.map((item, index) => {
               if (!item.product) return null
               return (
-                <div key={item.slug} className="group grid gap-4 py-5 sm:grid-cols-12 sm:items-center">
+                <div key={item.slug} className="group grid gap-4 border-t border-dashed border-ink-900/25 py-5 sm:grid-cols-12 sm:items-center">
                   <div className="sm:col-span-3">
-                    <span className="font-display text-[1.8rem] font-semibold leading-none text-brand-500/30">
+                    <span className="font-display text-[1.8rem] leading-none tracking-[-0.04em] text-ink-300">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <p className="mt-2 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-500">
+                    <p className="mt-2 font-mono text-[0.56rem] uppercase tracking-[0.02em] text-ink-400">
                       Machine
                     </p>
                   </div>
@@ -160,23 +160,23 @@ export default function SolutionDetail() {
                       <Badge tone="steel">{item.product.family}</Badge>
                       <Badge tone="outline">{item.product.mobility}</Badge>
                     </div>
-                    <h3 className="mt-2 font-display text-[1.08rem] font-semibold text-ink-900">
-                      <Link to={`/products/${item.product.slug}`} className="transition-colors hover:text-brand-700">
+                    <h3 className="mt-3 font-display text-[1.15rem] tracking-[-0.02em] text-ink-950">
+                      <Link to={`/products/${item.product.slug}`} className="transition-colors hover:text-gold-600">
                         {item.product.name}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-[0.8rem] leading-6 text-steel-600">{item.role}</p>
+                    <p className="mt-1 text-[0.8rem] leading-6 text-ink-500">{item.role}</p>
                   </div>
                   <div className="sm:col-span-4 sm:text-right">
-                    <p className="text-[0.76rem] text-steel-500">
+                    <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400">
                       {item.product.stages.join(' / ')} · {item.product.mobility}
                     </p>
                     <Link
                       to={`/products/${item.product.slug}`}
-                      className="mt-1 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
+                      className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-950 transition-colors hover:text-gold-600"
                     >
                       View machine
-                      <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                      <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
                   </div>
                 </div>
@@ -186,19 +186,17 @@ export default function SolutionDetail() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-clay py-14 sm:py-16">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-light bg-grid opacity-30" />
-        <div className="shell relative grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25 bg-cream-100/40">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-              <span className="eyebrow">What good looks like</span>
-            </div>
-            <h2 className="display-3 mt-4 text-ink-900">Outcomes this solution is designed for.</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.02em] text-ink-500">
+              [03 — What good looks like]
+            </p>
+            <h2 className="display-3 mt-6 max-w-[18ch] text-ink-950">Outcomes this solution is designed for.</h2>
+            <ul className="mt-8 grid gap-x-8 gap-y-0 sm:grid-cols-2">
               {solution.outcomes.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 border border-ink-900/10 bg-white/70 p-3.5 text-[0.82rem] leading-6 text-ink-800">
-                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.2} />
+                <li key={item} className="flex items-start gap-2.5 border-t border-dashed border-ink-900/20 py-3 text-[0.84rem] leading-6 text-ink-700">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold-600" strokeWidth={2} />
                   {item}
                 </li>
               ))}
@@ -207,51 +205,54 @@ export default function SolutionDetail() {
 
           {project ? (
             <div className="lg:col-span-6">
-              <div className="h-full border border-ink-900/10 bg-ink-950 p-6 text-white sm:p-7">
+              <div className="h-full border-t border-dashed border-ink-900/30 pt-5">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-400">
-                    Reference profile
+                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
+                    [Reference profile]
                   </p>
                   <Badge tone="pending" dot>
                     {project.status}
                   </Badge>
                 </div>
-                <h3 className="mt-3 font-display text-[1.25rem] font-semibold text-white">{project.title}</h3>
-                <p className="mt-2 text-[0.82rem] leading-6 text-steel-400">{project.scope}</p>
-                <dl className="mt-5 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-3">
+                <h3 className="mt-3 font-display text-[1.35rem] leading-tight tracking-[-0.03em] text-ink-950">{project.title}</h3>
+                <p className="mt-2 text-[0.84rem] leading-6 text-ink-600">{project.scope}</p>
+                <dl className="mt-5 grid gap-4 border-t border-dashed border-ink-900/20 pt-4 sm:grid-cols-3">
                   {project.outcomes.map((outcome) => (
                     <div key={outcome.label}>
-                      <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-600">
+                      <dt className="font-mono text-[0.54rem] uppercase tracking-[0.02em] text-ink-400">
                         {outcome.label}
                       </dt>
-                      <dd className="mt-1 text-[0.8rem] font-medium leading-5 text-steel-200">{outcome.value}</dd>
+                      <dd className="mt-1 text-[0.8rem] leading-5 text-ink-800">{outcome.value}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-4 text-[0.7rem] leading-5 text-steel-500">{project.note}</p>
+                <p className="mt-4 text-[0.72rem] leading-5 text-ink-400">{project.note}</p>
                 <Link
                   to={`/projects#${project.id}`}
-                  className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 hover:text-brand-300"
+                  className="mt-4 inline-flex items-center gap-1.5 border-b border-ink-900/30 pb-1 font-mono text-[0.62rem] uppercase text-ink-950 transition-colors hover:border-gold-500 hover:text-gold-600"
                 >
                   See installation profiles
-                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
           ) : (
             <div className="lg:col-span-6">
-              <div className="h-full border border-dashed border-ink-900/20 bg-white/60 p-6">
-                <Target aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
-                <h3 className="mt-3 font-display text-[1.1rem] font-semibold text-ink-900">
+              <div className="h-full border-t border-dashed border-ink-900/30 pt-5">
+                <Target aria-hidden="true" className="h-5 w-5 text-gold-600" strokeWidth={1.4} />
+                <h3 className="mt-3 font-display text-[1.2rem] tracking-[-0.02em] text-ink-950">
                   A reference profile is being prepared.
                 </h3>
-                <p className="mt-2 text-[0.82rem] leading-6 text-steel-600">
+                <p className="mt-2 text-[0.82rem] leading-6 text-ink-600">
                   We publish installation records only when the machine, site, application and outcome can be
                   verified and the customer has approved the record.
                 </p>
-                <Link to="/projects" className="link-arrow mt-4 text-[0.82rem]">
+                <Link
+                  to="/projects"
+                  className="mt-4 inline-flex items-center gap-1.5 border-b border-ink-900/30 pb-1 font-mono text-[0.62rem] uppercase text-ink-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+                >
                   Browse approved profiles
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
@@ -259,7 +260,7 @@ export default function SolutionDetail() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-16">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
           <SectionHead
             eyebrow="Related solutions"
@@ -270,20 +271,20 @@ export default function SolutionDetail() {
               </Button>
             }
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-3">
             {otherSolutions.map((item) => (
               <Link
                 key={item.slug}
                 to={`/solutions/${item.slug}`}
-                className="group border border-ink-900/10 bg-paper p-5 transition-colors hover:border-ink-900/30 hover:bg-white"
+                className="group border-t border-dashed border-ink-900/25 pt-4 transition-colors"
               >
-                <span className="font-mono text-[0.56rem] uppercase tracking-[0.14em] text-brand-700">
+                <span className="font-mono text-[0.56rem] uppercase tracking-[0.02em] text-gold-700">
                   Solution
                 </span>
-                <p className="mt-2 font-display text-[1rem] font-semibold leading-snug text-ink-900 group-hover:text-brand-700">
+                <p className="mt-2 font-display text-[1.1rem] leading-tight tracking-[-0.02em] text-ink-950 transition-colors group-hover:text-gold-600">
                   {item.name}
                 </p>
-                <p className="mt-2 text-[0.78rem] leading-6 text-steel-600">{item.summary}</p>
+                <p className="mt-2 text-[0.8rem] leading-6 text-ink-600">{item.summary}</p>
               </Link>
             ))}
           </div>

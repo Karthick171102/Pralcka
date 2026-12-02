@@ -1,68 +1,81 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Check } from 'lucide-react'
-import Badge from '../ui/Badge'
+import { ArrowUpRight } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
-export default function ProjectCard({ project, className }) {
+export default function ProjectCard({ project, index = 0, className }) {
   return (
     <article
       id={project.id}
       className={cn(
-        'group scroll-mt-28 overflow-hidden border border-ink-900/10 bg-white transition-shadow hover:shadow-lift',
+        'group grid scroll-mt-28 gap-6 border-t border-dashed border-ink-900/25 py-6 md:grid-cols-12',
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-900/10 bg-ink-950 px-4 py-3">
-        <Badge tone="dark">{project.application}</Badge>
-        <Badge tone="pending" dot>
-          {project.status}
-        </Badge>
+      <div className="md:col-span-3">
+        <p className="font-mono text-[0.62rem] uppercase text-ink-400">
+          [{String(index + 1).padStart(2, '0')}]
+        </p>
+        <p className="mt-3 font-mono text-[0.66rem] uppercase leading-5 text-ink-500">
+          {project.location}
+          <br />
+          {project.application}
+        </p>
       </div>
-
-      <div className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-steel-500">
-          <span>{project.location}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.machine}</span>
-        </div>
-        <h3 className="mt-2 font-display text-[1.15rem] font-semibold leading-snug text-ink-900">
+      <div className="md:col-span-6">
+        <h3 className="font-display text-[1.75rem] leading-[1.05] tracking-[-0.035em] text-ink-950 transition-colors group-hover:text-gold-600">
           {project.title}
         </h3>
-        <p className="mt-2 text-[0.82rem] leading-6 text-steel-600">{project.scope}</p>
-
-        <dl className="mt-4 grid gap-2 border-t border-ink-900/10 pt-4">
+        <p className="mt-3 max-w-xl text-[0.88rem] leading-6 text-ink-600">{project.scope}</p>
+        <p className="mt-4 font-mono text-[0.62rem] uppercase text-ink-400">{project.status}</p>
+      </div>
+      <div className="flex items-end justify-between gap-6 md:col-span-3 md:flex-col md:items-end">
+        <div className="space-y-2 text-right">
           {project.outcomes.slice(0, 2).map((outcome) => (
-            <div key={outcome.label} className="flex items-start justify-between gap-4 text-[0.78rem]">
-              <dt className="text-steel-500">{outcome.label}</dt>
-              <dd className="text-right font-medium text-ink-800">{outcome.value}</dd>
+            <div key={outcome.label}>
+              <p className="font-mono text-[0.55rem] uppercase text-ink-400">{outcome.label}</p>
+              <p className="text-[0.82rem] text-ink-800">{outcome.value}</p>
             </div>
           ))}
-        </dl>
-
-        <p className="mt-4 flex items-start gap-2 text-[0.68rem] leading-5 text-steel-500">
-          <Check aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0 text-brand-600" strokeWidth={2.2} />
-          {project.note}
-        </p>
+        </div>
+        <Link
+          to={`/projects#${project.id}`}
+          aria-label={`View ${project.title}`}
+          className="inline-flex h-10 w-10 items-center justify-center border border-ink-900/20 text-ink-800 transition-colors hover:border-gold-500 hover:text-gold-600"
+        >
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.4} />
+        </Link>
       </div>
     </article>
   )
 }
 
-export function ProjectRow({ project }) {
+export function ProjectRow({ project, index = 0 }) {
   return (
     <Link
       to={`/projects#${project.id}`}
-      className="group flex flex-col gap-2 border-b border-ink-900/10 py-5 transition-colors hover:bg-white sm:flex-row sm:items-center sm:justify-between"
+      className="group grid gap-4 border-b border-dashed border-ink-900/20 py-5 transition-colors hover:text-gold-600 md:grid-cols-12"
     >
-      <div>
-        <p className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-steel-500">
-          {project.location} · {project.machine}
-        </p>
-        <p className="mt-1 font-display text-[1rem] font-medium text-ink-900">{project.title}</p>
+      <div className="flex items-baseline gap-4 md:col-span-4">
+        <span className="font-mono text-[0.58rem] uppercase text-ink-400">
+          [{String(index + 1).padStart(2, '0')}]
+        </span>
+        <div>
+          <p className="font-mono text-[0.58rem] uppercase text-ink-500">
+            {project.location} · {project.machine}
+          </p>
+          <p className="mt-1 font-display text-[1.15rem] leading-tight tracking-[-0.02em] text-ink-950">
+            {project.title}
+          </p>
+        </div>
       </div>
-      <span className="inline-flex items-center gap-2 text-[0.78rem] text-brand-700">
-        View profile
-        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.8} />
+      <p className="text-[0.82rem] leading-6 text-ink-600 md:col-span-6">{project.scope}</p>
+      <span className="inline-flex items-center justify-end gap-2 font-mono text-[0.62rem] uppercase md:col-span-2">
+        View
+        <ArrowUpRight
+          aria-hidden="true"
+          className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          strokeWidth={1.5}
+        />
       </span>
     </Link>
   )

@@ -79,7 +79,7 @@ export default function Compare() {
         ]}
         actions={
           <>
-            <Button to="/products" variant="outline-light" arrow>
+            <Button to="/products" variant="light" arrow>
               Add from the catalogue
             </Button>
             {products.length ? (
@@ -91,19 +91,21 @@ export default function Compare() {
         }
       />
 
-      <section className="bg-paper py-12 sm:py-14">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
           {!products.length ? (
-            <div className="border border-dashed border-ink-900/20 bg-white p-8 text-center sm:p-12">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center border border-ink-900/15 text-brand-700">
-                <Scale aria-hidden="true" className="h-6 w-6" strokeWidth={1.6} />
+            <div className="border-t border-dashed border-ink-900/25 py-14 text-center">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center border border-ink-900/20 text-ink-600">
+                <Scale aria-hidden="true" className="h-6 w-6" strokeWidth={1.4} />
               </span>
-              <h2 className="mt-5 font-display text-[1.4rem] font-semibold text-ink-900">Nothing selected yet.</h2>
-              <p className="mx-auto mt-2 max-w-lg text-[0.88rem] leading-6 text-steel-600">
+              <h2 className="mt-5 font-display text-[1.6rem] tracking-[-0.035em] text-ink-950">
+                Nothing selected yet.
+              </h2>
+              <p className="mx-auto mt-2 max-w-lg text-[0.88rem] leading-6 text-ink-600">
                 Add machines from the product catalogue using the Compare button on any card. You can compare up to
                 three at a time.
               </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3">
                 <Button to="/products" arrow>
                   Open the catalogue
                 </Button>
@@ -114,15 +116,15 @@ export default function Compare() {
             </div>
           ) : (
             <>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 border-t border-dashed border-ink-900/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className="text-[0.82rem] text-steel-600">
-                    Comparing <span className="font-medium text-ink-900">{products.length}</span>{' '}
+                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-500">
+                    Comparing <span className="text-ink-950">{products.length}</span>{' '}
                     {products.length === 1 ? 'machine' : 'machines'}
                   </p>
                   {products.length < 3 ? (
-                    <span className="text-[0.76rem] text-steel-500">
-                      Add {3 - products.length} more to see the full comparison.
+                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">
+                      Add {3 - products.length} more for the full comparison
                     </span>
                   ) : (
                     <Badge tone="pending" dot>
@@ -130,63 +132,65 @@ export default function Compare() {
                     </Badge>
                   )}
                 </div>
-                <label className="inline-flex cursor-pointer items-center gap-2.5 text-[0.8rem] text-ink-800">
+                <label className="inline-flex cursor-pointer items-center gap-2.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-600">
                   <input
                     type="checkbox"
                     checked={onlyDifferences}
                     onChange={(event) => setOnlyDifferences(event.target.checked)}
-                    className="h-4 w-4 rounded-sm border-ink-900/30 text-brand-600 focus:ring-brand-500"
+                    className="h-4 w-4 rounded-none border-ink-900/40 accent-ink-950"
                   />
                   Show differences only
-                  <span className="font-mono text-[0.6rem] text-steel-500">({differenceRows.length})</span>
+                  <span className="text-ink-400">({differenceRows.length})</span>
                 </label>
               </div>
 
-              <div className="mt-5 overflow-x-auto border border-ink-900/10 bg-white">
+              <div className="mt-6 overflow-x-auto border-t border-dashed border-ink-900/25">
                 <table className="w-full min-w-[720px] border-collapse text-left">
                   <caption className="sr-only">
                     Comparison of {products.map((product) => product.name).join(', ')}
                   </caption>
                   <thead>
-                    <tr className="border-b border-ink-900/10 bg-paper">
-                      <th scope="col" className="w-[190px] px-4 py-4 align-bottom text-[0.7rem] font-medium uppercase tracking-[0.1em] text-steel-500">
+                    <tr className="border-b border-dashed border-ink-900/25">
+                      <th
+                        scope="col"
+                        className="w-[190px] py-4 pr-4 align-bottom font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400"
+                      >
                         Specification
                       </th>
                       {products.map((product) => (
-                        <th key={product.slug} scope="col" className="min-w-[190px] border-l border-ink-900/10 px-4 py-4 align-top">
-                          <div className="flex items-center justify-between gap-2 border-b border-ink-900/10 pb-2">
-                            <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-brand-700">
+                        <th key={product.slug} scope="col" className="min-w-[190px] border-l border-dashed border-ink-900/20 px-4 py-4 align-top">
+                          <div className="flex items-center justify-between gap-2 border-b border-dashed border-ink-900/20 pb-2">
+                            <span className="font-mono text-[0.55rem] uppercase tracking-[0.02em] text-gold-700">
                               {product.family}
                             </span>
                             <button
                               type="button"
                               onClick={() => compare.remove(product.slug)}
                               aria-label={`Remove ${product.name} from comparison`}
-                              className="flex h-6 w-6 items-center justify-center rounded-full border border-ink-900/15 text-steel-500 hover:border-ink-900/40 hover:text-ink-900"
+                              className="flex h-6 w-6 items-center justify-center border border-ink-900/20 text-ink-500 transition-colors hover:border-ink-900/50 hover:text-ink-950"
                             >
-                              <X aria-hidden="true" className="h-3 w-3" strokeWidth={2.2} />
+                              <X aria-hidden="true" className="h-3 w-3" strokeWidth={2} />
                             </button>
                           </div>
-                          <p className="mt-3 font-display text-[0.98rem] font-semibold leading-snug text-ink-900">
-                            <Link to={`/products/${product.slug}`} className="hover:text-brand-700">
+                          <p className="mt-3 font-display text-[1.05rem] leading-snug tracking-[-0.02em] text-ink-950">
+                            <Link to={`/products/${product.slug}`} className="transition-colors hover:text-gold-600">
                               {product.name}
                             </Link>
                           </p>
-                          <p className="mt-1 text-[0.7rem] text-steel-500">{product.family}</p>
+                          <p className="mt-1 font-mono text-[0.55rem] uppercase tracking-[0.02em] text-ink-400">
+                            {product.mobility}
+                          </p>
                         </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {visibleRows.map((row, index) => (
-                      <tr
-                        key={row.key}
-                        className={cn(
-                          'border-b border-ink-900/10 last:border-b-0',
-                          index % 2 === 0 ? 'bg-white' : 'bg-steel-50/60',
-                        )}
-                      >
-                        <th scope="row" className="px-4 py-3 align-top text-[0.78rem] font-medium text-steel-600">
+                    {visibleRows.map((row) => (
+                      <tr key={row.key} className="border-b border-dashed border-ink-900/20">
+                        <th
+                          scope="row"
+                          className="py-3 pr-4 align-top font-mono text-[0.6rem] uppercase leading-5 tracking-[0.02em] text-ink-500"
+                        >
                           {row.label}
                         </th>
                         {row.values.map((value, valueIndex) => {
@@ -195,8 +199,8 @@ export default function Compare() {
                             <td
                               key={`${row.key}-${products[valueIndex]?.slug}`}
                               className={cn(
-                                'border-l border-ink-900/10 px-4 py-3 align-top text-[0.82rem] text-ink-900',
-                                different && onlyDifferences && 'font-medium',
+                                'border-l border-dashed border-ink-900/15 px-4 py-3 align-top text-[0.86rem] text-ink-800',
+                                different && onlyDifferences && 'text-ink-950',
                               )}
                             >
                               {value}
@@ -210,14 +214,14 @@ export default function Compare() {
               </div>
 
               {onlyDifferences && !visibleRows.length ? (
-                <p className="mt-4 border border-ink-900/10 bg-white p-4 text-[0.82rem] text-steel-600">
+                <p className="mt-4 border-t border-dashed border-ink-900/20 pt-4 text-[0.82rem] text-ink-500">
                   No differences to show. The selected machines share the same published values, or there are fewer
                   than two machines selected.
                 </p>
               ) : null}
 
-              <div className="mt-4 flex flex-col gap-3 border border-ink-900/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[0.74rem] leading-5 text-steel-500">
+              <div className="mt-6 flex flex-col gap-4 border-t border-dashed border-ink-900/25 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-xl text-[0.72rem] leading-5 text-ink-400">
                   Specifications are indicative and vary with feed gradation, rock competence, setting and circuit
                   design. [verify before publishing]
                 </p>
@@ -229,28 +233,31 @@ export default function Compare() {
           )}
 
           {suggestions.length ? (
-            <div className="mt-10">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <Columns3 aria-hidden="true" className="h-4 w-4 text-brand-700" strokeWidth={1.8} />
-                  <h2 className="font-display text-[1.05rem] font-semibold text-ink-900">
+            <div className="mt-14">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-ink-900/25 pt-4">
+                <div className="flex items-center gap-2.5">
+                  <Columns3 aria-hidden="true" className="h-4 w-4 text-gold-600" strokeWidth={1.5} />
+                  <h2 className="font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-600">
                     {products.length ? 'Add another machine' : 'Popular starting points'}
                   </h2>
                 </div>
-                <Link to="/products" className="link-arrow text-[0.8rem]">
+                <Link
+                  to="/products"
+                  className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-950 transition-colors hover:text-gold-600"
+                >
                   Full catalogue
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 {suggestions.map((product) => (
                   <div
                     key={product.slug}
-                    className="flex items-center justify-between gap-3 border border-ink-900/10 bg-white p-3"
+                    className="flex items-center justify-between gap-3 border-t border-dashed border-ink-900/20 py-3"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-[0.82rem] font-medium text-ink-900">{product.name}</p>
-                      <p className="mt-0.5 font-mono text-[0.54rem] uppercase tracking-[0.1em] text-steel-500">
+                      <p className="truncate text-[0.86rem] text-ink-950">{product.name}</p>
+                      <p className="mt-0.5 font-mono text-[0.54rem] uppercase tracking-[0.02em] text-ink-400">
                         {product.family} · {product.mobility}
                       </p>
                     </div>
@@ -259,13 +266,13 @@ export default function Compare() {
                       onClick={() => compare.toggle(product.slug)}
                       disabled={compare.isFull}
                       className={cn(
-                        'inline-flex shrink-0 items-center gap-1 border px-2.5 py-1.5 text-[0.68rem] font-medium transition-colors',
+                        'inline-flex shrink-0 items-center gap-1 border px-2.5 py-1.5 font-mono text-[0.58rem] uppercase transition-colors',
                         compare.isFull
-                          ? 'cursor-not-allowed border-ink-900/10 text-steel-400'
-                          : 'border-ink-900/20 text-ink-900 hover:border-ink-900 hover:bg-ink-900 hover:text-white',
+                          ? 'cursor-not-allowed border-ink-900/10 text-ink-300'
+                          : 'border-ink-900/25 text-ink-800 hover:border-ink-950 hover:bg-ink-950 hover:text-cream-50',
                       )}
                     >
-                      {compare.isFull ? <Check className="h-3 w-3" strokeWidth={2.2} /> : <Plus className="h-3 w-3" strokeWidth={2.2} />}
+                      {compare.isFull ? <Check className="h-3 w-3" strokeWidth={2} /> : <Plus className="h-3 w-3" strokeWidth={2} />}
                       {compare.isFull ? 'Full' : 'Add'}
                     </button>
                   </div>
@@ -276,19 +283,21 @@ export default function Compare() {
         </div>
       </section>
 
-      <section className="border-t border-ink-900/10 bg-white py-12 sm:py-14">
-        <div className="shell flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="section border-t border-dashed border-ink-900/25 bg-cream-100/40">
+        <div className="shell flex flex-col gap-6 border-t border-dashed border-ink-900/25 pt-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="tech-label">Need a decision, not a table?</p>
-            <h2 className="mt-2 font-display text-[1.25rem] font-semibold text-ink-900">
+            <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
+              [Need a decision, not a table?]
+            </p>
+            <h2 className="display-3 mt-4 max-w-[20ch] text-ink-950">
               Send the shortlist with your feed data.
             </h2>
-            <p className="mt-1.5 max-w-xl text-[0.84rem] leading-6 text-steel-600">
+            <p className="mt-2 max-w-xl text-[0.86rem] leading-6 text-ink-600">
               We will tell you which configuration fits the application — and where the published figures are not the
               deciding factor.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <Button to="/contact?type=sales" arrow>
               Request guidance
             </Button>

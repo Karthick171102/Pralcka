@@ -82,7 +82,7 @@ export default function CapabilityDetail() {
         ]}
         actions={
           <>
-            <Button to={contact.to} size="lg" arrow>
+            <Button to={contact.to} variant="light" size="lg" arrow>
               {contact.label}
             </Button>
             <Button to="/capabilities" variant="outline-light" size="lg">
@@ -90,99 +90,77 @@ export default function CapabilityDetail() {
             </Button>
           </>
         }
-        aside={
-          <div className="corner-frame border border-white/10 bg-white/[0.025] p-5">
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <span className="flex items-center gap-2 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-300">
-                <Icon aria-hidden="true" className="h-3.5 w-3.5 text-brand-500" strokeWidth={1.8} />
-                {capability.name}
-              </span>
-              <span className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-600">
-                Pralcka / Madurai
-              </span>
-            </div>
-            <dl className="mt-4 grid grid-cols-2 gap-4">
-              <div>
-                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Scope</dt>
-                <dd className="mt-1 font-display text-[0.92rem] font-medium leading-snug text-white">In-house and field</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Location</dt>
-                <dd className="mt-1 font-display text-[0.92rem] font-medium leading-snug text-white">Madurai, India</dd>
-              </div>
-            </dl>
-            <p className="mt-4 border-t border-white/10 pt-4 text-[0.72rem] leading-5 text-steel-500">
-              Capability scope and evidence are confirmed per order.
-            </p>
-            <Link
-              to="/diagrams"
-              className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 transition-colors hover:text-brand-300"
-            >
-              Technical diagram library
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
-            </Link>
-          </div>
-        }
       />
 
-      <section className="bg-white py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-              <span className="eyebrow">How it works</span>
+            <div className="flex items-center justify-between gap-4 border-t border-dashed border-ink-900/30 pt-5">
+              <p className="font-mono text-[0.64rem] uppercase tracking-[0.02em] text-ink-500">
+                [01 — How it works]
+              </p>
+              <span className="flex h-9 w-9 items-center justify-center border border-ink-900/20 text-gold-600">
+                <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.4} />
+              </span>
             </div>
-            <h2 className="display-3 mt-4 text-ink-900">Inside this capability.</h2>
-            <p className="prose-p mt-4">{capability.intro}</p>
+            <h2 className="display-3 mt-6 max-w-[20ch] text-ink-950">Inside this capability.</h2>
+            <p className="prose-p mt-5 max-w-2xl">{capability.intro}</p>
 
-            <div className="mt-8 grid gap-px overflow-hidden border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2">
+            <div className="mt-10 grid gap-x-10 sm:grid-cols-2">
               {capability.pillars.map((pillar, index) => (
-                <div key={pillar.title} className="bg-paper p-5 sm:p-6">
+                <div key={pillar.title} className="border-t border-dashed border-ink-900/25 py-5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-brand-700">
+                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-gold-700">
                       Pillar
                     </span>
-                    <span className="font-mono text-[0.58rem] text-steel-400">
+                    <span className="font-mono text-[0.58rem] text-ink-300">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-[1rem] font-semibold text-ink-900">{pillar.title}</h3>
-                  <p className="mt-2 text-[0.81rem] leading-6 text-steel-600">{pillar.body}</p>
+                  <h3 className="mt-3 font-display text-[1.15rem] leading-snug tracking-[-0.02em] text-ink-950">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-[0.84rem] leading-[1.7] text-ink-600">{pillar.body}</p>
                 </div>
               ))}
             </div>
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="border border-ink-900/10 bg-paper p-6">
-              <p className="tech-label">What this means for a buyer</p>
-              <ul className="mt-4 space-y-3">
+            <div className="border-t border-dashed border-ink-900/30 pt-5">
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
+                [What this means for a buyer]
+              </p>
+              <ul className="mt-4">
                 {capability.proof.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[0.83rem] leading-6 text-ink-800">
-                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.2} />
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 border-b border-dashed border-ink-900/20 py-3 text-[0.84rem] leading-6 text-ink-700"
+                  >
+                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold-600" strokeWidth={2} />
                     {item}
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 border-t border-ink-900/10 pt-5">
-                <p className="text-[0.78rem] leading-6 text-steel-600">
+              <div className="mt-6">
+                <p className="text-[0.8rem] leading-6 text-ink-500">
                   Ask for the records that apply to your order. The exact documentation and scope are confirmed in
                   the quotation.
                 </p>
-                <Button to={contact.to} className="mt-4" fullWidth arrow>
+                <Button to={contact.to} className="mt-5" fullWidth arrow>
                   {contact.label}
                 </Button>
               </div>
             </div>
 
-            <div className="mt-4 border border-dashed border-ink-900/20 bg-white p-5">
+            <div className="mt-8 border-t border-dashed border-ink-900/20 pt-5">
               <div className="flex items-start gap-3">
-                <Image aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" strokeWidth={1.7} />
+                <Image aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-ink-500" strokeWidth={1.5} />
                 <div>
-                  <p className="font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-500">
-                    Media note
+                  <p className="font-mono text-[0.56rem] uppercase tracking-[0.02em] text-ink-400">
+                    [Media note]
                   </p>
-                  <p className="mt-1.5 text-[0.78rem] leading-6 text-steel-600">{capability.mediaNote}</p>
+                  <p className="mt-1.5 text-[0.78rem] leading-6 text-ink-500">{capability.mediaNote}</p>
                 </div>
               </div>
             </div>
@@ -190,9 +168,10 @@ export default function CapabilityDetail() {
         </div>
       </section>
 
-      <section className="bg-paper py-14 sm:py-16">
+      <section className="section border-t border-dashed border-ink-900/25 bg-cream-100/40">
         <div className="shell">
           <SectionHead
+            index="02"
             eyebrow="Related capabilities"
             title="How this connects to the rest of the delivery."
             action={
@@ -201,25 +180,29 @@ export default function CapabilityDetail() {
               </Button>
             }
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-3">
             {related.map((item) => {
               const RelatedIcon = iconMap[item.icon] || Factory
               return (
                 <Link
                   key={item.slug}
                   to={`/capabilities/${item.slug}`}
-                  className="group border border-ink-900/10 bg-white p-5 transition-colors hover:border-ink-900/30"
+                  className="group border-t border-dashed border-ink-900/25 pt-4 transition-colors"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center border border-ink-900/15 text-brand-700">
-                    <RelatedIcon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
+                  <span className="flex h-8 w-8 items-center justify-center border border-ink-900/20 text-ink-700 transition-colors group-hover:border-gold-500 group-hover:text-gold-600">
+                    <RelatedIcon aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
                   </span>
-                  <p className="mt-3 font-display text-[0.98rem] font-semibold text-ink-900 group-hover:text-brand-700">
+                  <p className="mt-3 font-display text-[1.1rem] leading-tight tracking-[-0.02em] text-ink-950 transition-colors group-hover:text-gold-600">
                     {item.name}
                   </p>
-                  <p className="mt-1.5 text-[0.78rem] leading-6 text-steel-600">{item.short}</p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-[0.74rem] font-medium text-ink-900">
+                  <p className="mt-2 text-[0.8rem] leading-6 text-ink-600">{item.short}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-900">
                     Read more
-                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1"
+                      strokeWidth={1.5}
+                    />
                   </span>
                 </Link>
               )

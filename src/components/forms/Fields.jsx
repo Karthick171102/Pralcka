@@ -11,25 +11,28 @@ const describedBy = (name, error, hint) => {
 
 export function FieldShell({ label, name, required, error, hint, children, className }) {
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={name} className="text-[0.78rem] font-medium text-ink-800">
+    <div className={cn('flex flex-col gap-2', className)}>
+      <label
+        htmlFor={name}
+        className="font-mono text-[0.6rem] uppercase leading-5 tracking-[0.02em] text-ink-500"
+      >
         {label}
         {required ? (
-          <span aria-hidden="true" className="ml-1 text-brand-700">
+          <span aria-hidden="true" className="ml-1 text-gold-600">
             *
           </span>
         ) : (
-          <span className="ml-1 font-normal text-steel-400">(optional)</span>
+          <span className="ml-1 normal-case tracking-normal text-ink-400">(optional)</span>
         )}
       </label>
       {children}
       {hint && !error ? (
-        <p id={`${name}-hint`} className="text-[0.7rem] leading-5 text-steel-500">
+        <p id={`${name}-hint`} className="text-[0.7rem] leading-5 text-ink-400">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${name}-error`} className="flex items-start gap-1.5 text-[0.72rem] leading-5 text-red-700">
+        <p id={`${name}-error`} className="flex items-start gap-1.5 text-[0.72rem] leading-5 text-signal-600">
           <AlertCircle aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
           {error}
         </p>
@@ -94,7 +97,7 @@ export function SelectField({
         required={required}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={describedBy(name, error, hint)}
-        className={cn('field-base select-chevron', error && 'field-error', !value && 'text-steel-400')}
+        className={cn('field-base select-chevron', error && 'field-error', !value && 'text-ink-400')}
       >
         <option value="">{placeholder}</option>
         {options.map((option) => (
@@ -162,9 +165,9 @@ export function FileField({ label, name, file, onChange, error, hint, accept, re
           handleFiles(event.dataTransfer.files)
         }}
         className={cn(
-          'relative flex flex-col items-start gap-2 border border-dashed bg-white p-4 transition-colors',
-          dragging ? 'border-brand-500 bg-brand-100/40' : 'border-ink-900/25',
-          error && 'border-red-600/70',
+          'relative flex flex-col items-start gap-2 border border-dashed bg-cream-100/40 p-4 transition-colors',
+          dragging ? 'border-gold-500 bg-gold-300/20' : 'border-ink-900/25',
+          error && 'border-signal-600/70',
         )}
       >
         {file ? (
@@ -177,25 +180,27 @@ export function FileField({ label, name, file, onChange, error, hint, accept, re
                 if (inputRef.current) inputRef.current.value = ''
               }}
               aria-label="Remove attached file"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink-900/15 text-steel-600 hover:border-ink-900/40 hover:text-ink-900"
+              className="flex h-7 w-7 shrink-0 items-center justify-center border border-ink-900/20 text-ink-500 transition-colors hover:border-ink-900/50 hover:text-ink-950"
             >
-              <X className="h-3.5 w-3.5" strokeWidth={2} />
+              <X className="h-3.5 w-3.5" strokeWidth={1.8} />
             </button>
           </div>
         ) : (
           <>
-            <UploadCloud aria-hidden="true" className="h-5 w-5 text-brand-600" strokeWidth={1.7} />
-            <p className="text-[0.78rem] leading-5 text-steel-600">
+            <UploadCloud aria-hidden="true" className="h-5 w-5 text-ink-500" strokeWidth={1.4} />
+            <p className="text-[0.78rem] leading-5 text-ink-600">
               Drag a file here, or{' '}
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="font-medium text-ink-900 underline decoration-brand-500 decoration-2 underline-offset-2 hover:text-brand-700"
+                className="font-medium text-ink-950 underline decoration-gold-500 decoration-1 underline-offset-4 hover:text-gold-600"
               >
                 browse
               </button>
             </p>
-            <p className="text-[0.68rem] text-steel-500">PDF, image, spreadsheet or drawing · up to {MAX_FILE_MB} MB</p>
+            <p className="font-mono text-[0.6rem] uppercase leading-5 tracking-[0.02em] text-ink-400">
+              PDF, image, spreadsheet or drawing · up to {MAX_FILE_MB} MB
+            </p>
           </>
         )}
         <input
@@ -225,14 +230,14 @@ export function CheckboxField({ name, checked, onChange, error, children }) {
           onChange={onChange}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? `${name}-error` : undefined}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-ink-900/30 text-brand-600 accent-brand-600"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded-none border-ink-900/40 accent-ink-950"
         />
-        <label htmlFor={name} className="text-[0.76rem] leading-5 text-steel-600">
+        <label htmlFor={name} className="text-[0.76rem] leading-5 text-ink-600">
           {children}
         </label>
       </div>
       {error ? (
-        <p id={`${name}-error`} className="mt-1.5 flex items-start gap-1.5 text-[0.72rem] text-red-700">
+        <p id={`${name}-error`} className="mt-1.5 flex items-start gap-1.5 text-[0.72rem] text-signal-600">
           <AlertCircle aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0" strokeWidth={2} />
           {error}
         </p>

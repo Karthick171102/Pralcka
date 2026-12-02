@@ -6,6 +6,7 @@ import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import StepList from '../components/ui/StepList'
 import CTASection from '../components/ui/CTASection'
+import MachineArt from '../components/art/MachineArt'
 import { solutions } from '../data/solutions'
 import { site } from '../data/site'
 import { useSeo } from '../lib/useSeo'
@@ -80,7 +81,7 @@ export default function Solutions() {
         ]}
         actions={
           <>
-            <Button to="/contact?type=sales" arrow>
+            <Button to="/contact?type=sales" variant="light" arrow>
               Discuss your requirement
             </Button>
             <Button to="/products" variant="outline-light">
@@ -90,44 +91,59 @@ export default function Solutions() {
         }
       />
 
-      <section className="bg-paper py-14 sm:py-16 lg:py-20">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
           <SectionHead
+            index="01"
             eyebrow="Solution areas"
             title="Nine ways producers engage us."
             intro="Some start with a single machine. Others need a complete plant. Each solution page sets out the problem, the engineering approach and the equipment usually involved."
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {solutions.map((solution, index) => (
-              <Reveal key={solution.slug} delay={index * 50}>
-                <article className="group flex h-full flex-col overflow-hidden border border-ink-900/10 bg-white transition-all duration-300 hover:border-ink-900/25 hover:shadow-lift">
-                  <div className="flex items-center justify-between gap-3 border-b border-ink-900/10 bg-paper px-5 py-3.5">
-                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-brand-700">
-                      {String(index + 1).padStart(2, '0')} / Solution
+              <Reveal key={solution.slug} delay={index * 40}>
+                <article className="group flex h-full flex-col border-t border-dashed border-ink-900/25 pt-4">
+                  <Link
+                    to={`/solutions/${solution.slug}`}
+                    className="media-frame relative aspect-[16/10] w-full bg-clay"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <div aria-hidden="true" className="absolute inset-0 bg-grid-light bg-grid opacity-30" />
+                    <MachineArt
+                      variant={solution.art}
+                      decorative
+                      className="absolute inset-0 h-full w-full p-5 sm:p-7"
+                    />
+                    <span className="absolute left-3 top-3 font-mono text-[0.58rem] uppercase text-ink-500">
+                      [{String(index + 1).padStart(2, '0')}]
                     </span>
-                    <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-500">
-                      {solution.equipment.length} machines
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h2 className="font-display text-[1.18rem] font-semibold leading-snug text-ink-900">
-                      <Link to={`/solutions/${solution.slug}`} className="transition-colors hover:text-brand-700">
+                  </Link>
+                  <div className="flex flex-1 flex-col pt-5">
+                    <div className="flex items-center justify-between gap-3 font-mono text-[0.58rem] uppercase text-ink-400">
+                      <span>Solution</span>
+                      <span>{String(solution.equipment.length).padStart(2, '0')} equipment options</span>
+                    </div>
+                    <h2 className="mt-3 font-display text-[1.55rem] leading-[1.05] tracking-[-0.03em] text-ink-950">
+                      <Link
+                        to={`/solutions/${solution.slug}`}
+                        className="transition-colors group-hover:text-gold-600"
+                      >
                         {solution.name}
                       </Link>
                     </h2>
-                    <p className="mt-2 flex-1 text-[0.83rem] leading-6 text-steel-600">{solution.summary}</p>
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink-900/10 pt-4">
-                      <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-steel-500">
-                        {solution.equipment.length} equipment options
-                      </span>
-                      <Link
-                        to={`/solutions/${solution.slug}`}
-                        className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
-                      >
-                        Explore
-                        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
-                      </Link>
-                    </div>
+                    <p className="mt-3 flex-1 text-[0.84rem] leading-6 text-ink-600">{solution.summary}</p>
+                    <Link
+                      to={`/solutions/${solution.slug}`}
+                      className="mt-5 inline-flex items-center justify-between gap-3 border-t border-dashed border-ink-900/20 pt-3 font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-900 transition-colors hover:text-gold-600"
+                    >
+                      Explore solution
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        strokeWidth={1.5}
+                      />
+                    </Link>
                   </div>
                 </article>
               </Reveal>
@@ -136,62 +152,76 @@ export default function Solutions() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-16 lg:py-20">
-        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25 bg-cream-100/40">
+        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <SectionHead
+              index="02"
               eyebrow="How we work"
               title="A brief, a mass balance, then a machine."
               intro="The sequence matters. Fixing equipment before the process is understood is how bottlenecks get built into a new plant."
             />
-            <div className="mt-7 space-y-5">
+            <div className="mt-8">
               {principles.map((principle) => {
                 const Icon = principle.icon
                 return (
-                  <div key={principle.title} className="flex gap-3.5">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-ink-900/15 bg-paper text-brand-700">
-                      <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
-                    </span>
+                  <div
+                    key={principle.title}
+                    className="flex gap-4 border-t border-dashed border-ink-900/20 py-4"
+                  >
+                    <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" strokeWidth={1.5} />
                     <div>
-                      <p className="font-display text-[0.94rem] font-semibold text-ink-900">{principle.title}</p>
-                      <p className="mt-1 text-[0.8rem] leading-6 text-steel-600">{principle.body}</p>
+                      <p className="font-display text-[1rem] leading-snug tracking-[-0.02em] text-ink-950">
+                        {principle.title}
+                      </p>
+                      <p className="mt-1 text-[0.8rem] leading-6 text-ink-600">{principle.body}</p>
                     </div>
                   </div>
                 )
               })}
             </div>
           </div>
+
           <div className="lg:col-span-8">
-            <div className="border border-ink-900/10 bg-paper p-6 sm:p-8">
-              <p className="tech-label">Engagement sequence</p>
-              <StepList steps={engagement} className="mt-6" />
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-ink-900/10 pt-5">
+            <div className="border-t border-dashed border-ink-900/30 pt-5">
+              <p className="font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-500">
+                [Engagement sequence]
+              </p>
+              <StepList steps={engagement} className="mt-5" />
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <Button to="/contact?type=sales" size="sm" arrow>
                   Send a project brief
                 </Button>
-                <Link to="/capabilities/turnkey-plants" className="link-arrow text-[0.82rem]">
+                <Link
+                  to="/capabilities/turnkey-plants"
+                  className="inline-flex items-center gap-2 border-b border-ink-900/30 pb-1 font-mono text-[0.64rem] uppercase tracking-[0.02em] text-ink-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+                >
                   Turnkey plant capability
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             </div>
 
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              <div className="border border-ink-900/10 bg-white p-6">
-                <p className="tech-label">Not sure where to start?</p>
-                <h3 className="mt-2 font-display text-[1.05rem] font-semibold text-ink-900">
+            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              <div className="border-t border-dashed border-ink-900/25 pt-5">
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400">
+                  [Not sure where to start?]
+                </p>
+                <h3 className="mt-3 font-display text-[1.35rem] leading-tight tracking-[-0.03em] text-ink-950">
                   Use the solution finder.
                 </h3>
-                <p className="mt-2 text-[0.82rem] leading-6 text-steel-600">
-                  Four questions on material, capacity, stage and mobility produce a starting configuration and a
-                  structured brief.
+                <p className="mt-2 text-[0.82rem] leading-6 text-ink-600">
+                  Four questions on material, capacity, stage and mobility produce a starting
+                  configuration and a structured brief.
                 </p>
-                <Button to="/#solution-finder" variant="outline" size="sm" className="mt-4" arrow>
+                <Button to="/#solution-finder" variant="outline" size="sm" className="mt-5" arrow>
                   Open the finder
                 </Button>
               </div>
-              <div className="border border-ink-900/10 bg-ink-950 p-6 text-white">
-                <p className="tech-label text-steel-500">What we need from you</p>
+              <div className="border-t border-dashed border-ink-900/25 pt-5">
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400">
+                  [What we need from you]
+                </p>
                 <ul className="mt-3 space-y-2">
                   {[
                     'Material type and maximum feed size',
@@ -199,8 +229,8 @@ export default function Solutions() {
                     'Product sizes and tolerances',
                     'Site location, power and mobility',
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[0.8rem] leading-6 text-steel-300">
-                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={2.2} />
+                    <li key={item} className="flex items-start gap-2.5 text-[0.8rem] leading-6 text-ink-700">
+                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-gold-600" strokeWidth={2} />
                       {item}
                     </li>
                   ))}

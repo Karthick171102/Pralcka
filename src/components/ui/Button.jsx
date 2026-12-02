@@ -1,27 +1,65 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { cn, isExternalLink } from '../../lib/utils'
 
-const base =
-  'group/btn inline-flex items-center justify-center gap-2.5 rounded-sm font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-45'
-
-const variants = {
-  primary:
-    'bg-brand-500 text-ink-950 hover:bg-brand-400 active:bg-brand-600 shadow-[0_1px_0_rgba(255,255,255,0.25)_inset]',
-  dark: 'bg-ink-900 text-white hover:bg-ink-800 active:bg-ink-950',
-  outline:
-    'border border-ink-900/25 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-ink-900 hover:text-white',
-  'outline-light':
-    'border border-white/25 bg-transparent text-white hover:border-white/60 hover:bg-white/10',
-  light: 'bg-white text-ink-900 hover:bg-steel-100',
-  ghost: 'bg-transparent text-ink-900 hover:bg-ink-900/5',
-  'ghost-light': 'bg-transparent text-white hover:bg-white/10',
+const variantClass = {
+  primary: 'btn--ink',
+  dark: 'btn--cream',
+  outline: 'btn--ink',
+  'outline-light': 'btn--cream',
+  light: 'btn--cream',
+  ghost: 'btn--ink',
+  'ghost-light': 'btn--cream',
 }
 
-const sizes = {
-  sm: 'px-3.5 py-2 text-[0.82rem]',
-  md: 'px-5 py-3 text-[0.92rem]',
-  lg: 'px-6 py-3.5 text-[0.97rem]',
+const sizeClass = {
+  sm: 'btn--sm',
+  md: '',
+  lg: 'btn--lg',
+}
+
+function Shape() {
+  return (
+    <span aria-hidden="true" className="btn__shape">
+      <span className="btn__border">
+        <span />
+        <span />
+        <span />
+      </span>
+      <span className="btn__squares">
+        <span />
+        <span />
+      </span>
+      <span className="btn__border">
+        <span />
+        <span />
+        <span />
+      </span>
+    </span>
+  )
+}
+
+function Label({ children, Icon, ArrowIcon, showArrow }) {
+  const content = (
+    <>
+      {Icon ? <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.6} /> : null}
+      <span>{children}</span>
+      {showArrow ? (
+        <span className="btn__icon">
+          <ArrowIcon aria-hidden="true" strokeWidth={1.6} />
+        </span>
+      ) : null}
+    </>
+  )
+
+  return (
+    <span className="btn__label">
+      <span className="btn__roll">
+        <span>{content}</span>
+        <span aria-hidden="true">{content}</span>
+      </span>
+    </span>
+  )
 }
 
 export default function Button({
@@ -38,28 +76,24 @@ export default function Button({
   type = 'button',
   ...props
 }) {
-  const ArrowIcon = arrowIcon || ArrowUpRight
+  const ArrowIcon = arrowIcon || ArrowRight
   const showArrow = arrow || Boolean(arrowIcon)
-
   const classes = cn(
-    base,
-    variants[variant] || variants.primary,
-    sizes[size] || sizes.md,
+    'btn group/btn',
+    variantClass[variant] || variantClass.primary,
+    sizeClass[size] || '',
     fullWidth && 'w-full',
     className,
   )
 
   const content = (
     <>
-      {Icon ? <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} /> : null}
-      <span>{children}</span>
-      {showArrow ? (
-        <ArrowIcon
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
-          strokeWidth={1.8}
-        />
-      ) : null}
+      <span className="btn__inner">
+        <Label Icon={Icon} ArrowIcon={ArrowIcon} showArrow={showArrow}>
+          {children}
+        </Label>
+        <Shape />
+      </span>
     </>
   )
 

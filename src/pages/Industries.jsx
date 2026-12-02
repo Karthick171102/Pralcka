@@ -58,7 +58,7 @@ export default function Industries() {
         ]}
         actions={
           <>
-            <Button to="/contact?type=sales" arrow>
+            <Button to="/contact?type=sales" variant="light" arrow>
               Discuss your application
             </Button>
             <Button to="/solutions" variant="outline-light">
@@ -68,43 +68,41 @@ export default function Industries() {
         }
       />
 
-      <section className="bg-paper py-14 sm:py-16 lg:py-20">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
           <SectionHead
+            index="01"
             eyebrow="Sectors"
             title="Where Pralcka equipment works."
             intro="Each sector page sets out the operating realities, the equipment usually involved and the questions to settle before specifying."
           />
-          <div className="mt-10 space-y-5">
+          <div className="mt-12">
             {industries.map((industry, index) => {
               const equipment = industry.equipment.map(getProduct).filter(Boolean)
               return (
-                <Reveal key={industry.slug} delay={index * 50}>
-                  <article className="group grid overflow-hidden border border-ink-900/10 bg-white transition-all duration-300 hover:border-ink-900/25 hover:shadow-lift lg:grid-cols-12">
-                    <div className="relative flex min-h-[190px] flex-col justify-between overflow-hidden bg-ink-950 p-6 lg:col-span-4">
-                      <div aria-hidden="true" className="absolute inset-0 bg-grid-dark bg-grid opacity-40" />
-                      <span className="relative font-display text-[3.2rem] font-semibold leading-none text-brand-400/80">
+                <Reveal key={industry.slug} delay={index * 40}>
+                  <article className="group grid gap-6 border-t border-dashed border-ink-900/25 py-8 lg:grid-cols-12">
+                    <div className="lg:col-span-3">
+                      <span className="font-display text-[3.6rem] leading-[0.8] tracking-[-0.05em] text-ink-200">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <div className="relative">
-                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-steel-500">
-                          Sector
-                        </span>
-                        <p className="mt-1 font-display text-[1.15rem] font-semibold text-white">
-                          {industry.name}
-                        </p>
-                      </div>
+                      <p className="mt-4 font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">
+                        Sector / {String(equipment.length).padStart(2, '0')} machines
+                      </p>
+                      <p className="mt-1 font-display text-[1.25rem] leading-tight tracking-[-0.025em] text-ink-950">
+                        {industry.name}
+                      </p>
                     </div>
 
-                    <div className="flex flex-col p-6 lg:col-span-8 sm:p-7">
+                    <div className="flex flex-col lg:col-span-9">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <h2 className="font-display text-[1.35rem] font-semibold text-ink-900">
-                            <Link to={`/industries/${industry.slug}`} className="transition-colors hover:text-brand-700">
+                          <h2 className="font-display text-[1.75rem] leading-[1.05] tracking-[-0.035em] text-ink-950">
+                            <Link to={`/industries/${industry.slug}`} className="transition-colors group-hover:text-gold-600">
                               {industry.name}
                             </Link>
                           </h2>
-                          <p className="mt-1.5 max-w-2xl text-[0.86rem] leading-6 text-steel-600">{industry.short}</p>
+                          <p className="mt-2 max-w-2xl text-[0.88rem] leading-6 text-ink-600">{industry.short}</p>
                         </div>
                         <BadgeCount count={equipment.length} />
                       </div>
@@ -113,32 +111,32 @@ export default function Industries() {
                         {industry.materials.map((material) => (
                           <span
                             key={material}
-                            className="border border-ink-900/10 bg-paper px-2 py-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-steel-600"
+                            className="border border-ink-900/20 px-2 py-1 font-mono text-[0.56rem] uppercase tracking-[0.02em] text-ink-500"
                           >
                             {material}
                           </span>
                         ))}
                       </div>
 
-                      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                      <ul className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                         {industry.benefits.slice(0, 4).map((benefit) => (
-                          <li key={benefit} className="flex items-start gap-2 text-[0.79rem] leading-6 text-ink-800">
-                            <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
+                          <li key={benefit} className="flex items-start gap-2 text-[0.8rem] leading-6 text-ink-700">
+                            <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-gold-600" strokeWidth={2} />
                             {benefit}
                           </li>
                         ))}
                       </ul>
 
-                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink-900/10 pt-4">
-                        <span className="text-[0.72rem] text-steel-500">
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-ink-900/20 pt-4">
+                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-ink-400">
                           {equipment.slice(0, 3).map((item) => item.name).join(' · ')}
                         </span>
                         <Link
                           to={`/industries/${industry.slug}`}
-                          className="inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-900 transition-colors hover:text-brand-700"
+                          className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.02em] text-ink-950 transition-colors hover:text-gold-600"
                         >
                           Explore this sector
-                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </Link>
                       </div>
                     </div>
@@ -150,10 +148,11 @@ export default function Industries() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-16 lg:py-20">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25 bg-cream-100/40">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <SectionHead
+              index="02"
               eyebrow="Common ground"
               title="Four questions that apply to every sector."
               intro="Industry labels help organise the website. They do not change the engineering review."
@@ -163,24 +162,27 @@ export default function Industries() {
             </Button>
           </div>
           <div className="lg:col-span-7">
-            <div className="grid gap-px overflow-hidden border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2">
+            <div className="grid gap-x-10 sm:grid-cols-2">
               {crossCutting.map((item, index) => (
-                <div key={item.title} className="bg-paper p-6">
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brand-700">
+                <div key={item.title} className="border-t border-dashed border-ink-900/25 py-5">
+                  <span className="font-mono text-[0.58rem] uppercase tracking-[0.02em] text-gold-700">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-3 font-display text-[1rem] font-semibold text-ink-900">{item.title}</h3>
-                  <p className="mt-2 text-[0.81rem] leading-6 text-steel-600">{item.body}</p>
+                  <h3 className="mt-2 font-display text-[1.08rem] leading-snug tracking-[-0.02em] text-ink-950">{item.title}</h3>
+                  <p className="mt-2 text-[0.81rem] leading-6 text-ink-600">{item.body}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border border-ink-900/10 bg-paper p-5">
-              <p className="text-[0.82rem] text-steel-600">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-ink-900/25 pt-4">
+              <p className="text-[0.82rem] text-ink-500">
                 Not listed? If it is crushed, screened or washed, the same review applies.
               </p>
-              <Link to="/contact?type=sales" className="link-arrow shrink-0 text-[0.82rem]">
+              <Link
+                to="/contact?type=sales"
+                className="shrink-0 inline-flex items-center gap-2 border-b border-ink-900/30 pb-1 font-mono text-[0.62rem] uppercase text-ink-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+              >
                 Ask about your application
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
               </Link>
             </div>
           </div>
@@ -199,7 +201,7 @@ export default function Industries() {
 
 function BadgeCount({ count }) {
   return (
-    <span className="inline-flex items-center gap-1.5 border border-ink-900/15 bg-paper px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-steel-600">
+    <span className="inline-flex items-center border border-ink-900/20 px-2 py-1 font-mono text-[0.55rem] uppercase tracking-[0.02em] text-ink-500">
       {String(count).padStart(2, '0')} machines
     </span>
   )

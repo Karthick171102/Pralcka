@@ -12,7 +12,6 @@ const productGroups = families.map((family) => ({
 }))
 
 export const navigation = [
-  { label: 'Home', to: '/' },
   {
     label: 'Solutions',
     to: '/solutions',

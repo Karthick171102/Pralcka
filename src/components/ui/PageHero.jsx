@@ -9,7 +9,6 @@ export default function PageHero({
   intro,
   breadcrumbs = [],
   actions,
-  aside,
   meta,
   children,
   className,
@@ -18,58 +17,70 @@ export default function PageHero({
   return (
     <section
       className={cn(
-        'relative isolate flex min-h-[calc(100svh_-_72px)] flex-col overflow-hidden bg-ink-950 text-white lg:min-h-[calc(100svh_-_108px)]',
+        'hero-fold relative isolate flex flex-col overflow-hidden bg-ink-950 text-cream-50',
         className,
       )}
     >
       <HeroBackdrop />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-      />
-      <div
-        className={cn(
-          'shell relative z-10 flex flex-1 flex-col justify-center',
-          size === 'compact' ? 'py-10 sm:py-12' : 'py-12 sm:py-16 lg:py-20',
-        )}
-      >
-        {breadcrumbs.length ? <Breadcrumbs items={breadcrumbs} tone="dark" /> : null}
+      <div className="shell relative z-10 flex flex-1 flex-col pt-16 sm:pt-24">
+        <div className="flex items-start justify-between gap-6 border-t border-dashed border-cream-50/30 pt-3 sm:pt-4">
+          {breadcrumbs.length ? (
+            <Breadcrumbs items={breadcrumbs} tone="dark" />
+          ) : (
+            <span className="font-mono text-[0.66rem] uppercase tracking-[0.02em] text-cream-200/60">
+              [Pralcka / Madurai]
+            </span>
+          )}
+          <span className="hidden font-mono text-[0.62rem] uppercase tracking-[0.02em] text-cream-200/45 sm:block">
+            Since 1985
+          </span>
+        </div>
+
         <div
           className={cn(
-            'mt-8 grid items-center gap-10',
-            aside ? 'lg:grid-cols-12 lg:gap-12' : '',
+            'grid flex-1 content-center gap-x-8 gap-y-5 py-4 sm:gap-y-8 sm:py-10 lg:grid-cols-12 lg:py-8',
+            size === 'compact' && 'py-4 sm:py-10',
           )}
         >
-          <div className={aside ? 'lg:col-span-7' : 'max-w-4xl'}>
+          <div className="lg:col-span-4 lg:pt-2">
             {eyebrow ? (
-              <div className="mb-5 flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-                <span className="eyebrow-dark">{eyebrow}</span>
-              </div>
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.02em] text-cream-200/70">
+                [{eyebrow}]
+              </p>
             ) : null}
-            <h1 className="display-1 text-white">{title}</h1>
+          </div>
+          <div className="lg:col-span-8">
+            <h1 className="hero-title max-w-[16ch] text-cream-50">{title}</h1>
             {intro ? (
-              <p className="mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-steel-300 sm:text-lg sm:leading-8">
+              <p className="mt-3 max-w-2xl text-[1rem] leading-[1.55] text-cream-100/70 sm:mt-6 sm:leading-[1.6] sm:text-[1.12rem]">
                 {intro}
               </p>
             ) : null}
-            {actions ? <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div> : null}
-            {meta ? (
-              <dl className="mt-9 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-3">
-                {meta.map((item) => (
-                  <div key={item.label}>
-                    <dt className="tech-label text-steel-500">{item.label}</dt>
-                    <dd className="mt-1 font-display text-[1.05rem] font-medium text-white">{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
+            {actions ? <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 sm:mt-8 sm:gap-y-4">{actions}</div> : null}
             {children}
           </div>
-          {aside ? <div className="hidden lg:col-span-5 lg:block">{aside}</div> : null}
+        </div>
+
+        {meta ? (
+          <dl className="hidden gap-x-4 gap-y-3 border-t border-dashed border-cream-50/25 py-3 sm:grid sm:grid-cols-3 sm:gap-x-8 sm:gap-y-5 sm:py-5 lg:grid-cols-4">
+            {meta.map((item) => (
+              <div key={item.label}>
+                <dt className="font-mono text-[0.55rem] uppercase tracking-[0.02em] text-cream-200/45 sm:text-[0.6rem]">
+                  {item.label}
+                </dt>
+                <dd className="mt-1 font-display text-[0.78rem] leading-tight text-cream-50 sm:mt-1.5 sm:text-[0.98rem]">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        <div className="flex items-end justify-between gap-6 pb-2 pt-2 sm:pb-5">
+          <ScrollCue />
+          <span className="hidden font-mono text-[0.6rem] uppercase tracking-[0.02em] text-cream-200/40 md:block">
+            {String(new Date().getFullYear()).slice(0, 4)} / Pralcka Machinery
+          </span>
         </div>
       </div>
-      <ScrollCue />
     </section>
   )
 }

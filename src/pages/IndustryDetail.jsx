@@ -56,7 +56,7 @@ export default function IndustryDetail() {
         ]}
         actions={
           <>
-            <Button to={`/contact?type=sales&interest=${industry.slug}`} size="lg" arrow>
+            <Button to={`/contact?type=sales&interest=${industry.slug}`} variant="light" size="lg" arrow>
               Discuss this application
             </Button>
             <Button to="/industries" variant="outline-light" size="lg">
@@ -64,53 +64,27 @@ export default function IndustryDetail() {
             </Button>
           </>
         }
-        aside={
-          <div className="corner-frame border border-white/10 bg-white/[0.025] p-5">
-            <p className="eyebrow-dark">Sector file</p>
-            <dl className="mt-4 grid grid-cols-2 gap-4 border-b border-white/10 pb-5">
-              <div>
-                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Typical feed</dt>
-                <dd className="mt-1 font-display text-[0.92rem] font-medium leading-snug text-white">{industry.materials[0]}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[0.52rem] uppercase tracking-[0.1em] text-steel-500">Output</dt>
-                <dd className="mt-1 font-display text-[0.92rem] font-medium leading-snug text-white">Saleable product</dd>
-              </div>
-            </dl>
-            <p className="mt-4 text-[0.72rem] leading-5 text-steel-500">
-              Equipment selection follows feed data, target grading and site conditions.
-            </p>
-            <Link
-              to="/diagrams"
-              className="mt-4 inline-flex items-center gap-1.5 text-[0.78rem] font-medium text-brand-400 transition-colors hover:text-brand-300"
-            >
-              Technical diagram library
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
-            </Link>
-          </div>
-        }
       />
 
-      <section className="bg-white py-14 sm:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-brand-500" />
-              <span className="eyebrow">Operating reality</span>
-            </div>
-            <h2 className="display-3 mt-4 text-ink-900">What makes this sector demanding.</h2>
-            <p className="prose-p mt-4">{industry.short}</p>
-            <div className="mt-7 border border-ink-900/10 bg-paper">
-              <div className="flex items-center gap-2.5 border-b border-ink-900/10 px-5 py-3.5">
-                <AlertCircle aria-hidden="true" className="h-4 w-4 text-brand-700" strokeWidth={1.8} />
-                <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-steel-600">
-                  Common failure points
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.02em] text-ink-500">
+              [01 — Operating reality]
+            </p>
+            <h2 className="display-3 mt-6 max-w-[20ch] text-ink-950">What makes this sector demanding.</h2>
+            <p className="prose-p mt-5">{industry.short}</p>
+            <div className="mt-8 border-t border-dashed border-ink-900/30 pt-5">
+              <div className="flex items-center gap-2.5">
+                <AlertCircle aria-hidden="true" className="h-4 w-4 text-gold-600" strokeWidth={1.5} />
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
+                  [Common failure points]
                 </p>
               </div>
-              <ul className="divide-y divide-ink-900/10">
+              <ul className="mt-3">
                 {industry.challenges.map((item) => (
-                  <li key={item} className="flex items-start gap-3 px-5 py-3.5 text-[0.84rem] leading-6 text-ink-800">
-                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
+                  <li key={item} className="flex items-start gap-3 border-b border-dashed border-ink-900/20 py-3 text-[0.84rem] leading-6 text-ink-700">
+                    <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 bg-gold-500" />
                     {item}
                   </li>
                 ))}
@@ -119,24 +93,24 @@ export default function IndustryDetail() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="border border-ink-900/10 bg-paper p-6">
-              <p className="tech-label">Materials handled</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+            <div className="border-t border-dashed border-ink-900/30 pt-5">
+              <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">[Materials handled]</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
                 {industry.materials.map((material) => (
                   <span
                     key={material}
-                    className="border border-ink-900/15 bg-white px-2.5 py-1.5 text-[0.76rem] text-ink-800"
+                    className="border border-ink-900/20 px-2.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-600"
                   >
                     {material}
                   </span>
                 ))}
               </div>
-              <div className="mt-6 border-t border-ink-900/10 pt-5">
-                <p className="tech-label">What this page covers</p>
-                <ul className="mt-3 space-y-2.5">
+              <div className="mt-6 border-t border-dashed border-ink-900/20 pt-5">
+                <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">[What this page covers]</p>
+                <ul className="mt-3">
                   {industry.benefits.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[0.82rem] leading-6 text-ink-800">
-                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.2} />
+                    <li key={item} className="flex items-start gap-2.5 border-b border-dashed border-ink-900/20 py-2.5 text-[0.82rem] leading-6 text-ink-700">
+                      <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-gold-600" strokeWidth={2} />
                       {item}
                     </li>
                   ))}
@@ -150,9 +124,10 @@ export default function IndustryDetail() {
         </div>
       </section>
 
-      <section className="bg-paper py-14 sm:py-16">
+      <section className="section border-t border-dashed border-ink-900/25 bg-cream-100/40">
         <div className="shell">
           <SectionHead
+            index="02"
             eyebrow="Equipment"
             title="Machines that fit this sector."
             intro="A starting set, not a fixed package. Final selection follows the feed data and the plant layout."
@@ -162,7 +137,7 @@ export default function IndustryDetail() {
               </Button>
             }
           />
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
             {equipment.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
@@ -170,27 +145,27 @@ export default function IndustryDetail() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-clay py-14 sm:py-16">
-        <div aria-hidden="true" className="absolute inset-0 bg-grid-light bg-grid opacity-30" />
-        <div className="shell relative grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="section border-t border-dashed border-ink-900/25">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <SectionHead
+              index="03"
               eyebrow="How we approach it"
               title="The sector changes the constraint, not the method."
               intro="We review the material, the product specification, the site logistics and the maintenance plan before proposing equipment."
             />
-            <div className="mt-6 space-y-4">
+            <div className="mt-8">
               {[
                 { title: 'Feed characterisation', body: 'Rock type, abrasiveness, lump size, fines and moisture.' },
                 { title: 'Product specification', body: 'Fractions, tolerances and the shape the market pays for.' },
                 { title: 'Site logistics', body: 'Mobility, power, haul distance, permits and stockpile space.' },
                 { title: 'Ownership plan', body: 'Wear parts, inspection intervals and service access.' },
               ].map((item, index) => (
-                <div key={item.title} className="flex gap-3.5 border-b border-ink-900/10 pb-4 last:border-0 last:pb-0">
-                  <span className="font-mono text-[0.62rem] text-brand-700">{String(index + 1).padStart(2, '0')}</span>
+                <div key={item.title} className="flex gap-4 border-t border-dashed border-ink-900/20 py-4">
+                  <span className="font-mono text-[0.6rem] text-gold-700">{String(index + 1).padStart(2, '0')}</span>
                   <div>
-                    <p className="font-display text-[0.92rem] font-semibold text-ink-900">{item.title}</p>
-                    <p className="mt-0.5 text-[0.8rem] leading-6 text-steel-600">{item.body}</p>
+                    <p className="font-display text-[0.98rem] leading-snug tracking-[-0.02em] text-ink-950">{item.title}</p>
+                    <p className="mt-0.5 text-[0.8rem] leading-6 text-ink-600">{item.body}</p>
                   </div>
                 </div>
               ))}
@@ -199,46 +174,49 @@ export default function IndustryDetail() {
 
           <div className="lg:col-span-6">
             {project ? (
-              <div className="border border-ink-900/10 bg-ink-950 p-6 text-white sm:p-7">
+              <div className="border-t border-dashed border-ink-900/30 pt-5">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-brand-400">
-                    Reference profile
+                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-500">
+                    [Reference profile]
                   </p>
                   <Badge tone="pending" dot>
                     {project.status}
                   </Badge>
                 </div>
-                <h3 className="mt-3 font-display text-[1.3rem] font-semibold text-white">{project.title}</h3>
-                <p className="mt-2 text-[0.84rem] leading-6 text-steel-400">{project.scope}</p>
-                <dl className="mt-5 space-y-3 border-t border-white/10 pt-4">
+                <h3 className="mt-3 font-display text-[1.4rem] leading-tight tracking-[-0.03em] text-ink-950">{project.title}</h3>
+                <p className="mt-2 text-[0.84rem] leading-6 text-ink-600">{project.scope}</p>
+                <dl className="mt-5 border-t border-dashed border-ink-900/20 pt-4">
                   {project.outcomes.map((outcome) => (
-                    <div key={outcome.label} className="flex items-start justify-between gap-4 text-[0.8rem]">
-                      <dt className="text-steel-500">{outcome.label}</dt>
-                      <dd className="text-right font-medium text-steel-200">{outcome.value}</dd>
+                    <div key={outcome.label} className="flex items-start justify-between gap-4 border-b border-dashed border-ink-900/15 py-2.5 text-[0.8rem]">
+                      <dt className="text-ink-400">{outcome.label}</dt>
+                      <dd className="text-right text-ink-800">{outcome.value}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-4 text-[0.7rem] leading-5 text-steel-500">{project.note}</p>
+                <p className="mt-4 text-[0.72rem] leading-5 text-ink-400">{project.note}</p>
                 <Link
                   to={`/projects#${project.id}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-brand-400 hover:text-brand-300"
+                  className="mt-5 inline-flex items-center gap-1.5 border-b border-ink-900/30 pb-1 font-mono text-[0.62rem] uppercase text-ink-950 transition-colors hover:border-gold-500 hover:text-gold-600"
                 >
                   View installation profiles
-                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             ) : (
-              <div className="border border-dashed border-ink-900/20 bg-white/60 p-6">
-                <Layers aria-hidden="true" className="h-5 w-5 text-brand-700" strokeWidth={1.7} />
-                <h3 className="mt-3 font-display text-[1.1rem] font-semibold text-ink-900">
+              <div className="border-t border-dashed border-ink-900/30 pt-5">
+                <Layers aria-hidden="true" className="h-5 w-5 text-gold-600" strokeWidth={1.4} />
+                <h3 className="mt-3 font-display text-[1.2rem] tracking-[-0.02em] text-ink-950">
                   Reference profile pending approval.
                 </h3>
-                <p className="mt-2 text-[0.82rem] leading-6 text-steel-600">
+                <p className="mt-2 text-[0.82rem] leading-6 text-ink-600">
                   We publish installation records only with written customer approval and verified outcome data.
                 </p>
-                <Link to="/projects" className="link-arrow mt-4 text-[0.82rem]">
+                <Link
+                  to="/projects"
+                  className="mt-4 inline-flex items-center gap-1.5 border-b border-ink-900/30 pb-1 font-mono text-[0.62rem] uppercase text-ink-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+                >
                   Browse installation profiles
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </div>
             )}
@@ -246,20 +224,20 @@ export default function IndustryDetail() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-16">
+      <section className="section border-t border-dashed border-ink-900/25">
         <div className="shell">
           <SectionHead eyebrow="Other sectors" title="Related industries." />
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((item) => (
               <Link
                 key={item.slug}
                 to={`/industries/${item.slug}`}
-                className="group border border-ink-900/10 bg-paper p-5 transition-colors hover:border-ink-900/30 hover:bg-white"
+                className="group border-t border-dashed border-ink-900/25 pt-4 transition-colors"
               >
-                <p className="font-display text-[0.98rem] font-semibold text-ink-900 group-hover:text-brand-700">
+                <p className="font-display text-[1.05rem] leading-tight tracking-[-0.02em] text-ink-950 transition-colors group-hover:text-gold-600">
                   {item.name}
                 </p>
-                <p className="mt-1.5 text-[0.78rem] leading-6 text-steel-600">{item.short}</p>
+                <p className="mt-1.5 text-[0.78rem] leading-6 text-ink-600">{item.short}</p>
               </Link>
             ))}
           </div>
