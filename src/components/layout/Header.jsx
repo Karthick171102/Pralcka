@@ -47,15 +47,38 @@ function NavItem({ item, index, open, setOpen, scrolled, active }) {
 
 export default function Header() {
   const [openIndex, setOpenIndex] = useState(null)
+  const [panelItem, setPanelItem] = useState(null)
+  const [panelVisible, setPanelVisible] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef(null)
+  const closeTimer = useRef(0)
+  const openTimer = useRef(0)
   const location = useLocation()
 
   useEffect(() => {
     setOpenIndex(null)
     setMobileOpen(false)
   }, [location.pathname, location.search])
+
+  useEffect(() => {
+    window.clearTimeout(closeTimer.current)
+    window.clearTimeout(openTimer.current)
+    if (openIndex === null) {
+      setPanelVisible(false)
+      closeTimer.current = window.setTimeout(() => setPanelItem(null), 320)
+      return undefined
+    }
+    const item = navigation[openIndex]
+    if (item && (item.children || item.groups)) {
+      setPanelItem(item)
+      openTimer.current = window.setTimeout(() => setPanelVisible(true), 40)
+    }
+    return () => {
+      window.clearTimeout(closeTimer.current)
+      window.clearTimeout(openTimer.current)
+    }
+  }, [openIndex])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > Math.max(120, window.innerHeight - 140))
@@ -86,21 +109,21 @@ export default function Header() {
   const isActive = (item) =>
     item.to === '/' ? location.pathname === '/' : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
 
-  const openItem = openIndex === null ? null : navigation[openIndex]
+  const activePanel = panelItem && (panelItem.children || panelItem.groups)
 
   return (
     <header
       ref={headerRef}
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-500',
-        scrolled
+        scrolled || panelVisible
           ? 'border-b border-dashed border-ink-900/25 bg-cream-50/95 text-ink-950 backdrop-blur-md'
           : 'border-b border-dashed border-transparent bg-transparent text-cream-50',
       )}
       onMouseLeave={() => setOpenIndex(null)}
     >
       <div className="shell flex h-16 items-center justify-between gap-6 lg:h-24">
-        <Logo tone={scrolled ? 'light' : 'dark'} compact className="shrink-0" />
+        <Logo tone={scrolled || panelVisible ? 'light' : 'dark'} compact className="shrink-0" />
 
         <nav aria-label="Primary" className="hidden xl:block">
           <ul className="flex items-center gap-7 2xl:gap-9">
@@ -111,7 +134,7 @@ export default function Header() {
                   index={index}
                   open={openIndex === index}
                   setOpen={setOpenIndex}
-                  scrolled={scrolled}
+                  scrolled={scrolled || panelVisible}
                   active={isActive(item)}
                 />
               </li>
@@ -124,7 +147,7 @@ export default function Header() {
             to="/contact"
             className={cn(
               'link-roll hidden sm:inline-flex',
-              scrolled ? 'text-ink-700 hover:text-gold-600' : 'text-cream-100/80 hover:text-cream-50',
+              scrolled || panelVisible ? 'text-ink-700 hover:text-gold-600' : 'text-cream-100/80 hover:text-cream-50',
             )}
           >
             <span className="link-roll__track">
@@ -135,7 +158,7 @@ export default function Header() {
           <Button
             to="/contact?type=sales"
             size="sm"
-            variant={scrolled ? 'primary' : 'light'}
+            variant={scrolled || panelVisible ? 'primary' : 'light'}
             className="hidden sm:inline-flex"
             arrow
           >
@@ -148,7 +171,7 @@ export default function Header() {
             aria-expanded={mobileOpen}
             className={cn(
               'inline-flex h-10 w-10 items-center justify-center transition-colors xl:hidden',
-              scrolled ? 'text-ink-900 hover:text-gold-600' : 'text-cream-50 hover:text-gold-400',
+              scrolled || panelVisible ? 'text-ink-900 hover:text-gold-600' : 'text-cream-50 hover:text-gold-400',
             )}
           >
             <Menu aria-hidden="true" className="h-6 w-6" strokeWidth={1.4} />
@@ -156,15 +179,19 @@ export default function Header() {
         </div>
       </div>
 
-      {openItem && (openItem.children || openItem.groups) ? (
-        <div
-          id={`nav-panel-${openIndex}`}
-          className="absolute inset-x-0 top-full hidden border-b border-dashed border-ink-900/20 bg-cream-50 text-ink-900 shadow-[0_40px_80px_-40px_rgba(16,16,16,0.35)] xl:block"
-        >
+      <div
+        id={openIndex !== null ? `nav-panel-${openIndex}` : undefined}
+        className={cn(
+          'absolute inset-x-0 top-full hidden origin-top border-b border-dashed border-ink-900/20 bg-cream-50 text-ink-900 shadow-[0_40px_80px_-40px_rgba(16,16,16,0.35)] xl:block',
+          panelVisible ? 'nav-panel-in' : 'nav-panel-out',
+        )}
+        aria-hidden={!panelVisible}
+      >
+        {activePanel ? (
           <div className="shell py-10">
-            {openItem.groups ? (
+            {panelItem.groups ? (
               <div className="grid grid-cols-5 gap-x-8 gap-y-10">
-                {openItem.groups.map((group) => (
+                {panelItem.groups.map((group) => (
                   <div key={group.title} className="border-t border-dashed border-ink-900/15 pt-4">
                     <Link
                       to={group.to}
@@ -193,23 +220,23 @@ export default function Header() {
             ) : (
               <div className="grid grid-cols-12 gap-8">
                 <div className="col-span-4 border-t border-dashed border-ink-900/15 pt-4">
-                  <p className="font-mono text-[0.68rem] uppercase text-ink-500">{openItem.label}</p>
+                  <p className="font-mono text-[0.68rem] uppercase text-ink-500">{panelItem.label}</p>
                   <p className="mt-6 max-w-xs font-display text-[1.5rem] leading-tight text-ink-900">
-                    {openItem.label === 'Solutions'
+                    {panelItem.label === 'Solutions'
                       ? 'Start with the application. We will engineer the circuit.'
-                      : openItem.label === 'Industries'
+                      : panelItem.label === 'Industries'
                         ? 'Different materials demand different plant logic.'
                         : 'Capability, documented from drawing to commissioning.'}
                   </p>
                   <Link
-                    to={openItem.to}
+                    to={panelItem.to}
                     className="mt-8 inline-flex font-mono text-[0.7rem] uppercase text-gold-600 hover:text-ink-900"
                   >
-                    View all {openItem.label} →
+                    View all {panelItem.label} →
                   </Link>
                 </div>
                 <ul className="col-span-8 grid grid-cols-2 gap-x-10 border-t border-dashed border-ink-900/15 pt-4">
-                  {openItem.children.map((child) => (
+                  {panelItem.children.map((child) => (
                     <li key={child.label} className="border-b border-dashed border-ink-900/10">
                       <Link
                         to={child.to}
@@ -226,8 +253,8 @@ export default function Header() {
               </div>
             )}
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </header>

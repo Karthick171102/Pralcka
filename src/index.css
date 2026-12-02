@@ -533,7 +533,7 @@
   .hero-cursor.is-down .hero-cursor__ring {
     height: 32px;
     width: 32px;
-    border-color: #dba356;
+    border-color: #00A0E3;
     background-color: rgba(219, 163, 86, 0.18);
   }
 
@@ -636,7 +636,7 @@
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 font-medium text-ink-900 transition-colors hover:text-gold-600;
+    @apply inline-flex items-center gap-2 font-medium text-ink-900 transition-colors hover:text-brand-600;
   }
 
   .link-arrow svg {
@@ -754,4 +754,20 @@
     .page-enter {
       animation: none;
     }
+  }
+
+  .nav-panel-in {
+    animation: navPanelIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .nav-panel-out {
+    animation: navPanelOut 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    pointer-events: none;
+  }
+  @keyframes navPanelIn {
+    from { opacity: 0; transform: translate3d(0, -8px, 0); visibility: visible; }
+    to { opacity: 1; transform: translate3d(0, 0, 0); visibility: visible; }
+  }
+  @keyframes navPanelOut {
+    from { opacity: 1; transform: translate3d(0, 0, 0); visibility: visible; }
+    to { opacity: 0; transform: translate3d(0, -8px, 0); visibility: hidden; }
   }

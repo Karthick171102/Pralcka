@@ -51,11 +51,11 @@ export default {
           300: '#E4DBC9',
         },
         gold: {
-          700: '#8F6A34',
-          600: '#A87C3E',
-          500: '#C29454',
-          400: '#DBA356',
-          300: '#E8BE82',
+          700: '#0077A3',
+          600: '#0095CC',
+          500: '#00AEEF',
+          400: '#33C6F4',
+          300: '#7ADBF7',
         },
         paper: '#FFFEF6',
         clay: '#F0EADC',
@@ -87,7 +87,7 @@ export default {
         'grid-light':
           'linear-gradient(to right, rgba(16,16,16,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,16,16,0.06) 1px, transparent 1px)',
         'hero-glow':
-          'radial-gradient(90% 80% at 70% 20%, rgba(219,163,86,0.16) 0%, transparent 60%)',
+          'radial-gradient(90% 80% at 70% 20%, rgba(0,160,227,0.14) 0%, transparent 60%)',
       },
       backgroundSize: {
         grid: '72px 72px',

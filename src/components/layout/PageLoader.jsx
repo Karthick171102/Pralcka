@@ -6,25 +6,26 @@ import { cn } from '../../lib/utils'
  */
 export default function PageLoader() {
   const [visible, setVisible] = useState(true)
-  const [progress, setProgress] = useState(10)
+  const [done, setDone] = useState(false)
+  const [progress, setProgress] = useState(0)
   const hideTimer = useRef(0)
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const minDuration = reduce ? 140 : 900
-
-    setProgress(reduce ? 60 : 10)
+    const minDuration = reduce ? 120 : 1100
 
     const tick = window.setInterval(() => {
       setProgress((value) => {
-        const cap = reduce ? 96 : 88
-        return value >= cap ? value : Math.min(cap, value + Math.random() * 14 + 4)
+        const cap = 92
+        if (value >= cap) return value
+        return Math.min(cap, value + Math.random() * 10 + 4)
       })
-    }, 110)
+    }, 100)
 
     const finish = window.setTimeout(() => {
       setProgress(100)
-      hideTimer.current = window.setTimeout(() => setVisible(false), reduce ? 0 : 320)
+      setDone(true)
+      hideTimer.current = window.setTimeout(() => setVisible(false), reduce ? 0 : 420)
     }, minDuration)
 
     return () => {
@@ -44,42 +45,34 @@ export default function PageLoader() {
   return (
     <div
       className={cn(
-        'page-loader fixed inset-0 z-[90] flex items-center justify-center bg-cream-50',
+        'page-loader fixed inset-0 z-[100] flex items-center justify-center bg-ink-950',
         visible ? 'page-loader--visible' : 'page-loader--hidden',
       )}
       aria-hidden={!visible}
     >
-      <div className="absolute inset-x-0 top-0 flex h-16 items-center justify-between px-5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400 sm:px-8">
-        <span>[Pralcka]</span>
-        <span>Madurai, India</span>
-      </div>
-
-      <div className="relative flex w-[min(82vw,360px)] flex-col gap-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <span className="font-display text-[2rem] leading-none tracking-[-0.045em] text-ink-950">
-            Pralcka
-          </span>
-          <span className="font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400">
-            Loading
-          </span>
-        </div>
-        <div>
-          <div className="flex items-center justify-between font-mono text-[0.55rem] uppercase tracking-[0.02em] text-ink-400">
-            <span>Engineered crushing</span>
-            <span>{Math.round(progress)}%</span>
-          </div>
-          <div className="mt-2 h-px w-full overflow-hidden bg-ink-900/15">
+      <div className="relative w-full px-6 sm:px-10">
+        <div className="absolute inset-x-0 top-1/2 -translate-y-[calc(50%+1rem)] px-6 sm:px-10">
+          <div className="h-px w-full bg-cream-50/15">
             <span
-              className="page-loader__bar block h-full bg-ink-950"
+              className="block h-full bg-brand-500 transition-[width] duration-200 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
-      </div>
 
-      <div className="absolute inset-x-0 bottom-0 flex h-16 items-center justify-between border-t border-dashed border-ink-900/20 px-5 font-mono text-[0.6rem] uppercase tracking-[0.02em] text-ink-400 sm:px-8">
-        <span>Since 1985</span>
-        <span>Crushing &amp; Screening</span>
+        <div className="relative flex justify-center pt-8">
+          <div className="h-4 overflow-hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-cream-50">
+            <span
+              className={cn(
+                'block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                done ? '-translate-y-4' : 'translate-y-0',
+              )}
+            >
+              <span className="block h-4 leading-4">Loading</span>
+              <span className="block h-4 leading-4">Loaded</span>
+            </span>
+          </div>
+        </div>
       </div>
 
       <span className="sr-only" role="status" aria-live="polite">

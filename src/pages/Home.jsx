@@ -125,7 +125,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid flex-1 content-center gap-x-8 gap-y-8 py-4 sm:py-8 lg:grid-cols-12 lg:py-8">
+          <div className="grid flex-1 content-end gap-x-8 gap-y-8 py-4 sm:py-8 lg:grid-cols-12 lg:py-8">
             <div className="lg:col-span-8">
               <p className="font-mono text-[0.68rem] uppercase tracking-[0.02em] text-cream-200/60">
                 [Engineered crushing &amp; screening]

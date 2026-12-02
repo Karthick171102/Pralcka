@@ -38,7 +38,7 @@ export default function PageHero({
 
         <div
           className={cn(
-            'grid flex-1 content-center gap-x-8 gap-y-5 py-4 sm:gap-y-8 sm:py-10 lg:grid-cols-12 lg:py-8',
+            'grid flex-1 content-end gap-x-8 gap-y-5 py-4 sm:gap-y-8 sm:py-10 lg:grid-cols-12 lg:py-8',
             size === 'compact' && 'py-4 sm:py-10',
           )}
         >
