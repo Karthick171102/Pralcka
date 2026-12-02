@@ -12,7 +12,7 @@ export default function PageLoader() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const minDuration = reduce ? 120 : 3000
+    const minDuration = reduce ? 120 : 2000
 
     const tick = window.setInterval(() => {
       setProgress((value) => {
@@ -45,7 +45,7 @@ export default function PageLoader() {
   return (
     <div
       className={cn(
-        'page-loader fixed inset-0 z-[100] flex items-center justify-center bg-ink-950',
+        'page-loader fixed inset-0 z-[100] flex items-center justify-center bg-cream-50',
         visible ? 'page-loader--visible' : 'page-loader--hidden',
       )}
       aria-hidden={!visible}
@@ -54,11 +54,11 @@ export default function PageLoader() {
         <div className="relative pt-5">
           <div className="h-px w-full overflow-hidden">
             <div
-              className="h-px border-t border-dashed border-cream-50/45 transition-[width] duration-100 ease-linear"
+              className="h-px border-t border-dashed border-ink-950/35 transition-[width] duration-100 ease-linear"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="mt-4 h-4 overflow-hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-cream-50">
+          <div className="mt-4 h-4 overflow-hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-950">
             <span
               className={cn(
                 'block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',

@@ -108,12 +108,6 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-cream-50/10 py-4">
-          <p className="max-w-4xl font-mono text-[0.56rem] uppercase leading-5 tracking-[0.02em] text-cream-200/35">
-            Specifications, certifications, contact details and response commitments marked [verify] require
-            written sign-off before publication. Technical illustrations are schematic and not to scale.
-          </p>
-        </div>
       </div>
     </footer>
   )

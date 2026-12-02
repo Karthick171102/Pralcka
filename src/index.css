@@ -570,18 +570,20 @@
 
   /* ---------- Route loader ---------- */
   .page-loader {
-    transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+    transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.75s;
+    will-change: transform;
   }
 
   .page-loader--visible {
+    transform: translateY(0);
     visibility: visible;
-    opacity: 1;
     pointer-events: auto;
+    transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0s;
   }
 
   .page-loader--hidden {
+    transform: translateY(-100%);
     visibility: hidden;
-    opacity: 0;
     pointer-events: none;
   }
 
