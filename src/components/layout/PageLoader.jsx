@@ -12,15 +12,15 @@ export default function PageLoader() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const minDuration = reduce ? 120 : 1100
+    const minDuration = reduce ? 120 : 3000
 
     const tick = window.setInterval(() => {
       setProgress((value) => {
-        const cap = 92
+        const cap = 100
         if (value >= cap) return value
-        return Math.min(cap, value + Math.random() * 10 + 4)
+        return Math.min(cap, value + 100 / (minDuration / 80))
       })
-    }, 100)
+    }, 80)
 
     const finish = window.setTimeout(() => {
       setProgress(100)
@@ -52,7 +52,12 @@ export default function PageLoader() {
     >
       <div className="w-full px-5 sm:px-10">
         <div className="relative pt-5">
-          <div className="h-px w-full border-t border-dashed border-cream-50/25" />
+          <div className="h-px w-full overflow-hidden">
+            <div
+              className="h-px border-t border-dashed border-cream-50/45 transition-[width] duration-100 ease-linear"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
           <div className="mt-4 h-4 overflow-hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-cream-50">
             <span
               className={cn(
