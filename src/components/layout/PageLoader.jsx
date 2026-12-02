@@ -50,18 +50,10 @@ export default function PageLoader() {
       )}
       aria-hidden={!visible}
     >
-      <div className="relative w-full px-6 sm:px-10">
-        <div className="absolute inset-x-0 top-1/2 -translate-y-[calc(50%+1rem)] px-6 sm:px-10">
-          <div className="h-px w-full bg-cream-50/15">
-            <span
-              className="block h-full bg-brand-500 transition-[width] duration-200 ease-out"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="relative flex justify-center pt-8">
-          <div className="h-4 overflow-hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-cream-50">
+      <div className="w-full px-5 sm:px-10">
+        <div className="relative pt-5">
+          <div className="h-px w-full border-t border-dashed border-cream-50/25" />
+          <div className="mt-4 h-4 overflow-hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-cream-50">
             <span
               className={cn(
                 'block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
